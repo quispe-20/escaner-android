@@ -31,6 +31,7 @@ ksp {
 
 dependencies {
     implementation(project(":core:domain"))
+    api(project(":core:engine"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)

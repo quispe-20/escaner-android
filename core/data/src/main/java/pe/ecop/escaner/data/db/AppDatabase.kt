@@ -2,9 +2,11 @@ package pe.ecop.escaner.data.db
 
 import androidx.room.Database
 import androidx.room.RoomDatabase
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
 
 /**
- * Versión 1 del esquema. Cada cambio futuro sube la versión y agrega una Migration
+ * Versión 2 del esquema (v1: Fase 3a). Cada cambio futuro sube la versión y agrega una Migration
  * (nunca fallbackToDestructiveMigration) para no perder documentos al actualizar el APK.
  */
 @Database(
@@ -17,13 +19,25 @@ import androidx.room.RoomDatabase
         TagEntity::class,
         DocumentTagEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun libraryDao(): LibraryDao
+    abstract fun pageDao(): PageDao
 
     companion object {
         const val NAME = "biblioteca.db"
+
+        /** v1 → v2: ajustes de brillo/contraste por página y marca de página anotada. */
+        val MIGRATION_1_2 = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE page ADD COLUMN brightness INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE page ADD COLUMN contrast REAL NOT NULL DEFAULT 1.0")
+                db.execSQL("ALTER TABLE page ADD COLUMN annotated INTEGER NOT NULL DEFAULT 0")
+            }
+        }
+
+        val ALL_MIGRATIONS = arrayOf(MIGRATION_1_2)
     }
 }

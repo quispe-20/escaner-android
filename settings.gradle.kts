@@ -11,6 +11,10 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // Solo para el motor OCR (Tesseract4Android se publica en JitPack).
+        maven("https://jitpack.io") {
+            content { includeGroup("cz.adaptech.tesseract4android") }
+        }
     }
 }
 
@@ -20,3 +24,4 @@ include(":app")
 include(":core:domain")
 include(":core:data")
 include(":core:ui")
+include(":core:engine")

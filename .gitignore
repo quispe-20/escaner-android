@@ -11,3 +11,4 @@ salida/
 # Claves privadas de release: nunca al repositorio
 keystore/release*.jks
 keystore.properties
+core/engine/src/main/assets/tessdata/*.traineddata

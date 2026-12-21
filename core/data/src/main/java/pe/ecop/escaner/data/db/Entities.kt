@@ -78,6 +78,10 @@ data class PageEntity(
     val rotation: Int = 0,
     val width: Int,
     val height: Int,
+    /** v2: ajustes manuales y si la página tiene anotaciones, firmas o redacciones grabadas. */
+    @ColumnInfo(defaultValue = "0") val brightness: Int = 0,
+    @ColumnInfo(defaultValue = "1.0") val contrast: Float = 1f,
+    @ColumnInfo(defaultValue = "0") val annotated: Boolean = false,
 )
 
 @Entity(
