@@ -1,118 +1,118 @@
 Módulo,Funcionalidad,Descripción,Origen (V verificado / I inferido / P propuesto),Disponibilidad en CamScanner,Dependencia,Tecnología propuesta,Viabilidad,Estado de implementación,Resultado de pruebas,Observaciones
-Escaneo,Captura con cámara,Vista previa y disparo,V: CaptureActivity,G,L,CameraX,Alta,Pendiente,Sin pruebas,
-Escaneo,Modo individual y por lotes,Una o varias páginas por documento,"V: BatchModeActivity, «Modo Lotes»",G,L,CameraX + cola en memoria,Alta,Pendiente,Sin pruebas,
-Escaneo,Detección automática de bordes,Cuadrilátero en tiempo real,"V: libpagescanner, ScannerEngine",G,L,OpenCV (Canny + contornos) y modelo de segmentación ligero opcional,Alta,Pendiente,Sin pruebas,El modelo ML mejora fondos de bajo contraste
-Escaneo,Disparo automático,Captura al estabilizarse el cuadrilátero y el enfoque,V: auto_shoot_frame_glow,G,L,Estabilidad del contorno + varianza del Laplaciano,Alta,Pendiente,Sin pruebas,
-Escaneo,Corrección de perspectiva,Rectificación a rectángulo,V: ImageScannerActivity,G,L,OpenCV warpPerspective,Alta,Pendiente,Sin pruebas,
-Escaneo,Recorte manual,Ajuste de 4 esquinas con lupa,V: ImageScannerActivity,G,L,Compose Canvas,Alta,Pendiente,Sin pruebas,
-Escaneo,"Flash, enfoque, exposición, zoom",Controles de cámara,I,G,L,CameraX CameraControl,Alta,Pendiente,Sin pruebas,
-Escaneo,Importar desde galería (múltiple),Selección de varias imágenes,V: CustomGalleryActivity,G,L,Photo Picker de Android,Alta,Pendiente,Sin pruebas,
-Escaneo,Importar PDF/Word/Excel/PPT,Abrir documentos externos,"V: DocImportActivity, «Importar archivos PDF, Word, Excel y PPT»",G,L,SAF + PdfBox-Android; Office: solo lectura de texto,Media,Pendiente,Sin pruebas,Render fiel de Office no es viable localmente sin motor de oficina
-Escaneo,Detección de imagen borrosa,Aviso al capturar,V: «Esta imagen está borrosa»,G,L,Varianza del Laplaciano,Alta,Pendiente,Sin pruebas,
+Escaneo,Captura con cámara,Vista previa y disparo,V: CaptureActivity,G,L,CameraX,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Escaneo,Modo individual y por lotes,Una o varias páginas por documento,"V: BatchModeActivity, «Modo Lotes»",G,L,CameraX + cola en memoria,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Escaneo,Detección automática de bordes,Cuadrilátero en tiempo real,"V: libpagescanner, ScannerEngine",G,L,OpenCV (Canny + contornos) y modelo de segmentación ligero opcional,Alta,Implementada,Prueba unitaria OK + compila; sin prueba en dispositivo,El modelo ML mejora fondos de bajo contraste; OpenCV Canny + Otsu; modelo ML no incluido
+Escaneo,Disparo automático,Captura al estabilizarse el cuadrilátero y el enfoque,V: auto_shoot_frame_glow,G,L,Estabilidad del contorno + varianza del Laplaciano,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Escaneo,Corrección de perspectiva,Rectificación a rectángulo,V: ImageScannerActivity,G,L,OpenCV warpPerspective,Alta,Implementada,Prueba unitaria OK + compila; sin prueba en dispositivo,
+Escaneo,Recorte manual,Ajuste de 4 esquinas con lupa,V: ImageScannerActivity,G,L,Compose Canvas,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Con lupa
+Escaneo,"Flash, enfoque, exposición, zoom",Controles de cámara,I,G,L,CameraX CameraControl,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Tocar para enfocar
+Escaneo,Importar desde galería (múltiple),Selección de varias imágenes,V: CustomGalleryActivity,G,L,Photo Picker de Android,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Escaneo,Importar PDF/Word/Excel/PPT,Abrir documentos externos,"V: DocImportActivity, «Importar archivos PDF, Word, Excel y PPT»",G,L,SAF + PdfBox-Android; Office: solo lectura de texto,Media,Parcial,Compila en CI; sin prueba en dispositivo,Render fiel de Office no es viable localmente sin motor de oficina; PDF sí; Office no
+Escaneo,Detección de imagen borrosa,Aviso al capturar,V: «Esta imagen está borrosa»,G,L,Varianza del Laplaciano,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 Escaneo,Detección de dedos y muaré,Sugiere filtro adecuado,"V: «Dedo detectado», «Muaré detectado»",G,L,Muaré: análisis FFT; dedos: segmentación de piel,Media,Pendiente,Sin pruebas,
-Escaneo,Escaneo HD/UHD,Captura a resolución máxima,"V: image_hd.HdGalleryActivity, «Escaneo HD»",P,L,CameraX máxima resolución + guardado del original,Alta,Pendiente,Sin pruebas,Sin límite en la app propia
-Escaneo,Conservar imagen original,Original + versión procesada,I,G,L,Almacenamiento doble por página,Alta,Pendiente,Sin pruebas,
+Escaneo,Escaneo HD/UHD,Captura a resolución máxima,"V: image_hd.HdGalleryActivity, «Escaneo HD»",P,L,CameraX máxima resolución + guardado del original,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Sin límite en la app propia; Hasta 4.000 px
+Escaneo,Conservar imagen original,Original + versión procesada,I,G,L,Almacenamiento doble por página,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 Escaneo,Escaneo de gran formato,Unir varias capturas de un plano,V: largescan.stitching,?,L,OpenCV Stitcher (modo SCANS),Media,Pendiente,Sin pruebas,Planos grandes requieren solapamiento del 30 %
 Escaneo,Imagen larga (unir verticalmente),Coser capturas en una tira,"V: LongImageStitchActivity, liblongImageStitch",G,L,OpenCV (alineación ORB + mezcla),Media,Pendiente,Sin pruebas,
-Escaneo,Doble cara,Anverso y reverso alternados,V: «modo Doble cara»,G,L,Flujo de lote con orden intercalado,Alta,Pendiente,Sin pruebas,
-Modos especializados,DNI y documentos de identidad,"Ambas caras en una hoja, tamaño real","V: CertificateModelMore, «Escaneo modo DNI»",P,L,"Plantilla ID-1 (85,6×54 mm) + composición en A4",Alta,Pendiente,Sin pruebas,
-Modos especializados,Pasaporte,Página de datos a tamaño real,V: «Escanear pasaporte»,P,L,Plantilla ID-3 (125×88 mm),Alta,Pendiente,Sin pruebas,
-Modos especializados,Tarjetas de visita,Recorte de tarjeta y lectura de datos,V: «Tarjetas de Visita»,G,L,Plantilla + OCR + extracción de contacto,Alta,Pendiente,Sin pruebas,
-Modos especializados,Libros,"Separar páginas, quitar sombra del lomo, aplanar curvatura","V: «Escaneo de libros», «Modo libro»",P,L,Detección del lomo + dewarp por líneas de texto (OpenCV),Media,Pendiente,Sin pruebas,El aplanado de curvatura fuerte es aproximado
-Modos especializados,Pizarra,Fondo blanco y trazos saturados,V: «Pizarra blanca»,G,L,Filtro específico (resta de fondo + realce de color),Alta,Pendiente,Sin pruebas,
-Modos especializados,Código QR y de barras,Lectura e historial,"V: QrCodeHistoryListActivity, libbarhopper",G,L,"ZXing (local, sin telemetría)",Alta,Pendiente,Sin pruebas,
-Modos especializados,"Facturas, boletas, recibos","Extraer RUC, fecha, total","V: InvoiceActivity, InvoiceExportActivity",?,S (inferido),OCR + reglas regex (RUC/fechas/importes) + modelo NER opcional,Media,Pendiente,Sin pruebas,Reglas iniciales para formato peruano
-Modos especializados,"Contratos, certificados, formularios",Perfiles de filtro y nombre,I,G,L,Perfiles de modo (filtro + tamaño + nombre),Alta,Pendiente,Sin pruebas,
-Modos especializados,Fotografías,"Sin binarización, corrección de color",I,G,L,Filtro Fotografía,Alta,Pendiente,Sin pruebas,
+Escaneo,Doble cara,Anverso y reverso alternados,V: «modo Doble cara»,G,L,Flujo de lote con orden intercalado,Alta,Parcial,Compila en CI; sin prueba en dispositivo,Modo Lote o DNI
+Modos especializados,DNI y documentos de identidad,"Ambas caras en una hoja, tamaño real","V: CertificateModelMore, «Escaneo modo DNI»",P,L,"Plantilla ID-1 (85,6×54 mm) + composición en A4",Alta,Implementada,Compila en CI; sin prueba en dispositivo,Ambas caras en A4 a tamaño real
+Modos especializados,Pasaporte,Página de datos a tamaño real,V: «Escanear pasaporte»,P,L,Plantilla ID-3 (125×88 mm),Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Modos especializados,Tarjetas de visita,Recorte de tarjeta y lectura de datos,V: «Tarjetas de Visita»,G,L,Plantilla + OCR + extracción de contacto,Alta,Parcial,Compila en CI; sin prueba en dispositivo,Modo documento + OCR; sin ficha de contacto
+Modos especializados,Libros,"Separar páginas, quitar sombra del lomo, aplanar curvatura","V: «Escaneo de libros», «Modo libro»",P,L,Detección del lomo + dewarp por líneas de texto (OpenCV),Media,Parcial,Compila en CI; sin prueba en dispositivo,El aplanado de curvatura fuerte es aproximado; Separa páginas; sin aplanar curvatura
+Modos especializados,Pizarra,Fondo blanco y trazos saturados,V: «Pizarra blanca»,G,L,Filtro específico (resta de fondo + realce de color),Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Modos especializados,Código QR y de barras,Lectura e historial,"V: QrCodeHistoryListActivity, libbarhopper",G,L,"ZXing (local, sin telemetría)",Alta,Implementada,Compila en CI; sin prueba en dispositivo,ZXing + historial
+Modos especializados,"Facturas, boletas, recibos","Extraer RUC, fecha, total","V: InvoiceActivity, InvoiceExportActivity",?,S (inferido),OCR + reglas regex (RUC/fechas/importes) + modelo NER opcional,Media,Parcial,Compila en CI; sin prueba en dispositivo,Reglas iniciales para formato peruano; Escaneo + OCR; sin extraer campos
+Modos especializados,"Contratos, certificados, formularios",Perfiles de filtro y nombre,I,G,L,Perfiles de modo (filtro + tamaño + nombre),Alta,Parcial,Compila en CI; sin prueba en dispositivo,Mediante filtros
+Modos especializados,Fotografías,"Sin binarización, corrección de color",I,G,L,Filtro Fotografía,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Modo Foto
 Modos especializados,Foto de carné,Fondo y tamaño oficial,V: CertificatePhotoPreviewActivity,P,S (inferido),Segmentación de persona (MediaPipe) + plantillas,Media,Pendiente,Sin pruebas,
 Modos especializados,Contar objetos,Contar elementos en una foto,V: CountNumberActivity,P,S (inferido),Detección de blobs OpenCV; modelo opcional,Baja,Pendiente,Sin pruebas,Precisión limitada sin modelo entrenado
 Modos especializados,Preguntas/exámenes y fórmulas,"Escanear ejercicios, reconocer fórmulas","V: TopicScannerActivity, FormulaResultActivity",P,S,Fuera de alcance inicial,Baja,Pendiente,Sin pruebas,Requiere modelos grandes de fórmula/IA; se documenta como pendiente
-Procesamiento de imagen,"Filtros: Original, Auto, Color mejorado, ByN, ByN alto contraste, Grises, Ahorro de tinta, Documento limpio, Fotografía, Texto nítido",10 filtros,"V: FilterSettingActivity, «Filtros»",G,L,Pipeline OpenCV propio,Alta,Pendiente,Sin pruebas,
-Procesamiento de imagen,Filtro «Magia»/sin sombras,Eliminación de sombras e iluminación desigual,"V: libmagicenhancer, «Sin sombra»",P,L,Estimación de fondo (dilatación + mediana) y división,Alta,Pendiente,Sin pruebas,
-Procesamiento de imagen,"Brillo, contraste, saturación, temperatura, nitidez",Ajustes manuales,I,G,L,OpenCV LUT / convertTo / unsharp mask,Alta,Pendiente,Sin pruebas,
+Procesamiento de imagen,"Filtros: Original, Auto, Color mejorado, ByN, ByN alto contraste, Grises, Ahorro de tinta, Documento limpio, Fotografía, Texto nítido",10 filtros,"V: FilterSettingActivity, «Filtros»",G,L,Pipeline OpenCV propio,Alta,Implementada,Compila en CI; sin prueba en dispositivo,11 filtros
+Procesamiento de imagen,Filtro «Magia»/sin sombras,Eliminación de sombras e iluminación desigual,"V: libmagicenhancer, «Sin sombra»",P,L,Estimación de fondo (dilatación + mediana) y división,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Procesamiento de imagen,"Brillo, contraste, saturación, temperatura, nitidez",Ajustes manuales,I,G,L,OpenCV LUT / convertTo / unsharp mask,Alta,Parcial,Compila en CI; sin prueba en dispositivo,Brillo y contraste; resto pendiente
 Procesamiento de imagen,Reducción de ruido,Denoise,I,G,L,fastNlMeansDenoising (a resolución reducida para vista previa),Alta,Pendiente,Sin pruebas,
-Procesamiento de imagen,Rotación 90/180/270 y libre,Giro,V: ImageEditActivity,G,L,OpenCV rotate / warpAffine,Alta,Pendiente,Sin pruebas,
+Procesamiento de imagen,Rotación 90/180/270 y libre,Giro,V: ImageEditActivity,G,L,OpenCV rotate / warpAffine,Alta,Parcial,Compila en CI; sin prueba en dispositivo,90°; giro libre pendiente
 Procesamiento de imagen,Enderezado automático (deskew),Corrige inclinación del texto,I,G,L,Transformada de Hough / minAreaRect,Alta,Pendiente,Sin pruebas,
-Procesamiento de imagen,Comparar original y procesada,Deslizador antes/después,I,G,L,Compose,Alta,Pendiente,Sin pruebas,
-Procesamiento de imagen,Aplicar filtro a todas las páginas,Por lotes,V: «Aplicar filtro a las páginas»,G,L,WorkManager,Alta,Pendiente,Sin pruebas,
+Procesamiento de imagen,Comparar original y procesada,Deslizador antes/después,I,G,L,Compose,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Procesamiento de imagen,Aplicar filtro a todas las páginas,Por lotes,V: «Aplicar filtro a las páginas»,G,L,WorkManager,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 Procesamiento de imagen,Restauración/mejora HD con IA,Superresolución y nitidez,"V: ImageRestoreResultActivity, «Mejorar resolución»",P,S,Real-ESRGAN pequeño en ONNX (descarga opcional),Media,Pendiente,Sin pruebas,Lento en móviles de gama media
 Procesamiento de imagen,Borrado inteligente / quitar escritura a mano,Eliminar marcas y anotaciones,"V: SmartEraseActivity, «Borrar escritura a mano»",P,S,Inpainting OpenCV (Telea) + máscara manual; LaMa ONNX opcional,Media,Pendiente,Sin pruebas,
 Procesamiento de imagen,Quitar marcas de agua con IA,Eliminar marcas ajenas,V: AiRemoveWatermarkActivity,P,S,No se implementa,—,Excluida,No aplica,Se excluye: puede usarse para quitar marcas de autoría de terceros
 Procesamiento de imagen,Corrección de arrugas,Aplanar papel arrugado,I,P,S (inferido),Dewarp por malla (aproximado),Baja,Pendiente,Sin pruebas,
-OCR,OCR de imagen,Texto seleccionable,"V: libOCREngine, LocalOcrService",G (con créditos),L + S,PaddleOCR (ONNX) + Tesseract 5,Alta,Pendiente,Sin pruebas,CamScanner limita créditos; aquí sin límite
-OCR,OCR por lotes / multipágina,Todas las páginas,V: BatchOCRPrepareActivity,P,L,WorkManager + servicio en primer plano,Alta,Pendiente,Sin pruebas,
+OCR,OCR de imagen,Texto seleccionable,"V: libOCREngine, LocalOcrService",G (con créditos),L + S,PaddleOCR (ONNX) + Tesseract 5,Alta,Implementada,Compila en CI; sin prueba en dispositivo,CamScanner limita créditos; aquí sin límite; Tesseract 5; PaddleOCR pendiente
+OCR,OCR por lotes / multipágina,Todas las páginas,V: BatchOCRPrepareActivity,P,L,WorkManager + servicio en primer plano,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 OCR,Selección de región OCR,Reconocer un área,V: OcrRegionActivity,G,L,Recorte + OCR,Alta,Pendiente,Sin pruebas,
-OCR,Editar y copiar texto reconocido,Corrección manual,"V: «Corrección de texto, edición de OCR»",G,L,Editor Compose,Alta,Pendiente,Sin pruebas,
-OCR,PDF buscable (capa de texto),Texto invisible bajo la imagen,I,G,L,PdfBox-Android: texto con modo de render invisible,Alta,Pendiente,Sin pruebas,
-OCR,Búsqueda por contenido OCR,Buscar en todos los documentos,"V: SearchNewActivity, «Buscar escaneos»",G,L,SQLite FTS5,Alta,Pendiente,Sin pruebas,
-OCR,Idiomas descargables,Más de 60/80 idiomas,"V: OcrLanguageActivity, «Lenguaje de OCR local»",G,L,traineddata de Tesseract descargables (tessdata_fast),Alta,Pendiente,Sin pruebas,es/en incluidos en el APK
+OCR,Editar y copiar texto reconocido,Corrección manual,"V: «Corrección de texto, edición de OCR»",G,L,Editor Compose,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+OCR,PDF buscable (capa de texto),Texto invisible bajo la imagen,I,G,L,PdfBox-Android: texto con modo de render invisible,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+OCR,Búsqueda por contenido OCR,Buscar en todos los documentos,"V: SearchNewActivity, «Buscar escaneos»",G,L,SQLite FTS5,Alta,Implementada,Compila en CI; sin prueba en dispositivo,FTS4
+OCR,Idiomas descargables,Más de 60/80 idiomas,"V: OcrLanguageActivity, «Lenguaje de OCR local»",G,L,traineddata de Tesseract descargables (tessdata_fast),Alta,Parcial,Compila en CI; sin prueba en dispositivo,es/en incluidos en el APK; es/en incluidos; otros importando .traineddata
 OCR,Detección automática de idioma,,P,—,L,Detección por script + Tesseract OSD; ML Kit en variante opcional,Alta,Pendiente,Sin pruebas,
-OCR,Reconocimiento de tablas,Celdas a Excel,"V: «Reconocer tabla», «Tabla de OCR»",P,S,Detección de líneas OpenCV + OCR por celda,Media,Pendiente,Sin pruebas,Tablas sin bordes: menor precisión
+OCR,Reconocimiento de tablas,Celdas a Excel,"V: «Reconocer tabla», «Tabla de OCR»",P,S,Detección de líneas OpenCV + OCR por celda,Media,Parcial,Prueba unitaria OK + compila; sin prueba en dispositivo,Tablas sin bordes: menor precisión; Heurística por espacios en XLSX
 OCR,Manuscrito en fotos,Texto manuscrito a texto,V: «Texto manuscrito a texto»,P,S,Tesseract/PaddleOCR (limitado); TrOCR ONNX opcional,Baja,Pendiente,Sin pruebas,Calidad inferior a la nube
-Edición de documentos,"Texto, anotaciones, resaltado, dibujo libre, figuras",Capa de anotación,"V: DoodleActivity, DoodleTextActivity, DrawingBoardActivity",G,L,Compose Canvas + modelo de capas vectoriales,Alta,Pendiente,Sin pruebas,
-Edición de documentos,"Firmas: crear, guardar, colocar",Firma a mano o escaneada,"V: SignatureEditActivity, HandWriteSignActivity",G,L,Canvas + PNG transparente cifrado,Alta,Pendiente,Sin pruebas,
+Edición de documentos,"Texto, anotaciones, resaltado, dibujo libre, figuras",Capa de anotación,"V: DoodleActivity, DoodleTextActivity, DrawingBoardActivity",G,L,Compose Canvas + modelo de capas vectoriales,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Edición de documentos,"Firmas: crear, guardar, colocar",Firma a mano o escaneada,"V: SignatureEditActivity, HandWriteSignActivity",G,L,Canvas + PNG transparente cifrado,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Dibujar o importar foto
 Edición de documentos,Firma electrónica con terceros,"Enviar a firmar, seguimiento",V: newsign.* (14 pantallas),P,S,Fuera de alcance,—,Excluida,No aplica,Requiere servidor; la app propia firma localmente
-Edición de documentos,Sellos propios,Imagen de sello reutilizable,V: «Firma y sello»,G,L,Biblioteca de sellos,Alta,Pendiente,Sin pruebas,
-Edición de documentos,Marca de agua personalizada,"Texto/imagen, opcional","V: WaterMarkActivity, SecurityMarkActivity",G,L,Render en exportación,Alta,Pendiente,Sin pruebas,Nunca obligatoria
+Edición de documentos,Sellos propios,Imagen de sello reutilizable,V: «Firma y sello»,G,L,Biblioteca de sellos,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Edición de documentos,Marca de agua personalizada,"Texto/imagen, opcional","V: WaterMarkActivity, SecurityMarkActivity",G,L,Render en exportación,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Nunca obligatoria; Al exportar PDF
 Edición de documentos,Marcas de agua de fecha/ubicación,,V: «Marca de agua de sello de tiempo/ubicación»,G,L,Solo fecha (sin permiso de ubicación),Alta,Pendiente,Sin pruebas,
-Edición de documentos,"Numerar páginas, encabezado y pie",,P,—,L,PdfBox-Android,Alta,Pendiente,Sin pruebas,
-Edición de documentos,Redacción irreversible,Tachar y eliminar información,V: «Censura automática con IA»,P,S,"Rectángulos quemados en la imagen + eliminar capa de texto en esa zona; detección automática por regex (DNI, teléfonos)",Alta,Pendiente,Sin pruebas,
-Edición de documentos,Deshacer/rehacer y restaurar original,,I,G,L,Pila de comandos + original conservado,Alta,Pendiente,Sin pruebas,
+Edición de documentos,"Numerar páginas, encabezado y pie",,P,—,L,PdfBox-Android,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Edición de documentos,Redacción irreversible,Tachar y eliminar información,V: «Censura automática con IA»,P,S,"Rectángulos quemados en la imagen + eliminar capa de texto en esa zona; detección automática por regex (DNI, teléfonos)",Alta,Parcial,Compila en CI; sin prueba en dispositivo,Manual e irreversible; detección automática pendiente
+Edición de documentos,Deshacer/rehacer y restaurar original,,I,G,L,Pila de comandos + original conservado,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 Edición de documentos,Editar texto en escaneos,Reemplazar texto en imagen,V: «Editar texto en escaneos»,P,S,Inpainting + texto superpuesto,Baja,Pendiente,Sin pruebas,
-Herramientas PDF,Imágenes a PDF,"Con tamaño, margen, orientación, calidad","V: PdfSettingActivity, «Tamaño de página PDF»",G,L,PdfBox-Android,Alta,Pendiente,Sin pruebas,
-Herramientas PDF,Visor PDF,,V: PdfViewActivity,G,L,PdfRenderer / Pdfium,Alta,Pendiente,Sin pruebas,
-Herramientas PDF,Combinar PDF,Hasta 500 págs. en CamScanner,"V: MergeDocsAddActivity, «hasta 500 páginas»",G,L,PdfBox PDFMergerUtility en streaming,Alta,Pendiente,Sin pruebas,Sin límite (memoria temporal en disco)
-Herramientas PDF,"Dividir, extraer, eliminar, insertar, reordenar, duplicar, rotar páginas",,"V: «Extraer páginas de PDF», «Reordenar páginas de PDF»",G,L,PdfBox-Android,Alta,Pendiente,Sin pruebas,
-Herramientas PDF,Comprimir PDF,Niveles de calidad,"V: PdfCompressActivity, libjbig2enc",G,L,Re-codificación JPEG/escala de imágenes; JBIG2 opcional,Alta,Pendiente,Sin pruebas,
-Herramientas PDF,PDF a imágenes / imagen larga,JPG/PNG,"V: «PDF a imágenes», «PDF a imagen larga»",G,L,Pdfium render,Alta,Pendiente,Sin pruebas,
-Herramientas PDF,Contraseña: poner y quitar,AES-256,"V: «Cifrar PDF», «Eliminar la contraseña de PDF»",P,L,PdfBox StandardProtectionPolicy,Alta,Pendiente,Sin pruebas,Quitar solo con la contraseña correcta
-Herramientas PDF,Anotar y firmar PDF existente,,"V: PdfEditActivity, ExportPdfToSignature",G,L,Render + anotación + reescritura,Alta,Pendiente,Sin pruebas,
+Herramientas PDF,Imágenes a PDF,"Con tamaño, margen, orientación, calidad","V: PdfSettingActivity, «Tamaño de página PDF»",G,L,PdfBox-Android,Alta,Implementada,Compila en CI; sin prueba en dispositivo,"9 tamaños, márgenes, orientación, 5 calidades"
+Herramientas PDF,Visor PDF,,V: PdfViewActivity,G,L,PdfRenderer / Pdfium,Alta,Parcial,Compila en CI; sin prueba en dispositivo,PDF importado como páginas
+Herramientas PDF,Combinar PDF,Hasta 500 págs. en CamScanner,"V: MergeDocsAddActivity, «hasta 500 páginas»",G,L,PdfBox PDFMergerUtility en streaming,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Sin límite (memoria temporal en disco)
+Herramientas PDF,"Dividir, extraer, eliminar, insertar, reordenar, duplicar, rotar páginas",,"V: «Extraer páginas de PDF», «Reordenar páginas de PDF»",G,L,PdfBox-Android,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Herramientas PDF,Comprimir PDF,Niveles de calidad,"V: PdfCompressActivity, libjbig2enc",G,L,Re-codificación JPEG/escala de imágenes; JBIG2 opcional,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Herramientas PDF,PDF a imágenes / imagen larga,JPG/PNG,"V: «PDF a imágenes», «PDF a imagen larga»",G,L,Pdfium render,Alta,Parcial,Compila en CI; sin prueba en dispositivo,Imágenes sí; imagen larga no
+Herramientas PDF,Contraseña: poner y quitar,AES-256,"V: «Cifrar PDF», «Eliminar la contraseña de PDF»",P,L,PdfBox StandardProtectionPolicy,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Quitar solo con la contraseña correcta; AES-256
+Herramientas PDF,Anotar y firmar PDF existente,,"V: PdfEditActivity, ExportPdfToSignature",G,L,Render + anotación + reescritura,Alta,Parcial,Compila en CI; sin prueba en dispositivo,Importándolo (se rasteriza)
 Herramientas PDF,Página web a PDF,,V: HtmlToPdfActivity,G,L,WebView + PrintDocumentAdapter,Alta,Pendiente,Sin pruebas,
 Herramientas PDF,Markdown/TXT a PDF,,"V: MarkdownToPdfActivity, «TXT a PDF»",G,L,Maquetado propio,Alta,Pendiente,Sin pruebas,
-Herramientas PDF,Imprimir,Impresión del sistema,"V: PrintHomeActivity, «Imprimir»",G,L,Android Print Framework,Alta,Pendiente,Sin pruebas,
+Herramientas PDF,Imprimir,Impresión del sistema,"V: PrintHomeActivity, «Imprimir»",G,L,Android Print Framework,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 Herramientas PDF,Fax,Envío de fax de pago,"V: FaxService, UploadFaxPrintActivity",P,S,No se implementa,—,Excluida,No aplica,Servicio de pago de CamScanner
-Conversión,PDF/imagen a Word,DOCX editable,"V: PdfToWordActivity, ImageToWordActivity",P,S,OCR con posiciones + generador DOCX propio escrito en XML OOXML directo (sin Apache POI),Media,Pendiente,Sin pruebas,Conserva párrafos y orden; no el diseño exacto
-Conversión,PDF/imagen a Excel,XLSX con tablas,V: «Convertir imagen a Excel»,P,S,"Detección de tablas + generador XLSX (fastexcel, Apache 2.0)",Media,Pendiente,Sin pruebas,
-Conversión,PDF/imagen a TXT,,V: «OCR(txt)»,G,L,OCR,Alta,Pendiente,Sin pruebas,
-Conversión,Word/Excel/PPT a PDF,,"V: WordToPdfActivity, PptToPdfActivity",G,S (inferido),Extraer texto y tablas y maquetar,Baja,Pendiente,Sin pruebas,Sin motor de oficina local el formato se pierde; se avisa al usuario
+Conversión,PDF/imagen a Word,DOCX editable,"V: PdfToWordActivity, ImageToWordActivity",P,S,OCR con posiciones + generador DOCX propio escrito en XML OOXML directo (sin Apache POI),Media,Implementada,Prueba unitaria OK + compila; sin prueba en dispositivo,"Conserva párrafos y orden; no el diseño exacto; Texto y párrafos, sin diseño"
+Conversión,PDF/imagen a Excel,XLSX con tablas,V: «Convertir imagen a Excel»,P,S,"Detección de tablas + generador XLSX (fastexcel, Apache 2.0)",Media,Parcial,Prueba unitaria OK + compila; sin prueba en dispositivo,Tablas simples
+Conversión,PDF/imagen a TXT,,V: «OCR(txt)»,G,L,OCR,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Conversión,Word/Excel/PPT a PDF,,"V: WordToPdfActivity, PptToPdfActivity",G,S (inferido),Extraer texto y tablas y maquetar,Baja,Pendiente,Sin pruebas,Sin motor de oficina local el formato se pierde; se avisa al usuario; No viable sin motor de oficina; se indica alternativa
 Conversión,PDF a PPT,,V: «Convertir PDF a PPT»,P,S,Una imagen por diapositiva (PPTX mínimo),Media,Pendiente,Sin pruebas,
-Conversión,JPG/PNG/WEBP a PDF y PDF a JPG/PNG,,I,G,L,Ver Herramientas PDF,Alta,Pendiente,Sin pruebas,
-Conversión,Traducción de documentos,Traducir texto OCR,V: «Traducción ROC en más de 60 idiomas»,P,S,ML Kit Translation en variante opcional; alternativa libre: modelos Opus-MT,Alta,Pendiente,Sin pruebas,No conserva diseño
-Gestión documental,Carpetas y subcarpetas,,"V: TargetDirActivity, MoveCopyActivity",G,L,Room (árbol por parent_id),Alta,Pendiente,Sin pruebas,
-Gestión documental,Etiquetas,"Crear, asignar, filtrar",V: TagManagerV3Activity,G,L,Room (N:M),Alta,Pendiente,Sin pruebas,
-Gestión documental,"Renombrar, mover, copiar, duplicar",,V: MoveOrCopyDocActivity,G,L,Room + archivos,Alta,Pendiente,Sin pruebas,
-Gestión documental,Papelera y recuperación,,"V: «Borrar», tsapp.recycling",G,L,Borrado lógico + purga a 30 días,Alta,Pendiente,Sin pruebas,
-Gestión documental,Favoritos y recientes,,I,G,L,Room,Alta,Pendiente,Sin pruebas,
-Gestión documental,"Búsqueda por nombre, fecha, etiqueta, contenido",,V: SearchNewActivity,G,L,Room + FTS5,Alta,Pendiente,Sin pruebas,
-Gestión documental,Ordenar y vista cuadrícula/lista con miniaturas,,V: «Modo de visualización»,G,L,Compose LazyGrid + caché de miniaturas,Alta,Pendiente,Sin pruebas,
-Gestión documental,Propiedades del documento,"Páginas, tamaño, fechas, resolución, OCR",V: DocPropertyActivity,G,L,Room,Alta,Pendiente,Sin pruebas,
-Gestión documental,Nombre automático,Plantilla de nombre y sugerencia,"V: DocNameSettingActivity, «Mejorando el nombre…»",G,L + S,Plantilla + fecha + primera línea OCR,Alta,Pendiente,Sin pruebas,
+Conversión,JPG/PNG/WEBP a PDF y PDF a JPG/PNG,,I,G,L,Ver Herramientas PDF,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Conversión,Traducción de documentos,Traducir texto OCR,V: «Traducción ROC en más de 60 idiomas»,P,S,ML Kit Translation en variante opcional; alternativa libre: modelos Opus-MT,Alta,Pendiente,Sin pruebas,No conserva diseño; ML Kit descartado por telemetría
+Gestión documental,Carpetas y subcarpetas,,"V: TargetDirActivity, MoveCopyActivity",G,L,Room (árbol por parent_id),Alta,Implementada,Prueba unitaria OK + compila; sin prueba en dispositivo,
+Gestión documental,Etiquetas,"Crear, asignar, filtrar",V: TagManagerV3Activity,G,L,Room (N:M),Alta,Pendiente,Sin pruebas,Tabla creada; falta interfaz
+Gestión documental,"Renombrar, mover, copiar, duplicar",,V: MoveOrCopyDocActivity,G,L,Room + archivos,Alta,Implementada,Prueba unitaria OK + compila; sin prueba en dispositivo,
+Gestión documental,Papelera y recuperación,,"V: «Borrar», tsapp.recycling",G,L,Borrado lógico + purga a 30 días,Alta,Implementada,Prueba unitaria OK + compila; sin prueba en dispositivo,30 días
+Gestión documental,Favoritos y recientes,,I,G,L,Room,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Gestión documental,"Búsqueda por nombre, fecha, etiqueta, contenido",,V: SearchNewActivity,G,L,Room + FTS5,Alta,Parcial,Compila en CI; sin prueba en dispositivo,Nombre y contenido; fecha y etiqueta pendientes
+Gestión documental,Ordenar y vista cuadrícula/lista con miniaturas,,V: «Modo de visualización»,G,L,Compose LazyGrid + caché de miniaturas,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Gestión documental,Propiedades del documento,"Páginas, tamaño, fechas, resolución, OCR",V: DocPropertyActivity,G,L,Room,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Gestión documental,Nombre automático,Plantilla de nombre y sugerencia,"V: DocNameSettingActivity, «Mejorando el nombre…»",G,L + S,Plantilla + fecha + primera línea OCR,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Plantilla con fecha
 Gestión documental,Cartera de tarjetas/certificados,Ficha con datos de la tarjeta,"V: CertificateCardBagActivity, CardDetailActivity",G,L,Room,Media,Pendiente,Sin pruebas,
 Gestión documental,Notas en documentos,,V: notes.activity.NoteActivity,G,L,Room,Alta,Pendiente,Sin pruebas,
 Gestión documental,Accesos directos y widget,Escanear desde inicio,"V: CaptureWidgetActivity, appwidget",G,L,App Shortcuts + Glance widget,Alta,Pendiente,Sin pruebas,
-Gestión documental,Abrir con / recibir archivos,Destino de Compartir,"V: ImportIntentActivity, ExternalOpenActivity",G,L,Intent filters,Alta,Pendiente,Sin pruebas,
+Gestión documental,Abrir con / recibir archivos,Destino de Compartir,"V: ImportIntentActivity, ExternalOpenActivity",G,L,Intent filters,Alta,Implementada,Compila en CI; sin prueba en dispositivo,Imágenes y PDF
 Gestión documental,Recibir ZIP,Descomprimir,V: CompressedFileReceiverActivity,G,L,java.util.zip,Alta,Pendiente,Sin pruebas,
-Gestión documental,Limpieza de caché,,"V: CacheSettingActivity, DataDeepCleanActivity",G,L,Gestor de caché,Alta,Pendiente,Sin pruebas,
+Gestión documental,Limpieza de caché,,"V: CacheSettingActivity, DataDeepCleanActivity",G,L,Gestor de caché,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 IA,Clasificación automática del tipo de documento,,"V: liboctopus_classifier, aidetect.*",?,L,Modelo MobileNetV3 propio (ONNX/TFLite) + reglas sobre OCR,Media,Pendiente,Sin pruebas,Requiere entrenar con dataset público (RVL-CDIP)
 IA,"Extracción de datos (fechas, importes, RUC)",,I,P,S,Regex + heurística; NER opcional,Media,Pendiente,Sin pruebas,
 IA,Resumen y chat sobre el documento,"«Pregunta a la IA», Chat de IA de CS","V: csai.*, «Chat de IA de CS»",P,S,"LLM local pequeño (p. ej. Gemma 2B vía MediaPipe LLM, descarga ~1,5 GB) opcional",Baja,Pendiente,Sin pruebas,Solo en móviles con ≥ 8 GB RAM
 IA,Detección de imágenes generadas por IA,«Probabilidad de IA»,V: aidetect.DetectionResultActivity,P,S,No se implementa,—,Excluida,No aplica,Sin modelo local confiable
-Exportar y compartir,"PDF, JPG, PNG, WEBP, TXT, DOCX, XLSX, ZIP",,V: ExportDocumentSettingActivity,G/P,L,Exportadores propios,Alta,Pendiente,Sin pruebas,
-Exportar y compartir,Guardar en carpeta elegida,,I,G,L,SAF (ACTION_CREATE_DOCUMENT / OPEN_DOCUMENT_TREE),Alta,Pendiente,Sin pruebas,
-Exportar y compartir,"Compartir (WhatsApp, correo, Bluetooth, otras apps)",,V: ImageShareActivity,G,L,Intent ACTION_SEND + FileProvider,Alta,Pendiente,Sin pruebas,
+Exportar y compartir,"PDF, JPG, PNG, WEBP, TXT, DOCX, XLSX, ZIP",,V: ExportDocumentSettingActivity,G/P,L,Exportadores propios,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Exportar y compartir,Guardar en carpeta elegida,,I,G,L,SAF (ACTION_CREATE_DOCUMENT / OPEN_DOCUMENT_TREE),Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Exportar y compartir,"Compartir (WhatsApp, correo, Bluetooth, otras apps)",,V: ImageShareActivity,G,L,Intent ACTION_SEND + FileProvider,Alta,Implementada,Compila en CI; sin prueba en dispositivo,También varios documentos a la vez
 Exportar y compartir,Compartir por enlace/QR en la nube,Enlace con caducidad,"V: miniprogram.*, SecureLinkActivity",P,S,No se implementa,—,Excluida,No aplica,Requiere servidor
-Exportar y compartir,Elegir calidad y comprimir al compartir,,V: ImageCompressActivity,G,L,Re-codificación,Alta,Pendiente,Sin pruebas,
-Respaldo y sincronización,Copia de seguridad local cifrada,Biblioteca completa + metadatos + ajustes,V: BackUpActivity,?,L,ZIP + AES-256-GCM (clave derivada con Argon2/PBKDF2),Alta,Pendiente,Sin pruebas,
-Respaldo y sincronización,Restaurar en otro dispositivo,,V: MigrateActivity,?,L,Importador del mismo formato,Alta,Pendiente,Sin pruebas,
+Exportar y compartir,Elegir calidad y comprimir al compartir,,V: ImageCompressActivity,G,L,Re-codificación,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Respaldo y sincronización,Copia de seguridad local cifrada,Biblioteca completa + metadatos + ajustes,V: BackUpActivity,?,L,ZIP + AES-256-GCM (clave derivada con Argon2/PBKDF2),Alta,Implementada,Compila en CI; sin prueba en dispositivo,AES-256-GCM por bloques
+Respaldo y sincronización,Restaurar en otro dispositivo,,V: MigrateActivity,?,L,Importador del mismo formato,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
 Respaldo y sincronización,Respaldo automático,,V: AutoUploadSettingActivity,P,S,WorkManager periódico a carpeta SAF,Alta,Pendiente,Sin pruebas,
-Respaldo y sincronización,Google Drive / OneDrive / Box / Dropbox,Subida a la nube del usuario,"V: webstorage.googleaccount, microsoft, box, baidu",P,S,"WebDAV (Nextcloud, etc.) primero; Drive vía SAF del proveedor",Media,Pendiente,Sin pruebas,"Drive/OneDrive vía su app instalada y SAF, sin SDK ni credenciales propias"
+Respaldo y sincronización,Google Drive / OneDrive / Box / Dropbox,Subida a la nube del usuario,"V: webstorage.googleaccount, microsoft, box, baidu",P,S,"WebDAV (Nextcloud, etc.) primero; Drive vía SAF del proveedor",Media,Parcial,Compila en CI; sin prueba en dispositivo,"Drive/OneDrive vía su app instalada y SAF, sin SDK ni credenciales propias; Guardando la copia en la carpeta del proveedor (SAF)"
 Respaldo y sincronización,Sincronización con cuenta CamScanner,,"V: tsapp.account.*, SyncStateActivity",P,S,No aplica,—,Excluida,No aplica,Sin cuentas en la app propia
-Seguridad,Bloqueo con PIN/contraseña,,V: SecuritySettingActivity,G,L,Hash Argon2/PBKDF2 en DataStore cifrado,Alta,Pendiente,Sin pruebas,
-Seguridad,Biometría,,V: BioAuthActivity,G,L,BiometricPrompt,Alta,Pendiente,Sin pruebas,
-Seguridad,Carpetas y documentos protegidos,,"V: DirEncryptActivity, DocEncryptActivity",P,L,Cifrado de archivos con clave en Android Keystore,Alta,Pendiente,Sin pruebas,
-Seguridad,Base de datos cifrada,,V: libwcdb,G,L,SQLCipher,Alta,Pendiente,Sin pruebas,
+Seguridad,Bloqueo con PIN/contraseña,,V: SecuritySettingActivity,G,L,Hash Argon2/PBKDF2 en DataStore cifrado,Alta,Implementada,Compila en CI; sin prueba en dispositivo,"PBKDF2, espera creciente tras 5 errores"
+Seguridad,Biometría,,V: BioAuthActivity,G,L,BiometricPrompt,Alta,Implementada,Compila en CI; sin prueba en dispositivo,
+Seguridad,Carpetas y documentos protegidos,,"V: DirEncryptActivity, DocEncryptActivity",P,L,Cifrado de archivos con clave en Android Keystore,Alta,Pendiente,Sin pruebas,Solo bloqueo general de la app
+Seguridad,Base de datos cifrada,,V: libwcdb,G,L,SQLCipher,Alta,Pendiente,Sin pruebas,SQLCipher pendiente
 Seguridad,Borrado seguro,,P,—,L,Sobrescritura antes de borrar (best effort en flash),Media,Pendiente,Sin pruebas,En memoria flash no se garantiza
-Seguridad,"Sin publicidad, rastreo ni telemetría",,V: CamScanner incluye 9+ SDK de anuncios/analítica,—,—,Sin dependencias de red salvo las opcionales,Alta,Pendiente,Sin pruebas,
+Seguridad,"Sin publicidad, rastreo ni telemetría",,V: CamScanner incluye 9+ SDK de anuncios/analítica,—,—,Sin dependencias de red salvo las opcionales,Alta,Implementada,Verificado en CI: el APK no tiene permiso de Internet,
 Comerciales (se excluyen),"Compras, suscripciones, cupones",,"V: purchase.*, market.* (16 pantallas)",—,S,No se implementa,—,Excluida,No aplica,
 Comerciales (se excluyen),Anuncios,,V: 25 pantallas de anuncios,—,S,No se implementa,—,Excluida,No aplica,
 Comerciales (se excluyen),"Cuentas, empresa, equipos, centro de mensajes",,"V: tsapp.account.*, enterprise.*, message.*",—,S,No se implementa,—,Excluida,No aplica,Uso personal sin cuenta

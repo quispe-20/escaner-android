@@ -1,77 +1,86 @@
 # PROJECT_STATUS.md — Escáner documental Android (sustituto personal de CamScanner)
 
-Última actualización: 2026-12-21 · Sesión 1 (continuación: Fase 3a escrita)
+Última actualización: 2026-12-21 · Sesión 1 · Versión 1.0.0 (versionCode 2)
 
-## Estado general
+## Resumen
 
 | Fase | Estado |
 |---|---|
-| 1. Auditoría funcional del XAPK | Completada (análisis estático; sin pruebas dinámicas) |
-| 2. Diseño del sistema (arquitectura, BD, módulos, tecnologías) | Completada en documento; propuesta visual de pantallas pendiente |
-| 3. Núcleo (cámara, escaneo, bordes, filtros, biblioteca, PDF) | 3a compilada en GitHub Actions (verde); pendiente prueba en teléfono. 3b y 3c no iniciadas |
-| 4. Herramientas avanzadas (OCR, edición, conversión, PDF completo) | No iniciada |
-| 5. Complementos (IA, seguridad, respaldo, sincronización) | No iniciada |
-| 6. Pruebas y optimización | No iniciada |
-| 7. Compilación y entrega | No iniciada |
+| 1. Auditoría funcional del XAPK | Completada (análisis estático; sin pruebas en emulador) |
+| 2. Diseño del sistema | Completado (informe con arquitectura y BD). La propuesta visual previa de pantallas se omitió a pedido del usuario («termina») |
+| 3. Núcleo (cámara, bordes, filtros, biblioteca, PDF) | Implementado y compilado |
+| 4. Herramientas avanzadas (OCR, edición, conversión, PDF) | Implementado y compilado (con funciones parciales, ver matriz) |
+| 5. Complementos (seguridad, respaldo) | PIN, huella y respaldo cifrado implementados; IA y cifrado de BD pendientes |
+| 6. Pruebas | Pruebas unitarias de lógica + compilación en CI. **Falta probar en un teléfono real** |
+| 7. Entrega | APK release firmado generado en GitHub Actions (47 MB, solo ARM64) |
 
-## Funcionalidades completadas
+Matriz detallada (117 funciones): `docs/matriz_funcionalidades.csv` → 58 implementadas, 17 parciales, 33 pendientes, 9 excluidas.
 
-La Fase 3a compila y sus pruebas unitarias pasan en GitHub Actions (ejecución 50866941884). APK de desarrollo: 59,9 MB. Falta probarla en un teléfono real.
+## Funcionalidades completadas (compiladas, sin prueba en dispositivo)
 
-Fase 3a:
-- Proyecto Gradle multimódulo (`:app`, `:core:domain`, `:core:data`, `:core:ui`), catálogo de versiones, wrapper Gradle 8.14.3.
-- Base de datos Room v1: carpetas, documentos, páginas, OCR + índice FTS4, etiquetas; esquema exportado a `core/data/schemas`.
-- Biblioteca: crear, renombrar y eliminar carpetas (solo vacías), navegación por subcarpetas con migas de pan, lista/cuadrícula, 6 órdenes, favoritos, renombrar documento, papelera con restaurar, borrar definitivo y vaciado automático a 30 días.
-- Inicio con búsqueda por nombre y recientes; Configuración con tema (sistema/claro/oscuro) y versión.
-- Navegación inferior de 5 secciones; Escanear y Herramientas muestran honestamente que llegan en fases siguientes.
-- 6 pruebas unitarias de casos de uso (`core/domain/src/test`).
-- Workflow de GitHub Actions: pruebas + APK de desarrollo firmado con clave fija.
+- **Escaneo:** CameraX con detección de bordes en vivo (OpenCV), disparo automático por estabilidad, flash, enfoque táctil, exposición, zoom, modo individual y lote, aviso de foto borrosa, importación múltiple desde galería, calidad configurable (2.000/3.000/4.000 px), original conservado.
+- **Modos:** documento, lote, DNI/tarjeta (anverso y reverso en A4 a tamaño real), pasaporte, libro (separa páginas), pizarra, foto, lector QR/barras con historial.
+- **Revisión:** recorte con 4 esquinas y lupa, detección automática, imagen completa, giro, reordenar, eliminar, vista previa del resultado, 11 filtros, aplicar filtro a todas.
+- **Documentos:** carpetas y subcarpetas, renombrar, mover, duplicar, favoritos, recientes, papelera (30 días), lista/cuadrícula con miniaturas, 6 órdenes, selección múltiple (compartir como PDF o borrar), propiedades, búsqueda por nombre y por texto OCR.
+- **Páginas:** editar recorte desde el original, filtros, brillo/contraste, giro, comparar con original, restaurar, agregar/duplicar/eliminar/mover páginas.
+- **Anotaciones:** lápiz, resaltador, rectángulo, línea, texto, firmas y sellos (dibujar o importar foto con fondo transparente), redacción irreversible (también reemplaza la foto original), deshacer/rehacer.
+- **OCR:** Tesseract 5 local (español + inglés incluidos; otros idiomas importando .traineddata), OCR automático al guardar, por página o documento, texto editable, copiar, PDF buscable.
+- **Exportar:** PDF (A3, A4, A5, A6, Carta, Oficio, Legal, original, personalizado; orientación; márgenes; 5 calidades; capa OCR; contraseña AES-256; marca de agua; numeración; encabezado y pie), JPG, PNG, WEBP, ZIP, TXT, DOCX, XLSX; rango de páginas; compartir, guardar en carpeta (SAF) e imprimir.
+- **Herramientas PDF:** combinar, dividir, extraer, eliminar, reordenar, rotar, comprimir, proteger, quitar contraseña, numerar/marca de agua, PDF a imágenes, importar PDF a la biblioteca, imágenes a PDF, OCR de una imagen.
+- **Seguridad y respaldo:** bloqueo con PIN (PBKDF2, espera creciente tras 5 errores), huella/rostro, bloqueo al volver tras N segundos, pantalla protegida contra capturas cuando hay bloqueo, copia de seguridad completa cifrada (AES-256-GCM) y restauración.
+- **Privacidad:** el APK no tiene permiso de Internet (comprobado en cada compilación); sin anuncios, cuentas ni telemetría.
+- **Recepción:** «Compartir» y «Abrir con» desde otras apps (imágenes y PDF).
 
-## Funcionalidades pendientes
+## Pendientes y limitaciones reales
 
-Las 117 de `docs/matriz_funcionalidades.csv` (108 a implementar, 9 excluidas).
+Ver columna *Estado* de la matriz. Principales:
+- Probar todo en un teléfono real (no hubo emulador ni dispositivo).
+- Base de datos cifrada (SQLCipher) y protección individual de carpetas/documentos.
+- Etiquetas (tabla creada, sin interfaz), búsqueda por fecha/etiqueta, notas, widget.
+- PaddleOCR (más preciso en fotos), detección de idioma, OCR por región, manuscrito.
+- Reducción de ruido, enderezado automático, giro libre, saturación/temperatura.
+- Gran formato por costura, imagen larga, aplanado de curvatura de libros.
+- IA local (clasificación, extracción de RUC/importes, resumen), traducción.
+- Word/Excel/PPT a PDF (no viable sin motor de oficina: se indica alternativa).
+- Respaldo automático programado.
 
-## Archivos creados
+## Archivos principales
 
-- Fase 3a: `settings.gradle.kts`, `build.gradle.kts`, `gradle/libs.versions.toml`, `gradlew*`, `app/**`, `core/domain/**`, `core/data/**`, `core/ui/**`, `.github/workflows/build.yml`, `keystore/compartida-debug.jks`, `README.md`
-
-- `PROJECT_STATUS.md` (este archivo)
-- `docs/matriz_funcionalidades.csv` / `.json` — matriz comparativa completa
-- `docs/auditoria/` — datos crudos de la auditoría: manifiesto parseado, lista de actividades, librerías nativas
-- Informe de auditoría y arquitectura: documento compartido «Escáner documental Android: Fase 1 y 2»
+- `core/engine/`: `imaging/` (DocumentDetector, Perspective, Filters, Compose, Quad), `ocr/OcrEngine`, `pdf/` (PdfBuilder, PdfTools, PdfOptions), `export/OfficeWriters` (DOCX, XLSX, ZIP), `util/BitmapIo`.
+- `core/data/`: Room v2 (`db/`), `repository/DocumentStore`, `backup/BackupManager`, `security/Crypto`, `prefs/DataStoreSettingsRepository`.
+- `core/domain/`: modelos y casos de uso de carpetas y papelera.
+- `app/`: `scan/`, `ui/` (scan, review, documents, document, page, annotate, export, tools, qr, settings, lock, home), `util/` (Exporter, IncomingFiles), `navigation/`.
+- `.github/workflows/build.yml`: pruebas, APK release y debug, verificación de permisos y firma.
 
 ## Decisiones técnicas
 
-1. Kotlin + Jetpack Compose + Material 3, MVVM + Clean Architecture, Hilt, módulos Gradle `:app`, `:feature-*`, `:core-*`.
+1. Kotlin 2.1, Compose + Material 3, MVVM + Clean, Hilt, módulos `:app`, `:core:domain`, `:core:data`, `:core:engine`, `:core:ui`.
 2. minSdk 29 (Android 10), targetSdk 35, solo arm64-v8a.
-3. Compilación por defecto **sin librerías de Google que envíen métricas**: ML Kit queda como variante opcional (`flavor mlkit`) porque sus términos indican envío de métricas de uso a Google.
-4. OCR: PaddleOCR (ONNX Runtime) + Tesseract 5 (Tesseract4Android); es/en incluidos, resto descargable.
-5. QR/barras: ZXing. PDF: PdfBox-Android (crear/editar/cifrar) + PdfRenderer/Pdfium (render).
-6. BD: Room + SQLCipher + FTS5. Páginas como archivos (original + procesada + miniatura); solo metadatos en BD.
-7. Previsualización a 1.600 px; exportación desde el original a resolución completa; PDF grandes en streaming con temporal en disco.
-8. Excluido: fax, firma con terceros, enlaces en la nube, cuentas, detección de imágenes IA, quitar marcas de agua ajenas, anuncios y compras.
-9. Identificador de paquete propuesto: `pe.ecop.escaner` (las compilaciones de desarrollo usan `pe.ecop.escaner.dev`). Confirmar antes de la primera instalación: cambiarlo después obliga a reinstalar.
-10. Búsqueda de texto con FTS4 (lo que soporta Room) en lugar de FTS5.
-11. SQLCipher se pospone a la Fase 5 (con migración `sqlcipher_export`) para que la primera compilación tenga menos riesgo.
-12. Las pantallas viven en `:app` por ahora; se separarán en `:feature-*` cuando crezcan.
-13. Versiones: AGP 8.7.3, Kotlin 2.1.0, KSP 2.1.0-1.0.29, Hilt 2.53.1, Compose BOM 2024.12.01, Room 2.6.1. Se actualizarán cuando la primera compilación esté en verde.
-14. Clave de firma de desarrollo fija en el repositorio para poder actualizar sin desinstalar; la clave release será privada (secreto de GitHub).
+3. Sin librerías que envíen datos: ML Kit descartado (envía métricas); OCR con Tesseract; QR con ZXing. Permiso de Internet eliminado del manifiesto.
+4. OpenCV 4.12 (Maven Central), PdfBox-Android 2.0.27, Tesseract4Android 4.9.0 (JitPack), CameraX 1.4.1, Room 2.6.1 (plugin de esquemas).
+5. Cada página guarda original + procesada + miniatura; recorte, giro, filtro y ajustes se rehacen desde el original.
+6. Previsualización a 1.600 px; exportación desde la imagen procesada a resolución completa; PDF en streaming con temporales en disco.
+7. Migración Room v1→v2 escrita a mano (nunca destructiva).
+8. Release con R8 conservador: OpenCV, Tesseract, PdfBox y ZXing se conservan completos.
+9. Clave de firma única en el repositorio (`keystore/compartida-debug.jks`) para que cada APK se instale encima del anterior. Uso personal: no publicar en tiendas con esta clave.
+10. Identificador `pe.ecop.escaner` (release) y `pe.ecop.escaner.dev` (debug). Cambiarlo obliga a reinstalar.
 
-## Errores y limitaciones detectadas
+## Errores detectados y corregidos
 
-- El entorno de trabajo no tiene SDK de Android y bloquea `dl.google.com`, `maven.google.com`, `repo1.maven.org`, `services.gradle.org`: **no se puede compilar ni probar aquí**. Opciones: GitHub Actions (recomendada), habilitar esos dominios, o compilar en Android Studio local.
-- Repositorio: `quispe-20/escaner-android` (privado). Este entorno no puede descargar los artefactos de Actions (almacenamiento de Azure bloqueado); los resultados se verifican leyendo los registros.
-- El APK debug pesa 59,9 MB porque no se reduce el código y incluye todos los iconos de Material; la versión release (con R8) será mucho menor. Revisar en la Fase 3c.
-- No hubo emulador: disponibilidad gratis/premium de CamScanner deducida de sus textos, no verificada ejecutándola.
+| Fecha | Error | Corrección |
+|---|---|---|
+| 2026-12-21 | Room: «Empty schema file» por escritura paralela de esquemas debug/release | Plugin `androidx.room` con directorio de esquemas por variante |
+| 2026-12-21 | App sin acceso a la clase `Preferences` de DataStore | `api(datastore)` en `:core:data` |
+| 2026-12-21 | APK de 99 MB | R8 conservador + quitar modelo OSD: 47 MB |
 
 ## Pruebas realizadas
 
-- 2026-12-21: compilación CI en verde; `:core:domain:test` (6 pruebas de casos de uso) aprobado.
-- Auditoría: parseo de manifiesto (358 actividades, 27 servicios, 29 receptores, 22 proveedores, 41 permisos), 70 librerías nativas, detección de SDK en 16 .dex, 7.387 cadenas en español.
+Ver `docs/INFORME_PRUEBAS.md`.
 
 ## Próximas actividades
 
-1. ~~Elegir vía de compilación~~ → GitHub Actions, repositorio conectado y primera compilación en verde.
-2. Presentar propuesta visual de pantallas principales y flujo de navegación (Fase 2, pendiente).
-3. Que el usuario instale el APK de la Fase 3a y reporte fallos.
-4. Fase 3b–3c: cámara + bordes + filtros; biblioteca + PDF → primera versión instalable.
+1. Instalar el APK en el teléfono del usuario y recoger fallos (prioridad máxima).
+2. Corregir lo que aparezca en uso real (cámara, memoria con documentos grandes, OCR).
+3. SQLCipher + migración; etiquetas; reducción de ruido y deskew.
+4. PaddleOCR (ONNX) como motor alternativo.
+5. Pruebas instrumentadas en emulador de CI (documentos de 1/10/50/100/200 páginas).

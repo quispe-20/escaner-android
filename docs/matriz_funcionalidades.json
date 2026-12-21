@@ -9,8 +9,8 @@
 "tec": "CameraX",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -22,8 +22,8 @@
 "tec": "CameraX + cola en memoria",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -34,9 +34,9 @@
 "dep": "L",
 "tec": "OpenCV (Canny + contornos) y modelo de segmentación ligero opcional",
 "viab": "Alta",
-"obs": "El modelo ML mejora fondos de bajo contraste",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "El modelo ML mejora fondos de bajo contraste; OpenCV Canny + Otsu; modelo ML no incluido",
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -48,8 +48,8 @@
 "tec": "Estabilidad del contorno + varianza del Laplaciano",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -61,8 +61,8 @@
 "tec": "OpenCV warpPerspective",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -73,9 +73,9 @@
 "dep": "L",
 "tec": "Compose Canvas",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Con lupa",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -86,9 +86,9 @@
 "dep": "L",
 "tec": "CameraX CameraControl",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Tocar para enfocar",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -100,8 +100,8 @@
 "tec": "Photo Picker de Android",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -112,9 +112,9 @@
 "dep": "L",
 "tec": "SAF + PdfBox-Android; Office: solo lectura de texto",
 "viab": "Media",
-"obs": "Render fiel de Office no es viable localmente sin motor de oficina",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Render fiel de Office no es viable localmente sin motor de oficina; PDF sí; Office no",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -126,8 +126,8 @@
 "tec": "Varianza del Laplaciano",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -151,9 +151,9 @@
 "dep": "L",
 "tec": "CameraX máxima resolución + guardado del original",
 "viab": "Alta",
-"obs": "Sin límite en la app propia",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Sin límite en la app propia; Hasta 4.000 px",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -165,8 +165,8 @@
 "tec": "Almacenamiento doble por página",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -203,9 +203,9 @@
 "dep": "L",
 "tec": "Flujo de lote con orden intercalado",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Modo Lote o DNI",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -216,9 +216,9 @@
 "dep": "L",
 "tec": "Plantilla ID-1 (85,6×54 mm) + composición en A4",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Ambas caras en A4 a tamaño real",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -230,8 +230,8 @@
 "tec": "Plantilla ID-3 (125×88 mm)",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -242,9 +242,9 @@
 "dep": "L",
 "tec": "Plantilla + OCR + extracción de contacto",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Modo documento + OCR; sin ficha de contacto",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -255,9 +255,9 @@
 "dep": "L",
 "tec": "Detección del lomo + dewarp por líneas de texto (OpenCV)",
 "viab": "Media",
-"obs": "El aplanado de curvatura fuerte es aproximado",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "El aplanado de curvatura fuerte es aproximado; Separa páginas; sin aplanar curvatura",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -269,8 +269,8 @@
 "tec": "Filtro específico (resta de fondo + realce de color)",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -281,9 +281,9 @@
 "dep": "L",
 "tec": "ZXing (local, sin telemetría)",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "ZXing + historial",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -294,9 +294,9 @@
 "dep": "S (inferido)",
 "tec": "OCR + reglas regex (RUC/fechas/importes) + modelo NER opcional",
 "viab": "Media",
-"obs": "Reglas iniciales para formato peruano",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Reglas iniciales para formato peruano; Escaneo + OCR; sin extraer campos",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -307,9 +307,9 @@
 "dep": "L",
 "tec": "Perfiles de modo (filtro + tamaño + nombre)",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Mediante filtros",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -320,9 +320,9 @@
 "dep": "L",
 "tec": "Filtro Fotografía",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Modo Foto",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -372,9 +372,9 @@
 "dep": "L",
 "tec": "Pipeline OpenCV propio",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "11 filtros",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -386,8 +386,8 @@
 "tec": "Estimación de fondo (dilatación + mediana) y división",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -398,9 +398,9 @@
 "dep": "L",
 "tec": "OpenCV LUT / convertTo / unsharp mask",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Brillo y contraste; resto pendiente",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -424,9 +424,9 @@
 "dep": "L",
 "tec": "OpenCV rotate / warpAffine",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "90°; giro libre pendiente",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -451,8 +451,8 @@
 "tec": "Compose",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -464,8 +464,8 @@
 "tec": "WorkManager",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -528,9 +528,9 @@
 "dep": "L + S",
 "tec": "PaddleOCR (ONNX) + Tesseract 5",
 "viab": "Alta",
-"obs": "CamScanner limita créditos; aquí sin límite",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "CamScanner limita créditos; aquí sin límite; Tesseract 5; PaddleOCR pendiente",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -542,8 +542,8 @@
 "tec": "WorkManager + servicio en primer plano",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -568,8 +568,8 @@
 "tec": "Editor Compose",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -581,8 +581,8 @@
 "tec": "PdfBox-Android: texto con modo de render invisible",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -593,9 +593,9 @@
 "dep": "L",
 "tec": "SQLite FTS5",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "FTS4",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -606,9 +606,9 @@
 "dep": "L",
 "tec": "traineddata de Tesseract descargables (tessdata_fast)",
 "viab": "Alta",
-"obs": "es/en incluidos en el APK",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "es/en incluidos en el APK; es/en incluidos; otros importando .traineddata",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -632,9 +632,9 @@
 "dep": "S",
 "tec": "Detección de líneas OpenCV + OCR por celda",
 "viab": "Media",
-"obs": "Tablas sin bordes: menor precisión",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Tablas sin bordes: menor precisión; Heurística por espacios en XLSX",
+"estado": "Parcial",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -659,8 +659,8 @@
 "tec": "Compose Canvas + modelo de capas vectoriales",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -671,9 +671,9 @@
 "dep": "L",
 "tec": "Canvas + PNG transparente cifrado",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Dibujar o importar foto",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -698,8 +698,8 @@
 "tec": "Biblioteca de sellos",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -710,9 +710,9 @@
 "dep": "L",
 "tec": "Render en exportación",
 "viab": "Alta",
-"obs": "Nunca obligatoria",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Nunca obligatoria; Al exportar PDF",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -737,8 +737,8 @@
 "tec": "PdfBox-Android",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -749,9 +749,9 @@
 "dep": "S",
 "tec": "Rectángulos quemados en la imagen + eliminar capa de texto en esa zona; detección automática por regex (DNI, teléfonos)",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Manual e irreversible; detección automática pendiente",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -763,8 +763,8 @@
 "tec": "Pila de comandos + original conservado",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -788,9 +788,9 @@
 "dep": "L",
 "tec": "PdfBox-Android",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "9 tamaños, márgenes, orientación, 5 calidades",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -801,9 +801,9 @@
 "dep": "L",
 "tec": "PdfRenderer / Pdfium",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "PDF importado como páginas",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -815,8 +815,8 @@
 "tec": "PdfBox PDFMergerUtility en streaming",
 "viab": "Alta",
 "obs": "Sin límite (memoria temporal en disco)",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -828,8 +828,8 @@
 "tec": "PdfBox-Android",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -841,8 +841,8 @@
 "tec": "Re-codificación JPEG/escala de imágenes; JBIG2 opcional",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -853,9 +853,9 @@
 "dep": "L",
 "tec": "Pdfium render",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Imágenes sí; imagen larga no",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -866,9 +866,9 @@
 "dep": "L",
 "tec": "PdfBox StandardProtectionPolicy",
 "viab": "Alta",
-"obs": "Quitar solo con la contraseña correcta",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Quitar solo con la contraseña correcta; AES-256",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -879,9 +879,9 @@
 "dep": "L",
 "tec": "Render + anotación + reescritura",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Importándolo (se rasteriza)",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -919,8 +919,8 @@
 "tec": "Android Print Framework",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -944,9 +944,9 @@
 "dep": "S",
 "tec": "OCR con posiciones + generador DOCX propio escrito en XML OOXML directo (sin Apache POI)",
 "viab": "Media",
-"obs": "Conserva párrafos y orden; no el diseño exacto",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Conserva párrafos y orden; no el diseño exacto; Texto y párrafos, sin diseño",
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Conversión",
@@ -957,9 +957,9 @@
 "dep": "S",
 "tec": "Detección de tablas + generador XLSX (fastexcel, Apache 2.0)",
 "viab": "Media",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Tablas simples",
+"estado": "Parcial",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Conversión",
@@ -971,8 +971,8 @@
 "tec": "OCR",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Conversión",
@@ -983,7 +983,7 @@
 "dep": "S (inferido)",
 "tec": "Extraer texto y tablas y maquetar",
 "viab": "Baja",
-"obs": "Sin motor de oficina local el formato se pierde; se avisa al usuario",
+"obs": "Sin motor de oficina local el formato se pierde; se avisa al usuario; No viable sin motor de oficina; se indica alternativa",
 "estado": "Pendiente",
 "prueba": "Sin pruebas"
 },
@@ -1010,8 +1010,8 @@
 "tec": "Ver Herramientas PDF",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Conversión",
@@ -1022,7 +1022,7 @@
 "dep": "S",
 "tec": "ML Kit Translation en variante opcional; alternativa libre: modelos Opus-MT",
 "viab": "Alta",
-"obs": "No conserva diseño",
+"obs": "No conserva diseño; ML Kit descartado por telemetría",
 "estado": "Pendiente",
 "prueba": "Sin pruebas"
 },
@@ -1036,8 +1036,8 @@
 "tec": "Room (árbol por parent_id)",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1048,7 +1048,7 @@
 "dep": "L",
 "tec": "Room (N:M)",
 "viab": "Alta",
-"obs": "",
+"obs": "Tabla creada; falta interfaz",
 "estado": "Pendiente",
 "prueba": "Sin pruebas"
 },
@@ -1062,8 +1062,8 @@
 "tec": "Room + archivos",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1074,9 +1074,9 @@
 "dep": "L",
 "tec": "Borrado lógico + purga a 30 días",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "30 días",
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1088,8 +1088,8 @@
 "tec": "Room",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1100,9 +1100,9 @@
 "dep": "L",
 "tec": "Room + FTS5",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Nombre y contenido; fecha y etiqueta pendientes",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1114,8 +1114,8 @@
 "tec": "Compose LazyGrid + caché de miniaturas",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1127,8 +1127,8 @@
 "tec": "Room",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1139,9 +1139,9 @@
 "dep": "L + S",
 "tec": "Plantilla + fecha + primera línea OCR",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Plantilla con fecha",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1191,9 +1191,9 @@
 "dep": "L",
 "tec": "Intent filters",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Imágenes y PDF",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1218,8 +1218,8 @@
 "tec": "Gestor de caché",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "IA",
@@ -1283,8 +1283,8 @@
 "tec": "Exportadores propios",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Exportar y compartir",
@@ -1296,8 +1296,8 @@
 "tec": "SAF (ACTION_CREATE_DOCUMENT / OPEN_DOCUMENT_TREE)",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Exportar y compartir",
@@ -1308,9 +1308,9 @@
 "dep": "L",
 "tec": "Intent ACTION_SEND + FileProvider",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "También varios documentos a la vez",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Exportar y compartir",
@@ -1335,8 +1335,8 @@
 "tec": "Re-codificación",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Respaldo y sincronización",
@@ -1347,9 +1347,9 @@
 "dep": "L",
 "tec": "ZIP + AES-256-GCM (clave derivada con Argon2/PBKDF2)",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "AES-256-GCM por bloques",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Respaldo y sincronización",
@@ -1361,8 +1361,8 @@
 "tec": "Importador del mismo formato",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Respaldo y sincronización",
@@ -1386,9 +1386,9 @@
 "dep": "S",
 "tec": "WebDAV (Nextcloud, etc.) primero; Drive vía SAF del proveedor",
 "viab": "Media",
-"obs": "Drive/OneDrive vía su app instalada y SAF, sin SDK ni credenciales propias",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Drive/OneDrive vía su app instalada y SAF, sin SDK ni credenciales propias; Guardando la copia en la carpeta del proveedor (SAF)",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Respaldo y sincronización",
@@ -1412,9 +1412,9 @@
 "dep": "L",
 "tec": "Hash Argon2/PBKDF2 en DataStore cifrado",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "PBKDF2, espera creciente tras 5 errores",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Seguridad",
@@ -1426,8 +1426,8 @@
 "tec": "BiometricPrompt",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Seguridad",
@@ -1438,7 +1438,7 @@
 "dep": "L",
 "tec": "Cifrado de archivos con clave en Android Keystore",
 "viab": "Alta",
-"obs": "",
+"obs": "Solo bloqueo general de la app",
 "estado": "Pendiente",
 "prueba": "Sin pruebas"
 },
@@ -1451,7 +1451,7 @@
 "dep": "L",
 "tec": "SQLCipher",
 "viab": "Alta",
-"obs": "",
+"obs": "SQLCipher pendiente",
 "estado": "Pendiente",
 "prueba": "Sin pruebas"
 },
@@ -1478,8 +1478,8 @@
 "tec": "Sin dependencias de red salvo las opcionales",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Verificado en CI: el APK no tiene permiso de Internet"
 },
 {
 "mod": "Comerciales (se excluyen)",
