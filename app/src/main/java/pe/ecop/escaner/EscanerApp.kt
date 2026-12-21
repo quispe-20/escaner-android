@@ -2,6 +2,7 @@ package pe.ecop.escaner
 
 import android.app.Application
 import dagger.hilt.android.HiltAndroidApp
+import java.io.File
 import javax.inject.Inject
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +19,14 @@ class EscanerApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        // Vacía de la papelera lo que lleva más de 30 días. Se pasará a WorkManager en la Fase 3c.
-        appScope.launch { runCatching { purgeTrash(System.currentTimeMillis()) } }
+        appScope.launch {
+            // Vacía de la papelera lo que lleva más de 30 días.
+            runCatching { purgeTrash(System.currentTimeMillis()) }
+            // Restos de exportaciones e importaciones de sesiones anteriores.
+            runCatching {
+                listOf("exportados", "herramientas", "restaurar", "escaneo").forEach { File(cacheDir, it).deleteRecursively() }
+                cacheDir.listFiles { f -> f.name.startsWith("entrante_") || f.name.startsWith("dup_") }?.forEach { it.delete() }
+            }
+        }
     }
 }

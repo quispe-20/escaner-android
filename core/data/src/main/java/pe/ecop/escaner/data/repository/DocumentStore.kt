@@ -164,6 +164,20 @@ class DocumentStore @Inject constructor(
         heavy.withLock { withContext(Dispatchers.Default) { writeProcessed(page, bitmap, annotated) } }
             .also { refreshStats(page.documentId) }
 
+    /**
+     * Redacción irreversible: la imagen con las zonas tapadas reemplaza también al original
+     * (si no, «Restaurar» podría recuperar lo ocultado) y se borra el texto OCR de la página.
+     */
+    suspend fun replaceWithRedacted(page: PageEntity, bitmap: Bitmap): PageEntity = heavy.withLock {
+        withContext(Dispatchers.Default) {
+            val original = File(page.originalPath)
+            BitmapIo.saveJpeg(bitmap, original, 95)
+            val reset = page.copy(cropQuad = null, filter = ScanFilter.ORIGINAL.id, rotation = 0, brightness = 0, contrast = 1f)
+            dao.updatePage(reset)
+            writeProcessed(reset, bitmap, annotated = true)
+        }
+    }.also { refreshStats(page.documentId) }
+
     private suspend fun writeProcessed(page: PageEntity, bmp: Bitmap, annotated: Boolean): PageEntity {
         val dir = files.pageDir(page.documentId, page.id)
         // Nombre nuevo en cada cambio: así las miniaturas en caché no muestran la versión anterior.

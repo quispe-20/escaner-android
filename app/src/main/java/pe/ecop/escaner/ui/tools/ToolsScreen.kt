@@ -1,9 +1,27 @@
 package pe.ecop.escaner.ui.tools
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.TextSnippet
+import androidx.compose.material.icons.filled.CallMerge
+import androidx.compose.material.icons.filled.CallSplit
+import androidx.compose.material.icons.filled.Compress
+import androidx.compose.material.icons.filled.ContentCut
+import androidx.compose.material.icons.filled.DeleteSweep
+import androidx.compose.material.icons.filled.FileOpen
+import androidx.compose.material.icons.filled.FormatListNumbered
+import androidx.compose.material.icons.filled.Image
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.LockOpen
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.QrCodeScanner
+import androidx.compose.material.icons.filled.RotateRight
+import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -11,37 +29,53 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 
-private data class PlannedTool(val name: String, val phase: String)
+private fun iconFor(t: PdfTool): ImageVector = when (t) {
+    PdfTool.MERGE -> Icons.Filled.CallMerge
+    PdfTool.SPLIT -> Icons.Filled.CallSplit
+    PdfTool.EXTRACT -> Icons.Filled.ContentCut
+    PdfTool.DELETE -> Icons.Filled.DeleteSweep
+    PdfTool.REORDER -> Icons.Filled.SwapVert
+    PdfTool.ROTATE -> Icons.Filled.RotateRight
+    PdfTool.COMPRESS -> Icons.Filled.Compress
+    PdfTool.PROTECT -> Icons.Filled.Lock
+    PdfTool.UNLOCK -> Icons.Filled.LockOpen
+    PdfTool.DECORATE -> Icons.Filled.FormatListNumbered
+    PdfTool.TO_IMAGES -> Icons.Filled.Image
+    PdfTool.IMPORT_PDF -> Icons.Filled.FileOpen
+    PdfTool.IMAGES_TO_PDF -> Icons.Filled.PhotoLibrary
+    PdfTool.OCR_IMAGE -> Icons.AutoMirrored.Filled.TextSnippet
+}
 
-private val planned = listOf(
-    PlannedTool("Imágenes a PDF, tamaños de página y compresión", "Fase 3c"),
-    PlannedTool("OCR y PDF con texto buscable", "Fase 4"),
-    PlannedTool("Combinar, dividir, reordenar y rotar PDF", "Fase 4"),
-    PlannedTool("Firmas, sellos, anotaciones y redacción", "Fase 4"),
-    PlannedTool("Conversión a TXT, Word y Excel", "Fase 4"),
-    PlannedTool("Contraseñas de PDF", "Fase 4"),
-    PlannedTool("Bloqueo con PIN y huella, respaldo cifrado", "Fase 5"),
-)
-
-/** Lista informativa (sin botones) de lo que llegará; nada aquí simula una función. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ToolsScreen() {
+fun ToolsScreen(onTool: (String) -> Unit, onQr: () -> Unit) {
     Scaffold(topBar = { TopAppBar(title = { Text("Herramientas") }) }) { padding ->
         LazyColumn(Modifier.padding(padding)) {
             item {
-                Text(
-                    "Estas herramientas se activarán en las próximas versiones:",
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(16.dp),
+                ListItem(
+                    modifier = Modifier.clickable(onClick = onQr),
+                    leadingContent = { Icon(Icons.Filled.QrCodeScanner, null) },
+                    headlineContent = { Text("Leer código QR o de barras") },
+                    supportingContent = { Text("Con la cámara, sin conexión") },
                 )
             }
-            items(planned) { tool ->
+            items(PdfTool.entries) { t ->
                 ListItem(
-                    headlineContent = { Text(tool.name) },
-                    supportingContent = { Text(tool.phase) },
+                    modifier = Modifier.clickable { onTool(t.id) },
+                    leadingContent = { Icon(iconFor(t), null) },
+                    headlineContent = { Text(t.title) },
+                    supportingContent = { Text(t.description) },
+                )
+            }
+            item {
+                Text(
+                    "Word, Excel o PowerPoint a PDF: esta app no incluye un motor de oficina (no es viable sin conexión con calidad fiel). " +
+                        "Ábrelos en su app y usa Imprimir › Guardar como PDF; luego puedes importarlos aquí.",
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(16.dp),
                 )
             }
         }

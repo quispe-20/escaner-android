@@ -50,7 +50,32 @@ class DocumentsViewModel @Inject constructor(
     private val renameFolder: RenameFolderUseCase,
     private val deleteFolder: DeleteFolderUseCase,
     private val renameDocument: RenameDocumentUseCase,
+    val exporter: pe.ecop.escaner.util.Exporter,
 ) : ViewModel() {
+
+    private val _shareFiles = MutableStateFlow<List<java.io.File>>(emptyList())
+    val shareFiles: StateFlow<List<java.io.File>> = _shareFiles.asStateFlow()
+    private val _sharing = MutableStateFlow<String?>(null)
+    val sharing: StateFlow<String?> = _sharing.asStateFlow()
+
+    /** Genera un PDF por documento seleccionado y los comparte juntos. */
+    fun shareSelected() = viewModelScope.launch {
+        val ids = _selected.value.toList()
+        if (ids.isEmpty()) return@launch
+        try {
+            val files = ids.mapIndexed { i, id ->
+                _sharing.value = "Creando PDF ${i + 1} de ${ids.size}"
+                exporter.export(pe.ecop.escaner.util.ExportRequest(id, pe.ecop.escaner.util.ExportFormat.PDF, "",
+                    pe.ecop.escaner.engine.pdf.PdfOptions(ocrLayer = false))) { _, _, _ -> }.first()
+            }
+            _shareFiles.value = files
+            _selected.value = emptySet()
+        } catch (e: Exception) {
+            _message.value = "No se pudo compartir: ${e.message}"
+        } finally { _sharing.value = null }
+    }
+
+    fun consumeShare() { _shareFiles.value = emptyList() }
 
     private val path = MutableStateFlow<List<Folder>>(emptyList())
     private val sort = MutableStateFlow(SortOrder.DATE_DESC)
@@ -61,6 +86,22 @@ class DocumentsViewModel @Inject constructor(
 
     private val _dialogError = MutableStateFlow<String?>(null)
     val dialogError: StateFlow<String?> = _dialogError.asStateFlow()
+
+    private val _selected = MutableStateFlow<Set<Long>>(emptySet())
+    val selected: StateFlow<Set<Long>> = _selected.asStateFlow()
+
+    private val _openRequests = kotlinx.coroutines.flow.MutableSharedFlow<Long>(extraBufferCapacity = 1)
+    val openRequests: kotlinx.coroutines.flow.SharedFlow<Long> = _openRequests
+
+    fun open(id: Long) { _openRequests.tryEmit(id) }
+    fun toggleSelect(id: Long) = _selected.update { if (id in it) it - id else it + id }
+    fun clearSelection() { _selected.value = emptySet() }
+    fun trashSelected() = viewModelScope.launch {
+        val ids = _selected.value
+        ids.forEach { repo.moveDocumentToTrash(it, System.currentTimeMillis()) }
+        _selected.value = emptySet()
+        _message.value = "${ids.size} documento(s) movido(s) a la papelera"
+    }
 
     private val _message = MutableStateFlow<String?>(null)
     val message: StateFlow<String?> = _message.asStateFlow()

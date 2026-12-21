@@ -1,7 +1,17 @@
 package pe.ecop.escaner.ui.documents
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Share
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.ListItemDefaults
+import androidx.compose.ui.layout.ContentScale
+import coil.compose.AsyncImage
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,12 +77,14 @@ import pe.ecop.escaner.ui.components.ConfirmDialog
 import pe.ecop.escaner.ui.components.EmptyState
 import pe.ecop.escaner.ui.components.NameDialog
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
 @Composable
 fun DocumentsScreen(
     onOpenTrash: () -> Unit,
+    onOpenDocument: (Long) -> Unit,
     viewModel: DocumentsViewModel = hiltViewModel(),
 ) {
+    val selected by viewModel.selected.collectAsStateWithLifecycle()
     val state by viewModel.state.collectAsStateWithLifecycle()
     val dialog by viewModel.dialog.collectAsStateWithLifecycle()
     val dialogError by viewModel.dialogError.collectAsStateWithLifecycle()
@@ -81,6 +93,15 @@ fun DocumentsScreen(
     var sortMenu by remember { mutableStateOf(false) }
 
     BackHandler(enabled = state.path.isNotEmpty()) { viewModel.goUp() }
+
+    LaunchedEffect(Unit) { viewModel.openRequests.collect { onOpenDocument(it) } }
+    val shareFiles by viewModel.shareFiles.collectAsStateWithLifecycle()
+    val sharing by viewModel.sharing.collectAsStateWithLifecycle()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    LaunchedEffect(shareFiles) {
+        if (shareFiles.isNotEmpty()) { ctx.startActivity(viewModel.exporter.shareIntent(shareFiles, "application/pdf")); viewModel.consumeShare() }
+    }
+    sharing?.let { androidx.compose.material3.AlertDialog(onDismissRequest = {}, confirmButton = {}, title = { Text(it) }, text = { androidx.compose.material3.LinearProgressIndicator(Modifier.fillMaxWidth()) }) }
 
     LaunchedEffect(message) {
         message?.let {
@@ -91,7 +112,14 @@ fun DocumentsScreen(
 
     Scaffold(
         topBar = {
-            TopAppBar(
+            if (selected.isNotEmpty()) TopAppBar(
+                title = { Text("${selected.size} seleccionado(s)") },
+                navigationIcon = { IconButton(onClick = viewModel::clearSelection) { Icon(Icons.Outlined.Close, "Cancelar selección") } },
+                actions = {
+                    IconButton(onClick = { viewModel.shareSelected() }) { Icon(Icons.Outlined.Share, "Compartir como PDF") }
+                    IconButton(onClick = viewModel::trashSelected) { Icon(Icons.Outlined.Delete, "Mover a la papelera") }
+                },
+            ) else TopAppBar(
                 title = { Text(state.path.lastOrNull()?.name ?: "Documentos", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 actions = {
                     Box {
@@ -144,8 +172,8 @@ fun DocumentsScreen(
                     message = "Crea carpetas para organizar tus documentos. " +
                         "Los escaneos aparecerán aquí cuando el escáner esté disponible.",
                 )
-                state.grid -> LibraryGrid(state, viewModel)
-                else -> LibraryList(state, viewModel)
+                state.grid -> LibraryGrid(state, viewModel, selected)
+                else -> LibraryList(state, viewModel, selected)
             }
         }
     }
@@ -212,8 +240,9 @@ private fun Breadcrumbs(path: List<Folder>, onRoot: () -> Unit, onLevel: (Int) -
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel) {
+private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel, selected: Set<Long>) {
     LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
         items(state.folders, key = { "f${it.id}" }) { folder ->
             ListItem(
@@ -224,8 +253,14 @@ private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel) {
             )
         }
         items(state.documents, key = { "d${it.id}" }) { doc ->
+            val isSel = doc.id in selected
             ListItem(
-                leadingContent = { Icon(Icons.Outlined.Description, contentDescription = null) },
+                modifier = Modifier.combinedClickable(
+                    onClick = { if (selected.isNotEmpty()) vm.toggleSelect(doc.id) else vm.open(doc.id) },
+                    onLongClick = { vm.toggleSelect(doc.id) },
+                ),
+                colors = if (isSel) ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else ListItemDefaults.colors(),
+                leadingContent = { Thumb(doc.thumbnailPath, 48) },
                 headlineContent = { Text(doc.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 supportingContent = { Text(Formats.documentLine(doc)) },
                 trailingContent = { DocumentMenu(doc, vm) },
@@ -234,8 +269,9 @@ private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel) {
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LibraryGrid(state: DocumentsUiState, vm: DocumentsViewModel) {
+private fun LibraryGrid(state: DocumentsUiState, vm: DocumentsViewModel, selected: Set<Long>) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
         contentPadding = PaddingValues(12.dp, 12.dp, 12.dp, 96.dp),
@@ -260,14 +296,16 @@ private fun LibraryGrid(state: DocumentsUiState, vm: DocumentsViewModel) {
             item(span = { GridItemSpan(maxLineSpan) }) { Box(Modifier.padding(4.dp)) }
         }
         items(state.documents, key = { "d${it.id}" }) { doc ->
-            Card {
+            val isSel = doc.id in selected
+            Card(
+                modifier = Modifier.combinedClickable(
+                    onClick = { if (selected.isNotEmpty()) vm.toggleSelect(doc.id) else vm.open(doc.id) },
+                    onLongClick = { vm.toggleSelect(doc.id) },
+                ),
+                colors = if (isSel) CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer) else CardDefaults.cardColors(),
+            ) {
                 Column(Modifier.padding(12.dp)) {
-                    Icon(
-                        Icons.Outlined.Description,
-                        contentDescription = null,
-                        modifier = Modifier.align(Alignment.CenterHorizontally).padding(16.dp),
-                        tint = MaterialTheme.colorScheme.primary,
-                    )
+                    Box(Modifier.fillMaxWidth().height(150.dp), contentAlignment = Alignment.Center) { Thumb(doc.thumbnailPath, 150) }
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
                             doc.title,
@@ -320,6 +358,12 @@ private fun DocumentMenu(doc: DocumentSummary, vm: DocumentsViewModel) {
             })
         }
     }
+}
+
+@Composable
+private fun Thumb(path: String?, sizeDp: Int) {
+    if (path == null) Icon(Icons.Outlined.Description, contentDescription = null, modifier = Modifier.size(sizeDp.dp / 2))
+    else AsyncImage(model = java.io.File(path), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.size(sizeDp.dp))
 }
 
 private fun sortLabel(order: SortOrder) = when (order) {
