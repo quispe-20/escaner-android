@@ -121,7 +121,6 @@ class AnnotateViewModel @Inject constructor(
                     val full = BitmapIo.decode(File(p.processedPath ?: p.originalPath), 0)
                     val mutable = if (full.isMutable) full else full.copy(Bitmap.Config.ARGB_8888, true).also { full.recycle() }
                     AnnotationRenderer.draw(mutable, ops) { image(it) }
-                    mutable
                 }
                 if (ops.any { it is Annotation.Redact }) store.replaceWithRedacted(p, result)
                 else store.replaceProcessed(p, result, annotated = true)

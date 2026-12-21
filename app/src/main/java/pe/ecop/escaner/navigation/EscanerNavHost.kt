@@ -103,6 +103,9 @@ fun EscanerNavHost(
             when (req) {
                 NavRequest.Review -> navController.navigate(Routes.REVIEW)
                 is NavRequest.Document -> navController.navigate(Routes.document(req.id))
+                NavRequest.Scan -> startScan()
+                NavRequest.Qr -> navController.navigate(Routes.QR)
+                is NavRequest.Tool -> navController.navigate(Routes.tool(req.id))
             }
             incoming.consumeNav()
         }

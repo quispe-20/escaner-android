@@ -130,7 +130,7 @@ fun ExportScreen(onBack: () -> Unit, viewModel: ExportViewModel = hiltViewModel(
 
                 when (form.format) {
                     ExportFormat.PDF -> PdfOptionsForm(viewModel)
-                    ExportFormat.JPG, ExportFormat.PNG, ExportFormat.WEBP, ExportFormat.ZIP -> {
+                    ExportFormat.JPG, ExportFormat.PNG, ExportFormat.WEBP, ExportFormat.ZIP, ExportFormat.LONG, ExportFormat.PPTX -> {
                         Section("Calidad de imagen")
                         Chips(listOf(60, 75, 90, 100), form.imageQuality, { if (it == 100) "Máxima" else "$it %" }) { q -> viewModel.update { it.copy(imageQuality = q) } }
                         Section("Resolución")

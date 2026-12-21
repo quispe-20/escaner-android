@@ -142,6 +142,27 @@ class SettingsViewModel @Inject constructor(
             .onFailure { _message.value = it.message }
     }
 
+    fun dbEncrypted(): Boolean = !pe.ecop.escaner.data.security.DbEncryption.isPlaintext(context.getDatabasePath(pe.ecop.escaner.data.db.AppDatabase.NAME))
+
+    fun configureAutoBackup(tree: Uri, password: String, days: Int) = viewModelScope.launch {
+        runCatching {
+            context.contentResolver.takePersistableUriPermission(tree, Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
+            val sealed = pe.ecop.escaner.data.security.KeystoreBox.seal(password.toByteArray(Charsets.UTF_8))
+            prefs.setAutoBackup(tree.toString(), sealed, days)
+            pe.ecop.escaner.work.AutoBackupWorker.schedule(context, days)
+            pe.ecop.escaner.work.AutoBackupWorker.runNow(context)
+        }.onSuccess { _message.value = "Copia automática activada; se hace una ahora" }
+            .onFailure { _message.value = "No se pudo activar: ${it.message}" }
+    }
+
+    fun setAutoBackupDays(days: Int) = viewModelScope.launch {
+        val s = prefs.current()
+        prefs.setAutoBackup(s.autoBackupUri, null, days)
+        pe.ecop.escaner.work.AutoBackupWorker.schedule(context, days)
+    }
+
+    fun backupNow() { pe.ecop.escaner.work.AutoBackupWorker.runNow(context); _message.value = "Copia en curso en segundo plano" }
+
     fun ocrLanguages(): List<String> =
         File(context.filesDir, "tesseract/tessdata").listFiles().orEmpty()
             .map { it.name.removeSuffix(".traineddata") }.filter { it != "osd" && !it.contains('.') }
@@ -162,6 +183,8 @@ fun SettingsScreen(onOpenTrash: () -> Unit, viewModel: SettingsViewModel = hiltV
     var backupDialog by remember { mutableStateOf<Uri?>(null) }
     var restoreDialog by remember { mutableStateOf<Uri?>(null) }
     var templateDialog by remember { mutableStateOf(false) }
+    var autoTree by remember { mutableStateOf<Uri?>(null) }
+    val pickTree = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { it?.let { u -> autoTree = u } }
 
     val createBackup = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("application/octet-stream")) { it?.let { u -> backupDialog = u } }
     val openBackup = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { it?.let { u -> restoreDialog = u } }
@@ -225,8 +248,33 @@ fun SettingsScreen(onOpenTrash: () -> Unit, viewModel: SettingsViewModel = hiltV
                 modifier = Modifier.clickable { openBackup.launch(arrayOf("*/*")) },
             )
 
+            if (s.autoBackupUri == null) {
+                ListItem(
+                    headlineContent = { Text("Copia automática") },
+                    supportingContent = { Text("Elige una carpeta (por ejemplo la de Drive o una tarjeta) y la app guardará allí copias cifradas periódicas. Conserva las 3 últimas.") },
+                    modifier = Modifier.clickable { pickTree.launch(null) },
+                )
+            } else {
+                Text("Copia automática cada", Modifier.padding(horizontal = 16.dp), style = MaterialTheme.typography.bodyMedium)
+                ChipRow(listOf(1, 7, 30, 0), s.autoBackupDays, { when (it) { 0 -> "Desactivada"; 1 -> "Día"; 7 -> "Semana"; else -> "Mes" } }) { viewModel.setAutoBackupDays(it) }
+                ListItem(
+                    headlineContent = { Text("Última copia automática") },
+                    supportingContent = {
+                        Text(
+                            (if (s.lastAutoBackup > 0) Formats.date(s.lastAutoBackup) else "Aún no se ha hecho") +
+                                (s.lastAutoBackupError?.let { "\nÚltimo error: $it" } ?: "")
+                        )
+                    },
+                    trailingContent = { TextButton(onClick = viewModel::backupNow) { Text("Hacer ahora") } },
+                )
+            }
+
             Header("Almacenamiento")
             ListItem(headlineContent = { Text("Espacio usado") }, supportingContent = { Text(storage) })
+            ListItem(
+                headlineContent = { Text("Cifrado de la base de datos") },
+                supportingContent = { Text(if (viewModel.dbEncrypted()) "Activo: AES-256 (SQLCipher) con clave guardada en el Keystore del teléfono" else "No disponible en este equipo: la base sigue sin cifrar") },
+            )
             ListItem(headlineContent = { Text("Limpiar caché") }, supportingContent = { Text("Borra exportaciones temporales") }, modifier = Modifier.clickable { viewModel.clearCache() })
             ListItem(headlineContent = { Text("Papelera") }, modifier = Modifier.clickable(onClick = onOpenTrash))
 
@@ -295,6 +343,12 @@ fun SettingsScreen(onOpenTrash: () -> Unit, viewModel: SettingsViewModel = hiltV
         PasswordDialog(
             title = "Restaurar copia", hint = "Se reemplazará la biblioteca actual.", confirm = false,
             onOk = { viewModel.restoreBackup(uri, it); restoreDialog = null }, onCancel = { restoreDialog = null },
+        )
+    }
+    autoTree?.let { tree ->
+        PasswordDialog(
+            title = "Contraseña de las copias automáticas", hint = "Mínimo 6 caracteres. Se guarda protegida en el Keystore del teléfono; la necesitarás para restaurar.", confirm = true,
+            onOk = { viewModel.configureAutoBackup(tree, it, 7); autoTree = null }, onCancel = { autoTree = null },
         )
     }
     if (templateDialog) {

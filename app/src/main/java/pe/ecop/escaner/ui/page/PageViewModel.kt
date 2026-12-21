@@ -32,6 +32,7 @@ enum class PageTab(val label: String) { VIEW("Ver"), CROP("Recortar"), ADJUST("F
 class PageViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val store: DocumentStore,
+    @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
 ) : ViewModel() {
 
     private val _pageId = MutableStateFlow(checkNotNull(savedState.get<Long>("pageId")))
@@ -131,6 +132,33 @@ class PageViewModel @Inject constructor(
     fun setFilter(f: ScanFilter) = work("Aplicando filtro") { store.updatePageSettings(_pageId.value, filter = f) }
 
     fun setAdjustments(a: Adjustments) = work("Aplicando ajustes") { store.updatePageSettings(_pageId.value, adjustments = a) }
+
+    fun setFineRotation(deg: Float) = work("Girando") { store.updatePageSettings(_pageId.value, fineRotation = deg) }
+
+    fun autoDeskew() = work("Enderezando") {
+        val a = store.autoDeskew(_pageId.value)
+        _message.value = if (a == 0f) "La página ya está derecha" else "Enderezada %.1f°".format(a)
+    }
+
+    // ---- OCR de una zona ----
+    private val _regionText = MutableStateFlow<String?>(null)
+    val regionText: StateFlow<String?> = _regionText.asStateFlow()
+    fun clearRegionText() { _regionText.value = null }
+
+    /** Reconoce solo el rectángulo [l,t,r,b] (fracciones 0–1 de la imagen procesada). */
+    fun ocrRegion(l: Float, t: Float, r: Float, b: Float) = work("Reconociendo la zona") {
+        val p = store.getPage(_pageId.value) ?: return@work
+        val text = withContext(Dispatchers.Default) {
+            val full = BitmapIo.decode(File(p.processedPath ?: p.originalPath), 3000)
+            val x = (minOf(l, r) * full.width).toInt().coerceIn(0, full.width - 1)
+            val y = (minOf(t, b) * full.height).toInt().coerceIn(0, full.height - 1)
+            val w = (kotlin.math.abs(r - l) * full.width).toInt().coerceIn(1, full.width - x)
+            val h = (kotlin.math.abs(b - t) * full.height).toInt().coerceIn(1, full.height - y)
+            val crop = Bitmap.createBitmap(full, x, y, w, h)
+            try { pe.ecop.escaner.engine.ocr.OcrEngine(appContext).recognize(crop).text } finally { crop.recycle(); full.recycle() }
+        }
+        _regionText.value = text.ifBlank { "(No se encontró texto en la zona)" }
+    }
 
     fun rotate(delta: Int) = work("Girando") {
         val p = page.value ?: return@work

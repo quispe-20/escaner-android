@@ -119,6 +119,15 @@ fun AnnotateScreen(onDone: () -> Unit, viewModel: AnnotateViewModel = hiltViewMo
                     onTextAt = { textAt = it }, onSignatureAt = { pickSignature = it })
                 if (saving) CircularProgressIndicator()
             }
+            if (tool == Tool.ERASE) {
+                Text(
+                    "Pinta sobre manchas, sellos o escritura a mano: al guardar se rellenan con el fondo cercano.",
+                    style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
+                )
+            }
+            if (tool == Tool.DATE) {
+                Text("Toca donde quieras poner la fecha de hoy.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
+            }
             if (tool == Tool.REDACT) {
                 Text(
                     "Las zonas ocultas se graban en la imagen y también reemplazan la foto original: no se podrán recuperar.",
@@ -228,6 +237,7 @@ private fun DrawingSurface(
                         val p = norm(o)
                         when (currentTool) {
                             Tool.TEXT -> onTextAt(p)
+                            Tool.DATE -> vm.add(Annotation.Text(java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale("es", "PE")).format(java.util.Date()), p, (currentWidth * 8f).coerceIn(0.015f, 0.08f), currentColor), activate = true)
                             Tool.SIGNATURE -> onSignatureAt(p)
                             else -> vm.clearActive()
                         }
@@ -248,6 +258,7 @@ private fun DrawingSurface(
                                 Tool.RECT -> vm.add(Annotation.Shape(NRect(p.x, p.y, p.x, p.y), currentColor, currentWidth, false))
                                 Tool.LINE -> vm.add(Annotation.Shape(NRect(p.x, p.y, p.x, p.y), currentColor, currentWidth, true))
                                 Tool.REDACT -> vm.add(Annotation.Redact(NRect(p.x, p.y, p.x, p.y)))
+                                Tool.ERASE -> vm.add(Annotation.Erase(listOf(p), currentWidth * 6f))
                                 else -> Unit
                             }
                         },
@@ -269,6 +280,7 @@ private fun DrawingSurface(
                                 is Annotation.Stroke -> if (currentTool == Tool.PEN || currentTool == Tool.HIGHLIGHT) vm.replaceLast(last.copy(points = last.points + p))
                                 is Annotation.Shape -> if (currentTool == Tool.RECT || currentTool == Tool.LINE) vm.replaceLast(last.copy(rect = NRect(start.x, start.y, p.x, p.y)))
                                 is Annotation.Redact -> if (currentTool == Tool.REDACT) vm.replaceLast(last.copy(rect = NRect(start.x, start.y, p.x, p.y)))
+                                is Annotation.Erase -> if (currentTool == Tool.ERASE) vm.replaceLast(last.copy(points = last.points + p))
                                 else -> Unit
                             }
                         },

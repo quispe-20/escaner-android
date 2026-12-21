@@ -20,6 +20,10 @@ import androidx.compose.material.icons.filled.PhotoLibrary
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.RotateRight
 import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.ViewDay
+import androidx.compose.material.icons.filled.Article
+import androidx.compose.material.icons.filled.FolderZip
+import androidx.compose.material.icons.filled.Numbers
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -47,6 +51,10 @@ private fun iconFor(t: PdfTool): ImageVector = when (t) {
     PdfTool.IMPORT_PDF -> Icons.Filled.FileOpen
     PdfTool.IMAGES_TO_PDF -> Icons.Filled.PhotoLibrary
     PdfTool.OCR_IMAGE -> Icons.AutoMirrored.Filled.TextSnippet
+    PdfTool.LONG_IMAGE, PdfTool.PDF_LONG -> Icons.Filled.ViewDay
+    PdfTool.TEXT_TO_PDF -> Icons.Filled.Article
+    PdfTool.IMPORT_ZIP -> Icons.Filled.FolderZip
+    PdfTool.COUNT -> Icons.Filled.Numbers
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

@@ -37,6 +37,8 @@ enum class ExportFormat(val label: String, val ext: String, val mime: String, va
     PNG("PNG", "png", "image/png"),
     WEBP("WEBP", "webp", "image/webp"),
     ZIP("ZIP de imágenes", "zip", "application/zip"),
+    LONG("Imagen larga (JPG)", "jpg", "image/jpeg"),
+    PPTX("PowerPoint (PPTX)", "pptx", "application/vnd.openxmlformats-officedocument.presentationml.presentation"),
     TXT("Texto (TXT)", "txt", "text/plain", needsOcr = true),
     DOCX("Word (DOCX)", "docx", "application/vnd.openxmlformats-officedocument.wordprocessingml.document", needsOcr = true),
     XLSX("Excel (XLSX)", "xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", needsOcr = true),
@@ -104,6 +106,26 @@ class Exporter @Inject constructor(
                 }
                 val out = File(dir, "$base.zip")
                 ZipUtil.zip(imgs, out)
+                File(dir, "img").deleteRecursively()
+                listOf(out)
+            }
+            ExportFormat.LONG -> {
+                val width = if (req.imageMaxSide > 0) minOf(req.imageMaxSide, 1600) else 1400
+                val bmps = pages.mapIndexed { i, p ->
+                    onProgress("Uniendo páginas", i + 1, pages.size)
+                    BitmapIo.decode(File(p.processedPath ?: p.originalPath), width)
+                }
+                val long = try { pe.ecop.escaner.engine.imaging.LongImage.join(bmps, width, gap = 12) } finally { bmps.forEach { it.recycle() } }
+                val out = File(dir, "$base.jpg"); BitmapIo.saveJpeg(long, out, req.imageQuality.coerceAtMost(95)); long.recycle()
+                listOf(out)
+            }
+            ExportFormat.PPTX -> {
+                val imgs = pages.mapIndexed { i, p ->
+                    onProgress("Preparando diapositivas", i + 1, pages.size)
+                    writeImage(p.processedPath ?: p.originalPath, File(dir, "img"), "d_${i + 1}", req.copy(format = ExportFormat.JPG, imageMaxSide = if (req.imageMaxSide == 0) 2400 else req.imageMaxSide))
+                }
+                val out = File(dir, "$base.pptx")
+                pe.ecop.escaner.engine.export.PptxWriter.write(imgs, out)
                 File(dir, "img").deleteRecursively()
                 listOf(out)
             }

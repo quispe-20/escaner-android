@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.selection.SelectionContainer
@@ -95,8 +96,9 @@ fun PdfToolScreen(onBack: () -> Unit, onOpenDocument: (Long) -> Unit, viewModel:
         when {
             tool.images && tool.multi -> pickImages.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
             tool.images -> pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
-            tool.multi -> pickPdfs.launch(arrayOf("application/pdf"))
-            else -> pickPdf.launch(arrayOf("application/pdf"))
+            tool == PdfTool.TEXT_TO_PDF -> pickPdfs.launch(arrayOf("text/plain", "text/markdown", "text/*", "application/octet-stream"))
+            tool.multi -> pickPdfs.launch(arrayOf(tool.mime))
+            else -> pickPdf.launch(arrayOf(tool.mime))
         }
     }
 
@@ -118,6 +120,8 @@ fun PdfToolScreen(onBack: () -> Unit, onOpenDocument: (Long) -> Unit, viewModel:
                 Text(when {
                     tool.images && tool.multi -> "Elegir imágenes"
                     tool.images -> "Elegir imagen"
+                    tool == PdfTool.TEXT_TO_PDF -> "Elegir archivos de texto"
+                    tool == PdfTool.IMPORT_ZIP -> "Elegir ZIP"
                     tool.multi -> if (inputs.isEmpty()) "Elegir PDF" else "Agregar más PDF"
                     else -> if (inputs.isEmpty()) "Elegir PDF" else "Cambiar PDF"
                 })
@@ -185,6 +189,10 @@ fun PdfToolScreen(onBack: () -> Unit, onOpenDocument: (Long) -> Unit, viewModel:
             }
 
             result?.let { r ->
+                if (r.files.isEmpty()) { Card(Modifier.fillMaxWidth()) { Text("Listo: ${r.summary}", modifier = Modifier.padding(16.dp)) }; return@let }
+                r.files.firstOrNull()?.takeIf { r.mime == "image/jpeg" && r.files.size == 1 }?.let { img ->
+                    coil.compose.AsyncImage(img, "Resultado", modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp))
+                }
                 Card(Modifier.fillMaxWidth()) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Text("Listo: ${r.summary}", style = MaterialTheme.typography.titleSmall)

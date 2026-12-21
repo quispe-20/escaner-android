@@ -15,6 +15,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -91,6 +93,8 @@ fun PageScreen(
     val snackbar = remember { SnackbarHostState() }
     var showOriginal by remember { mutableStateOf(false) }
     var confirmRestore by remember { mutableStateOf(false) }
+    var selectingRegion by remember { mutableStateOf(false) }
+    val regionText by viewModel.regionText.collectAsStateWithLifecycle()
     val context = LocalContext.current
 
     LaunchedEffect(message) { message?.let { snackbar.showSnackbar(it); viewModel.consumeMessage() } }
@@ -130,7 +134,11 @@ fun PageScreen(
                         if (o != null && q != null) CropEditor(o.first, q, onQuadChange = viewModel::setEditQuad)
                         else CircularProgressIndicator()
                     }
-                    tab == PageTab.TEXT -> TextPanel(ocr?.text, onRun = viewModel::runOcr, onSave = viewModel::saveText, onCopy = { copy(context, it) })
+                    tab == PageTab.TEXT && selectingRegion -> RegionSelector(p.processedPath?.let { File(it) }) { l, t, r, b ->
+                        selectingRegion = false; viewModel.ocrRegion(l, t, r, b)
+                    }
+                    tab == PageTab.TEXT -> TextPanel(ocr?.text, onRun = viewModel::runOcr, onSave = viewModel::saveText, onCopy = { copy(context, it) },
+                        onRegion = { selectingRegion = true })
                     showOriginal && original != null -> Image(original!!.first.asImageBitmap(), "Original", contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(8.dp))
                     else -> ZoomableImage(p.processedPath?.let { File(it) })
                 }
@@ -164,10 +172,20 @@ fun PageScreen(
                     OutlinedButton(onClick = { viewModel.select(PageTab.VIEW) }) { Text("Cancelar") }
                     Button(onClick = viewModel::applyCrop) { Text("Aplicar") }
                 }
-                PageTab.ADJUST -> AdjustPanel(page?.filter, page?.brightness ?: 0, page?.contrast ?: 1f, viewModel)
+                PageTab.ADJUST -> page?.let { AdjustPanel(it, viewModel) }
                 PageTab.TEXT -> Unit
             }
         }
+    }
+
+    regionText?.let { t ->
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = viewModel::clearRegionText,
+            title = { Text("Texto de la zona") },
+            text = { androidx.compose.foundation.text.selection.SelectionContainer { Text(t) } },
+            confirmButton = { TextButton(onClick = { copy(context, t); viewModel.clearRegionText() }) { Text("Copiar") } },
+            dismissButton = { TextButton(onClick = viewModel::clearRegionText) { Text("Cerrar") } },
+        )
     }
 
     if (confirmRestore) {
@@ -199,37 +217,55 @@ private fun ZoomableImage(file: File?) {
 }
 
 @Composable
-private fun AdjustPanel(filterId: String?, brightness: Int, contrast: Float, vm: PageViewModel) {
-    var b by remember(brightness) { mutableFloatStateOf(brightness.toFloat()) }
-    var c by remember(contrast) { mutableFloatStateOf(contrast) }
-    Column(Modifier.fillMaxWidth().padding(8.dp)) {
+private fun AdjustPanel(p: pe.ecop.escaner.data.db.PageEntity, vm: PageViewModel) {
+    var b by remember(p.id, p.brightness) { mutableFloatStateOf(p.brightness.toFloat()) }
+    var c by remember(p.id, p.contrast) { mutableFloatStateOf(p.contrast) }
+    var sat by remember(p.id, p.saturation) { mutableFloatStateOf(p.saturation) }
+    var temp by remember(p.id, p.temperature) { mutableFloatStateOf(p.temperature.toFloat()) }
+    var dn by remember(p.id, p.denoise) { mutableStateOf(p.denoise) }
+    var rot by remember(p.id, p.fineRotation) { mutableFloatStateOf(p.fineRotation) }
+    Column(Modifier.fillMaxWidth().heightIn(max = 340.dp).verticalScroll(rememberScrollState()).padding(8.dp)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             ScanFilter.entries.forEach { f ->
-                FilterChip(selected = f.id == filterId, onClick = { vm.setFilter(f) }, label = { Text(f.label) })
+                FilterChip(selected = f.id == p.filter, onClick = { vm.setFilter(f) }, label = { Text(f.label) })
             }
         }
+        SliderRow("Brillo", b, -80f..80f) { b = it }
+        SliderRow("Contraste", c, 0.5f..2f) { c = it }
+        SliderRow("Saturación", sat, 0f..2f) { sat = it }
+        SliderRow("Temperatura", temp, -50f..50f) { temp = it }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Brillo", Modifier.width(80.dp))
-            Slider(value = b, onValueChange = { b = it }, valueRange = -80f..80f, modifier = Modifier.weight(1f))
-        }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Contraste", Modifier.width(80.dp))
-            Slider(value = c, onValueChange = { c = it }, valueRange = 0.5f..2f, modifier = Modifier.weight(1f))
+            Text("Reducir ruido", Modifier.weight(1f))
+            androidx.compose.material3.Switch(dn, { dn = it })
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedButton(onClick = { b = 0f; c = 1f; vm.setAdjustments(Adjustments()) }) { Text("Restablecer") }
-            Button(onClick = { vm.setAdjustments(Adjustments(b.toInt(), c)) }) { Text("Aplicar ajustes") }
+            OutlinedButton(onClick = { b = 0f; c = 1f; sat = 1f; temp = 0f; dn = false; vm.setAdjustments(Adjustments()) }) { Text("Restablecer") }
+            Button(onClick = { vm.setAdjustments(Adjustments(b.toInt(), c, sat, temp.toInt(), dn)) }) { Text("Aplicar ajustes") }
+        }
+        SliderRow("Giro fino %.1f°".format(rot), rot, -20f..20f) { rot = it }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = { vm.autoDeskew() }) { Text("Enderezar automático") }
+            Button(onClick = { vm.setFineRotation(rot) }) { Text("Aplicar giro") }
         }
     }
 }
 
 @Composable
-private fun TextPanel(text: String?, onRun: () -> Unit, onSave: (String) -> Unit, onCopy: (String) -> Unit) {
+private fun SliderRow(label: String, value: Float, range: ClosedFloatingPointRange<Float>, onChange: (Float) -> Unit) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Text(label, Modifier.width(110.dp), style = MaterialTheme.typography.bodySmall)
+        Slider(value = value, onValueChange = onChange, valueRange = range, modifier = Modifier.weight(1f))
+    }
+}
+
+@Composable
+private fun TextPanel(text: String?, onRun: () -> Unit, onSave: (String) -> Unit, onCopy: (String) -> Unit, onRegion: () -> Unit) {
     var edited by remember(text) { mutableStateOf(text ?: "") }
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.surface).padding(12.dp)) {
         if (text == null) {
             Text("Esta página aún no tiene texto reconocido.", modifier = Modifier.padding(bottom = 12.dp))
             Button(onClick = onRun) { Text("Reconocer texto (OCR)") }
+            OutlinedButton(onClick = onRegion, modifier = Modifier.padding(top = 8.dp)) { Text("Reconocer solo una zona") }
         } else {
             OutlinedTextField(
                 value = edited, onValueChange = { edited = it },
@@ -238,7 +274,8 @@ private fun TextPanel(text: String?, onRun: () -> Unit, onSave: (String) -> Unit
             )
             Row(Modifier.padding(top = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedButton(onClick = { onCopy(edited) }) { Icon(Icons.Filled.ContentCopy, null); Text(" Copiar") }
-                OutlinedButton(onClick = onRun) { Text("Reconocer de nuevo") }
+                OutlinedButton(onClick = onRun) { Text("De nuevo") }
+                OutlinedButton(onClick = onRegion) { Text("Zona") }
                 Button(onClick = { onSave(edited) }, enabled = edited != text) { Text("Guardar") }
             }
         }
@@ -248,4 +285,44 @@ private fun TextPanel(text: String?, onRun: () -> Unit, onSave: (String) -> Unit
 fun copy(context: Context, text: String) {
     val cm = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     cm.setPrimaryClip(ClipData.newPlainText("Texto", text))
+}
+
+/** Selección de un rectángulo sobre la imagen; devuelve fracciones 0–1. */
+@Composable
+private fun RegionSelector(file: File?, onSelected: (Float, Float, Float, Float) -> Unit) {
+    var start by remember { mutableStateOf<Offset?>(null) }
+    var end by remember { mutableStateOf<Offset?>(null) }
+    val bmp = remember(file) { file?.let { pe.ecop.escaner.engine.util.BitmapIo.decode(it, 1600) } }
+    Column(Modifier.fillMaxSize()) {
+        Text("Arrastra para marcar la zona a reconocer", color = Color.White, modifier = Modifier.padding(8.dp))
+        androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+            if (bmp == null) return@BoxWithConstraints
+            val vw = constraints.maxWidth.toFloat(); val vh = constraints.maxHeight.toFloat()
+            val sc = minOf(vw / bmp.width, vh / bmp.height)
+            val dw = bmp.width * sc; val dh = bmp.height * sc
+            val ox = (vw - dw) / 2; val oy = (vh - dh) / 2
+            val image = remember(bmp) { bmp.asImageBitmap() }
+            androidx.compose.foundation.Canvas(Modifier.fillMaxSize().pointerInput(Unit) {
+                androidx.compose.foundation.gestures.detectDragGestures(
+                    onDragStart = { start = it; end = it },
+                    onDrag = { ch, _ -> ch.consume(); end = ch.position },
+                    onDragEnd = {
+                        val s0 = start; val e0 = end
+                        if (s0 != null && e0 != null) {
+                            fun fx(x: Float) = ((x - ox) / dw).coerceIn(0f, 1f)
+                            fun fy(y: Float) = ((y - oy) / dh).coerceIn(0f, 1f)
+                            if (kotlin.math.abs(e0.x - s0.x) > 20 && kotlin.math.abs(e0.y - s0.y) > 20) onSelected(fx(s0.x), fy(s0.y), fx(e0.x), fy(e0.y))
+                        }
+                    },
+                )
+            }) {
+                drawImage(image, dstOffset = androidx.compose.ui.unit.IntOffset(ox.toInt(), oy.toInt()), dstSize = androidx.compose.ui.unit.IntSize(dw.toInt(), dh.toInt()))
+                val s0 = start; val e0 = end
+                if (s0 != null && e0 != null) {
+                    drawRect(Color(0x55E39B26), topLeft = Offset(minOf(s0.x, e0.x), minOf(s0.y, e0.y)),
+                        size = androidx.compose.ui.geometry.Size(kotlin.math.abs(e0.x - s0.x), kotlin.math.abs(e0.y - s0.y)))
+                }
+            }
+        }
+    }
 }

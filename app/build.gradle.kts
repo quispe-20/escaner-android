@@ -91,6 +91,7 @@ dependencies {
     implementation(libs.androidx.biometric)
     implementation(libs.androidx.fragment.ktx)
     implementation(libs.androidx.documentfile)
+    implementation(libs.androidx.work)
 
     debugImplementation(libs.androidx.compose.ui.tooling)
     testImplementation(libs.junit)

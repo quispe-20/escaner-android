@@ -28,7 +28,7 @@ import pe.ecop.escaner.ui.document.Busy
 import pe.ecop.escaner.util.Exporter
 
 /** Herramientas disponibles. [multi] = admite varios archivos de entrada. */
-enum class PdfTool(val id: String, val title: String, val description: String, val multi: Boolean = false, val images: Boolean = false) {
+enum class PdfTool(val id: String, val title: String, val description: String, val multi: Boolean = false, val images: Boolean = false, val mime: String = "application/pdf") {
     MERGE("combinar", "Combinar PDF", "Une varios PDF en uno, en el orden elegido.", multi = true),
     SPLIT("dividir", "Dividir PDF", "Separa un PDF en archivos de N páginas."),
     EXTRACT("extraer", "Extraer páginas", "Crea un PDF solo con las páginas indicadas."),
@@ -43,6 +43,11 @@ enum class PdfTool(val id: String, val title: String, val description: String, v
     IMPORT_PDF("importar_pdf", "Importar PDF a la biblioteca", "Para editar, aplicar OCR o convertir a Word, Excel o TXT."),
     IMAGES_TO_PDF("imagenes_pdf", "Imágenes a PDF", "Crea un documento con fotos de la galería (JPG, PNG, WEBP).", multi = true, images = true),
     OCR_IMAGE("ocr_imagen", "Texto de una imagen (OCR)", "Reconoce el texto de una foto sin guardarla.", images = true),
+    LONG_IMAGE("imagen_larga", "Unir imágenes en una larga", "Une fotos o capturas una debajo de otra.", multi = true, images = true),
+    PDF_LONG("pdf_imagen_larga", "PDF a imagen larga", "Convierte todas las páginas en una sola imagen vertical."),
+    TEXT_TO_PDF("texto_pdf", "Texto o Markdown a PDF", "Convierte archivos .txt o .md en un PDF A4.", multi = true, mime = "text/*"),
+    IMPORT_ZIP("importar_zip", "Importar ZIP", "Crea documentos con las imágenes y PDF de un archivo ZIP.", mime = "application/zip"),
+    COUNT("contar", "Contar objetos", "Cuenta objetos separados en una foto (aproximado: tubos, varillas, cajas).", images = true),
 }
 
 data class ToolResult(val files: List<File>, val mime: String, val summary: String)
@@ -108,7 +113,7 @@ class PdfToolsViewModel @Inject constructor(
             }
             _inputs.value = if (tool.multi) _inputs.value + copied else copied.take(1)
             _result.value = null
-            if (!tool.images) {
+            if (!tool.images && tool.mime == "application/pdf") {
                 _pageCount.value = withContext(Dispatchers.IO) {
                     runCatching { PdfTools.info(context, _inputs.value.first().first).pages }.getOrDefault(0)
                 }
@@ -238,6 +243,72 @@ class PdfToolsViewModel @Inject constructor(
                             val id = store.createDocument(null, null, "imagenes", pending) { d, t -> _busy.value = Busy("Guardando", d, t) }
                             withContext(Dispatchers.Main) { onOpenDocument(id) }
                             null
+                        }
+                        PdfTool.LONG_IMAGE -> {
+                            val bmps = ins.map { BitmapIo.decode(it.first, 1600) }
+                            val long = try { pe.ecop.escaner.engine.imaging.LongImage.join(bmps, 1400) } finally { bmps.forEach { it.recycle() } }
+                            val out = outName("larga", "jpg"); BitmapIo.saveJpeg(long, out, 90); long.recycle()
+                            ToolResult(listOf(out), "image/jpeg", "${ins.size} imágenes unidas")
+                        }
+                        PdfTool.PDF_LONG -> {
+                            val bmps = ArrayList<android.graphics.Bitmap>()
+                            PdfTools.renderPages(src, 110) { i, t, b -> _busy.value = Busy("Leyendo páginas", i + 1, t); bmps += BitmapIo.scaleDown(b, 1400) }
+                            val long = try { pe.ecop.escaner.engine.imaging.LongImage.join(bmps, 1200, gap = 12) } finally { bmps.forEach { it.recycle() } }
+                            val out = outName("larga", "jpg"); BitmapIo.saveJpeg(long, out, 88); long.recycle()
+                            ToolResult(listOf(out), "image/jpeg", "${bmps.size} páginas en una imagen")
+                        }
+                        PdfTool.TEXT_TO_PDF -> {
+                            val files = ins.map { (f, name) ->
+                                val out = outName(exporter.safeName(name.substringBeforeLast('.')), "pdf")
+                                pe.ecop.escaner.engine.export.TextToPdf.write(context, f.readText(), out, name.substringBeforeLast('.'))
+                                out
+                            }
+                            ToolResult(files, "application/pdf", "${files.size} PDF creado(s)")
+                        }
+                        PdfTool.IMPORT_ZIP -> {
+                            val dir = File(work, "zip_${System.nanoTime()}").apply { mkdirs() }
+                            java.util.zip.ZipInputStream(src.inputStream()).use { z ->
+                                var e = z.nextEntry
+                                while (e != null) {
+                                    val n = e.name.substringAfterLast('/')
+                                    val ext = n.substringAfterLast('.', "").lowercase()
+                                    if (!e.isDirectory && ext in setOf("jpg", "jpeg", "png", "webp", "pdf")) {
+                                        File(dir, "${System.nanoTime()}_$n").outputStream().use { z.copyTo(it) }
+                                    }
+                                    e = z.nextEntry
+                                }
+                            }
+                            val imgs = dir.listFiles().orEmpty().filter { it.extension.lowercase() != "pdf" }.sortedBy { it.name }
+                            val pdfs = dir.listFiles().orEmpty().filter { it.extension.lowercase() == "pdf" }
+                            require(imgs.isNotEmpty() || pdfs.isNotEmpty()) { "El ZIP no contiene imágenes ni PDF" }
+                            var created = 0
+                            if (imgs.isNotEmpty()) {
+                                val pending = imgs.map { f ->
+                                    val norm = File(work, "img_${System.nanoTime()}.jpg")
+                                    val b = BitmapIo.decode(f, 4000); BitmapIo.saveJpeg(b, norm, 93); b.recycle()
+                                    PendingPage(norm, null, ScanFilter.ORIGINAL)
+                                }
+                                store.createDocument(ins.first().second.substringBeforeLast('.'), null, "zip", pending) { d, t -> _busy.value = Busy("Importando imágenes", d, t) }
+                                created++
+                            }
+                            pdfs.forEach { pdf ->
+                                val pending = ArrayList<PendingPage>()
+                                PdfTools.renderPages(pdf, 200) { i, t, bmp ->
+                                    _busy.value = Busy("Importando ${pdf.name}", i + 1, t)
+                                    val f = File(work, "imp_${System.nanoTime()}.jpg"); BitmapIo.saveJpeg(bmp, f, 93); bmp.recycle()
+                                    pending += PendingPage(f, null, ScanFilter.ORIGINAL)
+                                }
+                                store.createDocument(pdf.name.substringAfter('_').substringBeforeLast('.'), null, "pdf", pending)
+                                created++
+                            }
+                            dir.deleteRecursively()
+                            ToolResult(emptyList(), "application/zip", "$created documento(s) creados en la biblioteca")
+                        }
+                        PdfTool.COUNT -> {
+                            val bmp = BitmapIo.decode(src, 2000)
+                            val r = try { pe.ecop.escaner.engine.imaging.ObjectCounter.count(bmp) } finally { bmp.recycle() }
+                            val out = outName("conteo", "jpg"); BitmapIo.saveJpeg(r.marked, out, 90); r.marked.recycle()
+                            ToolResult(listOf(out), "image/jpeg", "${r.count} objetos detectados (revisa la imagen marcada: el conteo es aproximado)")
                         }
                         PdfTool.OCR_IMAGE -> {
                             val bmp = BitmapIo.decode(src, 3000)

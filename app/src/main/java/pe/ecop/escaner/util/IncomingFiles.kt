@@ -28,6 +28,9 @@ import pe.ecop.escaner.scan.ScanSession
 sealed interface NavRequest {
     data object Review : NavRequest
     data class Document(val id: Long) : NavRequest
+    data object Scan : NavRequest
+    data object Qr : NavRequest
+    data class Tool(val id: String) : NavRequest
 }
 
 /** Imágenes y PDF recibidos con «Compartir» o «Abrir con». */
@@ -62,6 +65,23 @@ class IncomingFiles @Inject constructor(
             else intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM)).orEmpty()
         Intent.ACTION_VIEW -> listOfNotNull(intent.data)
         else -> emptyList()
+    }
+
+    /** Accesos directos del icono de la app (mantener pulsado). */
+    suspend fun handleShortcut(action: String?): Boolean {
+        val req = when (action) {
+            ACTION_SCAN -> NavRequest.Scan
+            ACTION_QR -> NavRequest.Qr
+            ACTION_IMPORT -> NavRequest.Tool("imagenes_pdf")
+            else -> return false
+        }
+        _nav.emit(req); return true
+    }
+
+    companion object {
+        const val ACTION_SCAN = "pe.ecop.escaner.ESCANEAR"
+        const val ACTION_QR = "pe.ecop.escaner.QR"
+        const val ACTION_IMPORT = "pe.ecop.escaner.IMPORTAR"
     }
 
     /** Devuelve true si el intent traía archivos. */

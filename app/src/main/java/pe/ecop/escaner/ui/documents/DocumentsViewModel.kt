@@ -51,7 +51,25 @@ class DocumentsViewModel @Inject constructor(
     private val deleteFolder: DeleteFolderUseCase,
     private val renameDocument: RenameDocumentUseCase,
     val exporter: pe.ecop.escaner.util.Exporter,
+    private val store: pe.ecop.escaner.data.repository.DocumentStore,
 ) : ViewModel() {
+
+    // ---- Etiquetas: filtro global ----
+    val tags = store.observeTags().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val _tagFilter = MutableStateFlow<Long?>(null)
+    val tagFilter: StateFlow<Long?> = _tagFilter.asStateFlow()
+    fun setTagFilter(id: Long?) { _tagFilter.value = id }
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val taggedDocs: StateFlow<List<DocumentSummary>> = _tagFilter.flatMapLatest { id ->
+        if (id == null) kotlinx.coroutines.flow.flowOf(emptyList())
+        else combine(store.observeDocIdsWithTag(id), repo.searchByTitle("")) { ids, all -> all.filter { it.id in ids } }
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setFolderProtected(f: Folder, on: Boolean) = viewModelScope.launch {
+        store.setFolderLocked(f.id, on)
+        _message.value = if (on) "Carpeta protegida" else "Protección quitada"
+    }
+    fun deleteTag(id: Long) = viewModelScope.launch { store.deleteTag(id); if (_tagFilter.value == id) _tagFilter.value = null }
 
     private val _shareFiles = MutableStateFlow<List<java.io.File>>(emptyList())
     val shareFiles: StateFlow<List<java.io.File>> = _shareFiles.asStateFlow()

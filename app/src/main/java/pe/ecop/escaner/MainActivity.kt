@@ -45,6 +45,7 @@ class MainActivity : FragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        publishShortcuts()
         if (savedInstanceState == null) {
             lifecycleScope.launch { lock.onAppStart() }
             intent?.let { handleIntent(it) }
@@ -93,7 +94,24 @@ class MainActivity : FragmentActivity() {
 
     private fun handleIntent(intent: Intent) {
         if (intent.action == Intent.ACTION_MAIN) return
-        lifecycleScope.launch { incoming.handle(intent) }
+        lifecycleScope.launch { if (!incoming.handleShortcut(intent.action)) incoming.handle(intent) }
+    }
+
+    /** Accesos directos al mantener pulsado el icono: Escanear, Leer QR, Importar imágenes. */
+    private fun publishShortcuts() {
+        fun sc(id: String, label: String, action: String, icon: Int) =
+            androidx.core.content.pm.ShortcutInfoCompat.Builder(this, id)
+                .setShortLabel(label)
+                .setIcon(androidx.core.graphics.drawable.IconCompat.createWithResource(this, icon))
+                .setIntent(Intent(this, MainActivity::class.java).setAction(action).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP))
+                .build()
+        runCatching {
+            androidx.core.content.pm.ShortcutManagerCompat.setDynamicShortcuts(this, listOf(
+                sc("escanear", "Escanear", IncomingFiles.ACTION_SCAN, R.drawable.ic_atajo_escanear),
+                sc("qr", "Leer QR", IncomingFiles.ACTION_QR, R.drawable.ic_atajo_qr),
+                sc("importar", "Importar imágenes", IncomingFiles.ACTION_IMPORT, R.drawable.ic_atajo_importar),
+            ))
+        }
     }
 
     override fun onStart() {

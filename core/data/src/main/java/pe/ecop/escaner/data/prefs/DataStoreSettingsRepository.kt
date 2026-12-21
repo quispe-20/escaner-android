@@ -39,6 +39,12 @@ data class AppSettings(
     val pinHash: String? = null,
     val pinSalt: String? = null,
     val lockTimeoutSeconds: Int = 30,
+    /** Copia automática: carpeta (URI SAF), contraseña sellada con el Keystore, cada cuántos días. */
+    val autoBackupUri: String? = null,
+    val autoBackupSealedPassword: String? = null,
+    val autoBackupDays: Int = 0,
+    val lastAutoBackup: Long = 0,
+    val lastAutoBackupError: String? = null,
 )
 
 @Singleton
@@ -59,6 +65,11 @@ class DataStoreSettingsRepository @Inject constructor(
         val pinHash = stringPreferencesKey("pin_hash")
         val pinSalt = stringPreferencesKey("pin_sal")
         val lockTimeout = intPreferencesKey("bloqueo_segundos")
+        val abUri = stringPreferencesKey("respaldo_auto_uri")
+        val abPass = stringPreferencesKey("respaldo_auto_clave")
+        val abDays = intPreferencesKey("respaldo_auto_dias")
+        val abLast = androidx.datastore.preferences.core.longPreferencesKey("respaldo_auto_ultimo")
+        val abError = stringPreferencesKey("respaldo_auto_error")
     }
 
     private fun read(p: Preferences) = AppSettings(
@@ -74,6 +85,11 @@ class DataStoreSettingsRepository @Inject constructor(
         pinHash = p[K.pinHash],
         pinSalt = p[K.pinSalt],
         lockTimeoutSeconds = p[K.lockTimeout] ?: 30,
+        autoBackupUri = p[K.abUri],
+        autoBackupSealedPassword = p[K.abPass],
+        autoBackupDays = p[K.abDays] ?: 0,
+        lastAutoBackup = p[K.abLast] ?: 0L,
+        lastAutoBackupError = p[K.abError],
     )
 
     val settings: Flow<AppSettings> = context.settingsStore.data.map { read(it) }
@@ -94,6 +110,15 @@ class DataStoreSettingsRepository @Inject constructor(
     suspend fun setNameTemplate(v: String) = context.settingsStore.edit { it[K.nameTemplate] = v }
     suspend fun setBiometric(v: Boolean) = context.settingsStore.edit { it[K.bio] = v }
     suspend fun setLockTimeout(seconds: Int) = context.settingsStore.edit { it[K.lockTimeout] = seconds }
+
+    suspend fun setAutoBackup(uri: String?, sealedPassword: String?, days: Int) = context.settingsStore.edit {
+        if (uri == null || days <= 0) { it.remove(K.abUri); it.remove(K.abPass); it[K.abDays] = 0 }
+        else { it[K.abUri] = uri; sealedPassword?.let { p -> it[K.abPass] = p }; it[K.abDays] = days }
+    }
+
+    suspend fun recordAutoBackup(ok: Boolean, error: String?) = context.settingsStore.edit {
+        if (ok) { it[K.abLast] = System.currentTimeMillis(); it.remove(K.abError) } else it[K.abError] = error ?: "Error"
+    }
 
     suspend fun setPin(hash: String, salt: String) = context.settingsStore.edit {
         it[K.pinHash] = hash; it[K.pinSalt] = salt; it[K.lock] = true

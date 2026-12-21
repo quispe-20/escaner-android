@@ -129,6 +129,47 @@ class DocumentViewModel @Inject constructor(
         return _folders.value.firstOrNull { it.first.id == fid }?.second ?: "Carpeta"
     }
 
+    // ---- Etiquetas ----
+    val allTags = store.observeTags().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val docTagIds = store.observeTagIdsOf(docId).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    val docTags = store.observeTagsOf(docId).stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    fun setTags(ids: List<Long>) = viewModelScope.launch { store.setTags(docId, ids) }
+    fun createTag(name: String, select: Set<Long>, onCreated: (Long) -> Unit) = viewModelScope.launch {
+        runCatching { store.createTag(name) }.onSuccess(onCreated).onFailure { _message.value = it.message }
+    }
+
+    // ---- Nota y protección ----
+    fun saveNote(note: String) = viewModelScope.launch { store.setNote(docId, note); _message.value = "Nota guardada" }
+    fun setProtected(on: Boolean) = viewModelScope.launch {
+        store.setDocumentLocked(docId, on)
+        _message.value = if (on) "Documento protegido: pedirá PIN o huella al abrirlo" else "Protección quitada"
+    }
+
+    // ---- Análisis ----
+    private val _analysis = MutableStateFlow<pe.ecop.escaner.engine.export.ExtractedFields?>(null)
+    val analysis: StateFlow<pe.ecop.escaner.engine.export.ExtractedFields?> = _analysis.asStateFlow()
+    fun analyze() = run("Analizando el documento") {
+        if (store.getDocument(docId)?.ocrState != 2) store.runOcrForDocument(docId) { d, t -> _busy.value = Busy("Reconociendo texto", d, t) }
+        _analysis.value = store.analyze(docId)
+    }
+    fun closeAnalysis() { _analysis.value = null }
+    fun applySuggestedTitle() = viewModelScope.launch {
+        val f = _analysis.value ?: return@launch
+        rename(docId, pe.ecop.escaner.engine.export.DocAnalyzer.suggestTitle(f))
+        _analysis.value = null
+    }
+
+    /** Texto para crear un contacto (tarjeta de visita). */
+    suspend fun vCard(): String {
+        if (store.getDocument(docId)?.ocrState == 0) store.runOcrForDocument(docId) { _, _ -> }
+        return pe.ecop.escaner.engine.export.DocAnalyzer.vCard(store.documentPlainText(docId))
+    }
+
+    fun deskewAll() = run("Enderezando páginas") {
+        store.autoDeskewAll(docId) { d, t -> _busy.value = Busy("Enderezando páginas", d, t) }
+    }
+
     /** Prepara la cámara para agregar páginas a este documento. */
     fun startAddPages() = session.start(ScanMode.BATCH, documentId = docId)
 }

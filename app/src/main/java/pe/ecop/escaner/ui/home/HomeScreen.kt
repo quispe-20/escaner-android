@@ -60,6 +60,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import pe.ecop.escaner.data.repository.DocumentStore
 import pe.ecop.escaner.domain.model.DocumentSummary
@@ -68,6 +69,8 @@ import pe.ecop.escaner.ui.common.Formats
 import pe.ecop.escaner.ui.components.EmptyState
 
 data class SearchHit(val doc: DocumentSummary, val inText: Boolean)
+
+enum class DateFilter(val label: String, val days: Int) { ANY("Cualquier fecha", 0), TODAY("Hoy", 1), WEEK("7 días", 7), MONTH("30 días", 30), YEAR("365 días", 365) }
 
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
 @HiltViewModel
@@ -80,16 +83,32 @@ class HomeViewModel @Inject constructor(repo: LibraryRepository, store: Document
     val favorites: StateFlow<List<DocumentSummary>> =
         store.observeFavorites().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
-    /** Coincidencias por nombre y por contenido reconocido (OCR). */
-    val results: StateFlow<List<SearchHit>> = _query.debounce(250).flatMapLatest { q ->
-        if (q.isBlank()) kotlinx.coroutines.flow.flowOf(emptyList())
-        else combine(repo.searchByTitle(q), store.searchContent(q)) { byName, byText ->
-            val names = byName.map { SearchHit(it, false) }
-            names + byText.filter { t -> byName.none { it.id == t.id } }.map { SearchHit(it, true) }
-        }
-    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+    private val _date = MutableStateFlow(DateFilter.ANY)
+    val date: StateFlow<DateFilter> = _date.asStateFlow()
+    private val _tag = MutableStateFlow<Long?>(null)
+    val tag: StateFlow<Long?> = _tag.asStateFlow()
+    val tags = store.observeTags().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
+
+    val filtering: Boolean get() = _query.value.isNotBlank() || _date.value != DateFilter.ANY || _tag.value != null
+
+    /** Coincidencias por nombre y por contenido reconocido (OCR), con filtros de fecha y etiqueta. */
+    val results: StateFlow<List<SearchHit>> = combine(_query.debounce(250), _date, _tag) { q, d, t -> Triple(q, d, t) }
+        .flatMapLatest { (q, d, t) ->
+            if (q.isBlank() && d == DateFilter.ANY && t == null) return@flatMapLatest kotlinx.coroutines.flow.flowOf(emptyList())
+            val base = if (q.isBlank()) repo.searchByTitle("").map { l -> l.map { SearchHit(it, false) } }
+            else combine(repo.searchByTitle(q), store.searchContent(q)) { byName, byText ->
+                byName.map { SearchHit(it, false) } + byText.filter { x -> byName.none { it.id == x.id } }.map { SearchHit(it, true) }
+            }
+            val tagIds = if (t == null) kotlinx.coroutines.flow.flowOf<List<Long>?>(null) else store.observeDocIdsWithTag(t).map { it }
+            combine(base, tagIds) { hits, ids ->
+                val from = if (d == DateFilter.ANY) 0L else System.currentTimeMillis() - d.days * 86_400_000L
+                hits.filter { it.doc.createdAt >= from && (ids == null || it.doc.id in ids) }
+            }
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun setQuery(q: String) { _query.value = q }
+    fun setDate(d: DateFilter) { _date.value = d }
+    fun setTag(id: Long?) { _tag.value = id }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -107,6 +126,10 @@ fun HomeScreen(
     val results by viewModel.results.collectAsStateWithLifecycle()
     val recent by viewModel.recent.collectAsStateWithLifecycle()
     val favorites by viewModel.favorites.collectAsStateWithLifecycle()
+    val date by viewModel.date.collectAsStateWithLifecycle()
+    val tag by viewModel.tag.collectAsStateWithLifecycle()
+    val tags by viewModel.tags.collectAsStateWithLifecycle()
+    val filtering = query.isNotBlank() || date != DateFilter.ANY || tag != null
 
     Scaffold(topBar = { TopAppBar(title = { Text("Escáner") }) }) { padding ->
         LazyColumn(Modifier.padding(padding).fillMaxSize()) {
@@ -119,10 +142,20 @@ fun HomeScreen(
                     singleLine = true,
                 )
             }
-            if (query.isNotBlank()) {
-                item { SectionTitle("Resultados") }
+            item {
+                Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    DateFilter.entries.forEach { d ->
+                        androidx.compose.material3.FilterChip(selected = date == d, onClick = { viewModel.setDate(d) }, label = { Text(d.label) })
+                    }
+                    tags.forEach { t ->
+                        androidx.compose.material3.FilterChip(selected = tag == t.id, onClick = { viewModel.setTag(if (tag == t.id) null else t.id) }, label = { Text("# ${t.name}") })
+                    }
+                }
+            }
+            if (filtering) {
+                item { SectionTitle("Resultados (${results.size})") }
                 if (results.isEmpty()) item {
-                    EmptyState(Icons.Outlined.Search, "Sin resultados", "Ningún documento tiene «$query» en el nombre ni en el texto reconocido.")
+                    EmptyState(Icons.Outlined.Search, "Sin resultados", "Ningún documento coincide con la búsqueda y los filtros.")
                 }
                 items(results, key = { "r${it.doc.id}" }) { hit ->
                     DocRow(hit.doc, if (hit.inText) "Encontrado en el texto" else null) { onOpenDocument(hit.doc.id) }

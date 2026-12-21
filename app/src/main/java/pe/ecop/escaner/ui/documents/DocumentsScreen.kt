@@ -7,6 +7,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.outlined.Close
+import androidx.compose.material.icons.outlined.Lock
 import androidx.compose.material.icons.outlined.Share
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ListItemDefaults
@@ -93,6 +94,19 @@ fun DocumentsScreen(
     var sortMenu by remember { mutableStateOf(false) }
 
     BackHandler(enabled = state.path.isNotEmpty()) { viewModel.goUp() }
+    val tags by viewModel.tags.collectAsStateWithLifecycle()
+    val tagFilter by viewModel.tagFilter.collectAsStateWithLifecycle()
+    val taggedDocs by viewModel.taggedDocs.collectAsStateWithLifecycle()
+    val lockMgr = pe.ecop.escaner.ui.lock.rememberLockManager()
+    var pendingFolder by remember { mutableStateOf<Folder?>(null) }
+    pendingFolder?.let { f ->
+        pe.ecop.escaner.ui.lock.UnlockDialog("Carpeta protegida", onUnlocked = {
+            lockMgr.markItemUnlocked("folder:${f.id}"); pendingFolder = null; viewModel.openFolder(f)
+        }, onCancel = { pendingFolder = null })
+    }
+    val openFolderGuarded: (Folder) -> Unit = { f ->
+        if (f.locked && !lockMgr.isItemUnlocked("folder:${f.id}")) pendingFolder = f else viewModel.openFolder(f)
+    }
 
     LaunchedEffect(Unit) { viewModel.openRequests.collect { onOpenDocument(it) } }
     val shareFiles by viewModel.shareFiles.collectAsStateWithLifecycle()
@@ -164,6 +178,21 @@ fun DocumentsScreen(
                 onLevel = viewModel::goToLevel,
             )
             HorizontalDivider()
+            if (tags.isNotEmpty()) {
+                Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    tags.forEach { t ->
+                        androidx.compose.material3.FilterChip(
+                            selected = tagFilter == t.id,
+                            onClick = { viewModel.setTagFilter(if (tagFilter == t.id) null else t.id) },
+                            label = { Text("${t.name} (${t.count})") },
+                        )
+                    }
+                }
+            }
+            if (tagFilter != null) {
+                LibraryList(DocumentsUiState(documents = taggedDocs, loading = false), viewModel, selected, openFolderGuarded)
+                return@Column
+            }
             when {
                 state.loading -> Unit
                 state.folders.isEmpty() && state.documents.isEmpty() -> EmptyState(
@@ -172,8 +201,8 @@ fun DocumentsScreen(
                     message = "Crea carpetas para organizar tus documentos. " +
                         "Los escaneos aparecerán aquí cuando el escáner esté disponible.",
                 )
-                state.grid -> LibraryGrid(state, viewModel, selected)
-                else -> LibraryList(state, viewModel, selected)
+                state.grid -> LibraryGrid(state, viewModel, selected, openFolderGuarded)
+                else -> LibraryList(state, viewModel, selected, openFolderGuarded)
             }
         }
     }
@@ -242,12 +271,12 @@ private fun Breadcrumbs(path: List<Folder>, onRoot: () -> Unit, onLevel: (Int) -
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel, selected: Set<Long>) {
+private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel, selected: Set<Long>, openFolder: (Folder) -> Unit) {
     LazyColumn(contentPadding = PaddingValues(bottom = 96.dp)) {
         items(state.folders, key = { "f${it.id}" }) { folder ->
             ListItem(
-                modifier = Modifier.clickable { vm.openFolder(folder) },
-                leadingContent = { Icon(Icons.Outlined.Folder, contentDescription = null) },
+                modifier = Modifier.clickable { openFolder(folder) },
+                leadingContent = { Icon(if (folder.locked) Icons.Outlined.Lock else Icons.Outlined.Folder, contentDescription = null) },
                 headlineContent = { Text(folder.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 trailingContent = { FolderMenu(folder, vm) },
             )
@@ -271,7 +300,7 @@ private fun LibraryList(state: DocumentsUiState, vm: DocumentsViewModel, selecte
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun LibraryGrid(state: DocumentsUiState, vm: DocumentsViewModel, selected: Set<Long>) {
+private fun LibraryGrid(state: DocumentsUiState, vm: DocumentsViewModel, selected: Set<Long>, openFolder: (Folder) -> Unit) {
     LazyVerticalGrid(
         columns = GridCells.Adaptive(150.dp),
         contentPadding = PaddingValues(12.dp, 12.dp, 12.dp, 96.dp),
@@ -279,7 +308,7 @@ private fun LibraryGrid(state: DocumentsUiState, vm: DocumentsViewModel, selecte
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         items(state.folders, key = { "f${it.id}" }) { folder ->
-            Card(modifier = Modifier.clickable { vm.openFolder(folder) }) {
+            Card(modifier = Modifier.clickable { openFolder(folder) }) {
                 Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Icon(Icons.Outlined.Folder, contentDescription = null)
                     Text(
@@ -331,6 +360,9 @@ private fun FolderMenu(folder: Folder, vm: DocumentsViewModel) {
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
             DropdownMenuItem(text = { Text("Renombrar") }, onClick = {
                 open = false; vm.showDialog(DocumentsDialog.RenameFolder(folder))
+            })
+            DropdownMenuItem(text = { Text(if (folder.locked) "Quitar protección" else "Proteger con PIN") }, onClick = {
+                open = false; vm.setFolderProtected(folder, !folder.locked)
             })
             DropdownMenuItem(text = { Text("Eliminar") }, onClick = {
                 open = false; vm.showDialog(DocumentsDialog.DeleteFolder(folder))

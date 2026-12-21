@@ -29,7 +29,10 @@ class LockManager @Inject constructor(private val prefs: DataStoreSettingsReposi
     suspend fun onForeground() {
         val s = prefs.current()
         if (!s.lockEnabled) { _locked.value = false; return }
-        if (backgroundSince > 0 && System.currentTimeMillis() - backgroundSince > s.lockTimeoutSeconds * 1000L) _locked.value = true
+        if (backgroundSince > 0 && System.currentTimeMillis() - backgroundSince > s.lockTimeoutSeconds * 1000L) {
+            _locked.value = true
+            unlockedItems.clear()
+        }
     }
 
     /** Segundos que faltan para poder reintentar tras varios errores (0 = puede intentar). */
@@ -47,6 +50,22 @@ class LockManager @Inject constructor(private val prefs: DataStoreSettingsReposi
         }
         return ok
     }
+
+    /** Comprueba el PIN sin cambiar el estado de bloqueo (documentos y carpetas protegidos). */
+    suspend fun verify(pin: String): Boolean {
+        if (waitSeconds() > 0) return false
+        val s = prefs.current()
+        val ok = s.pinHash != null && s.pinSalt != null && Crypto.verifyPin(pin, s.pinHash!!, s.pinSalt!!)
+        if (!ok) { failed++; if (failed >= 5) blockedUntil = System.currentTimeMillis() + 30_000L * (1L shl (failed - 5).coerceAtMost(5)) } else failed = 0
+        return ok
+    }
+
+    suspend fun hasPin(): Boolean = prefs.current().pinHash != null
+
+    /** Elementos protegidos ya abiertos en esta sesión (se vuelven a pedir al bloquear la app). */
+    private val unlockedItems = HashSet<String>()
+    fun isItemUnlocked(key: String) = key in unlockedItems
+    fun markItemUnlocked(key: String) { unlockedItems += key }
 
     fun unlockedByBiometric() { failed = 0; _locked.value = false }
 
