@@ -33,7 +33,7 @@ android {
  */
 val downloadTessdata by tasks.registering {
     val dir = file("src/main/assets/tessdata")
-    val langs = listOf("spa", "eng", "osd")
+    val langs = listOf("spa", "eng")
     outputs.dir(dir)
     doLast {
         dir.mkdirs()
