@@ -1,0 +1,1950 @@
+{
+ "package": "com.intsig.camscanner",
+ "min": "21",
+ "target": "36",
+ "activities": [
+  "com.intsig.camscanner.settings.DocNameSettingActivity",
+  "com.intsig.camscanner.UpgradeDescriptionActivity",
+  "com.intsig.camscanner.CameraSelectActivity",
+  "com.intsig.camscanner.TeamMemberActivity",
+  "com.intsig.camscanner.ppt.preview.PPTPreviewNewActivity",
+  "com.intsig.webview.WebViewActivity",
+  "com.intsig.camscanner.DraftEditActivity",
+  "com.intsig.camscanner.PrivacyPolicyActivity",
+  "com.intsig.camscanner.FeedbackActivity",
+  "com.intsig.camscanner.topic.TopicScannerActivity",
+  "com.intsig.camscanner.TagSettingActivity",
+  "com.intsig.camscanner.topic.TopicInchSelectActivity",
+  "com.intsig.camscanner.autocomposite.AutoCompositePreViewActivity",
+  "com.intsig.camscanner.signature.SignatureEditActivity",
+  "com.intsig.camscanner.settings.AutoUploadSettingActivity",
+  "com.intsig.camscanner.capture.count.CountRegionEditActivity",
+  "com.intsig.camscanner.settings.thirdservice.ThirdServiceActivity",
+  "com.intsig.camscanner.settings.thirdservice.ThirdServiceDetailActivity",
+  "com.intsig.camscanner.business.mode.eevidence.preview.EEvidencePreviewActivity",
+  "com.intsig.camscanner.topic.TopicPreviewActivity",
+  "com.intsig.camscanner.scandone.ScanDoneNewActivity",
+  "com.intsig.camscanner.scandone.ViewLargerImageActivity",
+  "com.intsig.camscanner.ModelScanDoneActivity",
+  "com.intsig.camscanner.pdf.PdfPreviewActivity",
+  "com.intsig.camscanner.DocPropertyActivity",
+  "com.intsig.camscanner.purchase.activity.PurchasePointActivity",
+  "com.intsig.camscanner.tsapp.SyncStateActivity",
+  "com.intsig.camscanner.business.folders.CheckLoginPwdActivity",
+  "com.intsig.camscanner.settings.ocr.lang.OcrLanguageActivity",
+  "com.intsig.camscanner.business.folders.SetOfflinePwdActivity",
+  "com.intsig.camscanner.WaterMarkActivity",
+  "com.intsig.camscanner.capture.certificatephoto.activity.CertificatePhotoPreviewActivity",
+  "com.intsig.camscanner.card_photo.CardPhotoRouterActivity",
+  "com.intsig.camscanner.settings.ocr.OcrSettingActivity",
+  "com.intsig.camscanner.share.view.SecureLinkActivity",
+  "com.intsig.camscanner.securitymark.SecurityMarkActivity",
+  "com.intsig.camscanner.settings.FeedBackSettingActivity",
+  "com.intsig.camscanner.pdf.preshare.PdfEditingActivity",
+  "com.intsig.camscanner.settings.HelpSettingActivity",
+  "com.intsig.tsapp.account.login.LoginTranslucentActivity",
+  "com.intsig.tsapp.recycling.activity.TranslucentActivity",
+  "com.intsig.camscanner.settings.ExportDocumentSettingActivity",
+  "com.intsig.camscanner.miniprogram.OtherShareInDocActivity",
+  "com.intsig.camscanner.settings.SecuritySettingActivity",
+  "com.intsig.wxapi.WXEntryActivity",
+  "com.intsig.camscanner.capture.certificates.CertificateModelMoreActivity",
+  "com.intsig.camscanner.mode_ocr.BatchOCRPrepareActivity",
+  "com.intsig.camscanner.mode_ocr.BatchOCRDataResultActivity",
+  "com.intsig.camscanner.gallery.pdf.PdfGalleryActivity",
+  "com.intsig.camscanner.mutilcapture.MultiCaptureResultActivity",
+  "com.intsig.camscanner.borderenhance.BorderEnhanceActivity",
+  "com.intsig.camscanner.imagestitch.LongImageStitchActivity",
+  "com.intsig.camscanner.batch.BatchImageReeditActivity",
+  "com.intsig.camscanner.merge.ResortMergedDocsActivity",
+  "com.intsig.camscanner.merge.MergeDocsAddActivity",
+  "com.intsig.webstorage.microsoft.MicrosoftAuthActivity",
+  "com.intsig.camscanner.merge.preview.MergePreviewActivity",
+  "com.intsig.webview.WebUrlRedirectActivity",
+  "com.intsig.camscanner.settings.policy.PrivacyPolicyActivity",
+  "com.intsig.camscanner.imageconsole.ImageConsoleActivity",
+  "com.intsig.camscanner.multiimageedit.MultiImageEditPreviewActivity",
+  "com.intsig.camscanner.imagestitchv3.activity.LongImageStitchV3Activity",
+  "com.intsig.camscanner.capture.topic.wrongscan.preview.WrongScanPreviewActivity",
+  "com.intsig.webview.NonTransparentWebViewActivity",
+  "com.intsig.camscanner.capture.topic.wrongscan.preview.CrossPageMergeActivity",
+  "com.intsig.webview.TransWebActivity",
+  "com.intsig.camscanner.capture.topic.wrongscan.result.WrongResultActivity",
+  "com.intsig.camscanner.multiimageedit.MultiImageEditDownloadActivity",
+  "com.intsig.camscanner.question.nps.NPSDialogActivity",
+  "com.intsig.camscanner.paper.PaperPropertySelectActivity",
+  "com.intsig.camscanner.LikeActivity",
+  "com.intsig.camscanner.paper.PaperPropertySelectFullScreenActivity",
+  "com.intsig.camscanner.tsapp.ChangePasswordActivity",
+  "com.intsig.camscanner.ImageEditActivity",
+  "com.intsig.camscanner.SyncErrorActivity",
+  "com.intsig.camscanner.miniprogram.OtherShareInImgActivity",
+  "com.intsig.camscanner.settings.PdfSettingActivity",
+  "com.intsig.camscanner.image_restore.ImageRestoreResultActivity",
+  "com.intsig.camscanner.ads.reward.EmptyForFgDialogActivity",
+  "com.intsig.camscanner.image_restore.ImageRestoreIntroductionActivity",
+  "com.intsig.camscanner.ImageShareActivity",
+  "com.intsig.camscanner.capture.CaptureActivity",
+  "com.intsig.camscanner.settings.ImageScanSettingActivity",
+  "com.intsig.camscanner.jsondoc.JsonDocPreviewActivity",
+  "com.intsig.camscanner.settings.DocumentManagerActivity",
+  "com.intsig.camscanner.pagelist.WordPreviewActivity",
+  "com.intsig.camscanner.pagelist.ExcelPreviewActivity",
+  "com.intsig.camscanner.log.badcase.BadCaseSubmitActivity",
+  "com.intsig.camscanner.settings.newsettings.SettingsActivity",
+  "com.intsig.camscanner.settings.newsettings.MyBenefitsActivity",
+  "com.intsig.webstorage.baidu.BaiduAuthActivity",
+  "com.intsig.camscanner.movecopyactivity.MoveCopyActivity",
+  "com.intsig.camscanner.mainmenu.tagsetting.TagManageNewActivity",
+  "com.intsig.camscanner.mainmenu.tagsetting.TagManagerV3Activity",
+  "com.intsig.camscanner.message.MessageCenterActivity",
+  "com.intsig.camscanner.doc2officeactivity.Doc2OfficeActivity",
+  "com.intsig.camscanner.message.MessageSettingActivity",
+  "com.intsig.camscanner.settings.PersonalSettingActivity",
+  "com.intsig.notes.activity.NoteActivity",
+  "com.intsig.camscanner.settings.RevertPrivacySettingActivity",
+  "com.intsig.camscanner.scenariodir.cardpack.CardDetailActivity",
+  "com.intsig.camscanner.targetdir.TargetDirActivity",
+  "com.intsig.camscanner.scenariodir.cardpack.EditCardDetailInfoActivity",
+  "com.intsig.camscanner.scenariodir.cardpack.EditOverseaCardDetailInfoActivity",
+  "com.intsig.camscanner.scenariodir.cardpack.EditOverseaCardDetailInfoActivityV2",
+  "com.intsig.camscanner.smarterase.SmartEraseActivity",
+  "com.intsig.camscanner.smarterase.share.SmartEraseShareActivity",
+  "com.intsig.camscanner.innovationlab.ui.PSDetectShareActivity",
+  "com.intsig.camscanner.office_doc.preview.OfficeDocPreviewActivity",
+  "com.intsig.camscanner.settings.FilterSettingActivity",
+  "com.intsig.camscanner.newsign.main.activity.ESignMainActivity",
+  "com.intsig.camscanner.newsign.done.SignDoneActivity",
+  "com.intsig.camscanner.newsign.shareother.ShareOtherActivity",
+  "com.intsig.camscanner.newsign.contact.ESignContactListActivity",
+  "com.intsig.camscanner.newsign.contact.AddContactActivity",
+  "com.intsig.camscanner.newsign.detail.ESignDetailActivity",
+  "com.intsig.camscanner.capture.qrcode.ui.QrCodeHistoryListActivity",
+  "com.intsig.camscanner.capture.qrcode.ui.QrCodeHistoryResultActivity",
+  "com.intsig.camscanner.newsign.esign.ESignActivity",
+  "com.intsig.camscanner.newsign.handwrite.HandWriteSignActivity",
+  "com.intsig.camscanner.innovationlab.InnovationLabActivity",
+  "com.intsig.camscanner.settings.newsettings.stripesubscription.StripeSubscriptionManagementActivity",
+  "com.intsig.camscanner.gallery.cloud_disk.CloudDiskActivity",
+  "com.intsig.camscanner.newsign.signmanage.SignManageActivity",
+  "com.intsig.camscanner.newsign.transitionpage.ESignTransitionActivity",
+  "com.intsig.camscanner.newsign.signadjust.SignAdjustActivity",
+  "com.intsig.camscanner.newsign.signsharelist.SignShareListActivity",
+  "com.intsig.camscanner.office_doc.preview.pdf.PdfViewActivity",
+  "com.intsig.camscanner.office_doc.preview.pdf.AgentPdfViewActivity",
+  "com.intsig.camscanner.office_doc.edit.PdfEditActivity",
+  "com.intsig.camscanner.capture.largescan.preview.LargeScanPreviewActivity",
+  "com.intsig.camscanner.capture.largescan.stitching.LargeScanStitchLoadingActivity",
+  "com.intsig.camscanner.office_doc.preview.long_img.LongImgPreviewActivity",
+  "com.intsig.camscanner.office_doc.convert.OfficeConvertActivity",
+  "com.intsig.camscanner.bankcardjournal.BankCardJournalResultActivity",
+  "com.intsig.camscanner.bankcardjournal.webfinder.BankCardWebFinderActivity",
+  "com.intsig.camscanner.pdf.external.PptToPdfActivity",
+  "com.intsig.camscanner.settings.workflow.WorkflowConfigActivity",
+  "com.intsig.camscanner.capture.count.CountNumberActivity",
+  "com.intsig.camscanner.pdf.external.PPTOpenActivity",
+  "com.intsig.camscanner.capture.invoice.activity.InvoiceActivity",
+  "com.intsig.camscanner.pdf.external.print.ExcelToPrintActivity",
+  "com.intsig.camscanner.capture.invoice.activity.InvoiceDetailActivity",
+  "com.intsig.camscanner.shortcut.CsAppWidgetMiddleActivity",
+  "com.intsig.camscanner.newsign.auth.realname.RealNameInfoActivity",
+  "com.intsig.camscanner.docimport.DocImportActivity",
+  "com.intsig.camscanner.docimport.directory.LocalDirectoryActivity",
+  "com.intsig.camscanner.shortcut.CaptureWidgetActivity",
+  "com.intsig.camscanner.newsign.report.ESignReportActivity",
+  "com.intsig.camscanner.enterprise.activity.JoinEnterpriseActivity",
+  "com.intsig.camscanner.GalleryTipsDialogActivity",
+  "com.intsig.camscanner.enterprise.activity.EnterpriseDetailActivity",
+  "com.intsig.camscanner.enterprise.activity.EnterpriseEmployeesActivity",
+  "com.intsig.webstorage.googleaccount.AuthorizationManagementActivity",
+  "com.intsig.camscanner.image_progress.image_editing.ImageEditingActivity",
+  "com.intsig.webstorage.googleaccount.RedirectUriReceiverActivity",
+  "com.intsig.camscanner.backup.BackUpActivity",
+  "com.intsig.camscanner.settings.UploadAccountSetActivity",
+  "com.intsig.camscanner.card_photo.CardPhotoMakeLoadingActivity",
+  "com.intsig.camscanner.uploadfaxprint.SelectPagesActivity",
+  "com.intsig.camscanner.image2word.ImageToWordActivity",
+  "com.intsig.camscanner.uploadfaxprint.UploadFaxPrintActivity",
+  "com.intsig.camscanner.capture.certificatephoto.refactor.more.CertificatePhotoRefactorMoreActivity",
+  "com.intsig.camscanner.onecloud.BoxActionCreateActivity",
+  "com.intsig.camscanner.capture.certificates.AllCertificateModelActivity",
+  "com.intsig.camscanner.uploadfaxprint.TaskStateActivity",
+  "com.intsig.camscanner.lock.DirEncryptActivity",
+  "com.intsig.camscanner.FaxChargeActivity",
+  "com.intsig.camscanner.lock.BioAuthActivity",
+  "com.intsig.camscanner.lock.doc.DocEncryptActivity",
+  "com.intsig.camscanner.office_doc.ppt_display.PPTDisplayActivity",
+  "com.intsig.camscanner.printer.PrintAssistActivity",
+  "com.intsig.camscanner.pagedetail.PageDetailActivity2",
+  "com.intsig.camscanner.common.CommonTransparentFragmentActivity",
+  "com.intsig.camscanner.pagedetail.PageDetailActivity",
+  "com.intsig.camscanner.cache.CacheSettingActivity",
+  "com.intsig.camscanner.cache.DataDeepCleanActivity",
+  "com.intsig.camscanner.share.image_preview.ShareImageDocPreviewActivity",
+  "com.intsig.camscanner.cache.CacheOptionActivity",
+  "com.intsig.camscanner.ImagePageViewActivity",
+  "com.intsig.camscanner.formula.activity.FormulaResultActivity",
+  "com.intsig.camscanner.ModelImageScannerActivity",
+  "com.intsig.camscanner.formula.activity.ImageListActivity",
+  "com.intsig.camscanner.previewv3.activity.ShareChannelsPreviewV3Activity",
+  "com.intsig.camscanner.ImageScannerActivity",
+  "com.intsig.camscanner.mode_ocr.selectarea.BatchSelectOcrParagraphsActivity",
+  "com.intsig.camscanner.BatchModeActivity",
+  "com.intsig.camscanner.mode_ocr.correctpage.BatchOcrCorrectActivity",
+  "com.intsig.camscanner.DocumentActivity",
+  "com.intsig.camscanner.printer.system.SystemPreviewActivity",
+  "com.intsig.camscanner.purchase.gpsuperfilter.moireclear.ImageMoireClearActivity",
+  "com.intsig.camscanner.router.page.FragmentContainerActivity",
+  "com.intsig.camscanner.share.compress.ImageCompressActivity",
+  "com.intsig.camscanner.web.WebIntentActivity",
+  "com.intsig.camscanner.share.pdf_compress.PdfCompressActivity",
+  "com.intsig.camscanner.purchase.activity.PurchaseIntentActivity",
+  "com.intsig.camscanner.pagelist.FunctionRecTransitionActivity",
+  "com.intsig.camscanner.ImportIntentActivity",
+  "com.intsig.camscanner.capture.invoice.activity.InvoiceExportActivity",
+  "com.intsig.camscanner.flutter.FlutterMainActivity",
+  "com.intsig.camscanner.DocumentIntentActivity",
+  "com.intsig.camscanner.flutter.FlutterFloatingMainActivity",
+  "com.intsig.camscanner.CaptureIntentActivity",
+  "com.intsig.camscanner.miniprogram.verify.VerifyShareEncryptCodeActivity",
+  "com.intsig.camscanner.MovePageActivity",
+  "com.intsig.camscanner.movecopyactivity.MoveCopySelectActivity",
+  "com.intsig.camscanner.mainmenu.mainactivity.MainContainerActivity",
+  "com.intsig.camscanner.csai.ui.BaseCSAIActivity",
+  "com.intsig.camscanner.csai.ui.CSAIDocSelectActivity",
+  "com.intsig.camscanner.mainmenu.mainactivity.onlyread.MainOnlyReadActivity",
+  "com.intsig.camscanner.csai.ui.LawsuitDocSelectActivity",
+  "com.intsig.camscanner.miniprogram.MultiDocShareLandingActivity",
+  "com.intsig.camscanner.mainmenu.mainactivity.MainActivity",
+  "com.intsig.camscanner.miniprogram.preview.MultiDocSharePreviewActivity",
+  "com.intsig.camscanner.miniprogram.preview.imgopt.ImageDownloadPreviewActivity",
+  "com.intsig.camscanner.fit.migrate.MigrateUriActivity",
+  "com.intsig.camscanner.aidetect.selection.activity.ImageSelectionActivity",
+  "com.intsig.camscanner.fit.migrate.MigrateActivity",
+  "com.intsig.camscanner.aidetect.loading.activity.DetectionLoadingActivity",
+  "com.intsig.camscanner.aidetect.result.DetectionResultActivity",
+  "com.intsig.camscanner.certificatecardbag.standalone.CertificateCardBagActivity",
+  "com.intsig.camscanner.miniprogram.OtherShareQueryLinkErrorActivity",
+  "com.intsig.camscanner.search.SearchNewActivity",
+  "com.intsig.camscanner.decompression.ReceiveCompressedFileActivity",
+  "com.intsig.camscanner.onelinkresource.OnelinkResourceDownloadActivity",
+  "com.intsig.camscanner.ads_new.view.EmptyTransitionActivity",
+  "com.intsig.camscanner.decompression.CompressedFileReceiverActivity",
+  "com.intsig.camscanner.ads_new.view.AppLaunchAdActivity",
+  "com.intsig.camscanner.notification.NaviNotificationIntentActivity",
+  "com.intsig.advertisement.adapters.sources.api.sdk.view.ApiAdActivity",
+  "com.intsig.camscanner.ModelCaptureActivity",
+  "com.intsig.advertisement.view.rewardvideo.RewardVideoActivity",
+  "com.intsig.advertisement.view.FullScreenNBActivity",
+  "com.intsig.advertisement.view.FullScreenITActivity",
+  "com.intsig.camscanner.doodle.DoodleActivity",
+  "com.intsig.camscanner.doodle.DoodleTextActivity",
+  "com.intsig.tsapp.account.login.GuideFullScreenLoginActivity",
+  "com.cmic.gen.sdk.view.GenLoginAuthActivity",
+  "com.intsig.webstorage.box.BoxAuthActivity",
+  "com.intsig.tsapp.account.LoginMainActivity",
+  "com.intsig.tsapp.account.verify.IdVerifyActivity",
+  "com.intsig.tsapp.account.login_task.BindPhoneActivity",
+  "com.intsig.tsapp.account.verify.SuperVerifyCodeActivity",
+  "com.intsig.tsapp.account.fragment.cancel_account.CloseAccountHomeActivity",
+  "com.intsig.tsapp.account.VerifyCodeNoneReceiveActivity",
+  "com.intsig.tsapp.account.CloudServiceAuthActivity",
+  "com.intsig.tsapp.recycling.activity.DataMigrateActivity",
+  "com.intsig.tsapp.recycling.activity.MigrateLoadingActivity",
+  "com.intsig.tsapp.account.switchaccount.ui.SwitchAccountActivity",
+  "com.intsig.cs.module.market.discount.DiscountPurchaseActivity",
+  "com.intsig.cs.module.market.discount.DiscountPurchaseV2Activity",
+  "com.intsig.cs.module.market.guide.GuideActivity",
+  "com.intsig.cs.module.market.guide.CancelAdShowCnGuidePurchaseActivity",
+  "com.intsig.cs.module.market.scanfirstdoc.ScanFirstDocPremiumActivity",
+  "com.intsig.cs.module.market.premiumperception.recommendation.PremiumPerceptionActivity",
+  "com.intsig.cs.module.market.purchase.directdebit.DirectDebitFailActivity",
+  "com.intsig.cs.module.market.purchase.gpredeem.GPRedeemActivity",
+  "com.intsig.cs.module.market.purchase.gpredeem.GPRenewalRedeemActivity",
+  "com.intsig.cs.module.market.purchase.account.AccountPurchaseActivity",
+  "com.intsig.cs.module.market.purchase.account.AccountPurchaseFullScreenActivity",
+  "com.intsig.cs.module.market.purchase.account.PurchaseForeverActivity",
+  "com.intsig.cs.module.market.purchase.account.PurchaseForeverFullScreenActivity",
+  "com.intsig.camscanner.module.filepreview.FilePreviewActivity",
+  "com.intsig.drawingboard.DrawingBoardActivity",
+  "com.intsig.libprint.business.PrintHomeActivity",
+  "com.ijm.detect.drisk.IjiamiActivityOfflineAttack",
+  "com.intsig.router.CSRouterActivity",
+  "com.google.android.libraries.ads.mobile.sdk.common.AdActivity",
+  "com.google.android.play.core.hsdp.service.HsdpShimActivity",
+  "com.facebook.FacebookActivity",
+  "com.facebook.CustomTabMainActivity",
+  "com.facebook.CustomTabActivity",
+  "com.intsig.push.fcm.FCMPushLoadActivity",
+  "com.vk.api.sdk.ui.VKWebViewAuthActivity",
+  "com.vk.api.sdk.ui.VKCaptchaActivity",
+  "com.vk.api.sdk.ui.VKConfirmationActivity",
+  "com.google.android.gms.auth.api.signin.internal.SignInHubActivity",
+  "com.android.billingclient.api.ProxyBillingActivity",
+  "com.android.billingclient.api.ProxyBillingActivityV2",
+  "com.google.android.gms.common.api.GoogleApiActivity",
+  "com.facebook.ads.AudienceNetworkActivity",
+  "io.flutter.plugins.urllauncher.WebViewActivity",
+  "com.vungle.ads.internal.ui.VungleActivity",
+  "com.mbridge.msdk.config.activity.MBRewardVideoActivity",
+  "com.mbridge.msdk.activity.MBCommonActivity",
+  "com.mbridge.msdk.out.LoadingActivity",
+  "com.mbridge.msdk.reward.player.MBRewardVideoActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTCeilingLandingPageActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.IABLandingPageActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTLandingPageActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTPlayableLandingPageActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTVideoLandingPageLink2Activity",
+  "com.intsig.camscanner.pdf.external.print.PPTToPrintActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTHistoryLandingPageActivity",
+  "com.intsig.camscanner.pdf.external.print.WordToPrintActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTHistoryActivity",
+  "com.intsig.camscanner.pdf.external.PdfSelectActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTDelegateActivity",
+  "com.intsig.camscanner.pdf.external.ShareToPdfAppActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTWebsiteActivity",
+  "com.intsig.camscanner.pdf.external.PdfToCsBaseActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTAppOpenAdActivity",
+  "com.intsig.camscanner.pdf.external.ExportPdfToCsBaseActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTAppOpenAdTransActivity",
+  "com.intsig.camscanner.pdf.external.PdfToPageActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTRewardVideoActivity",
+  "com.intsig.camscanner.pdf.external.ExportPdfToPageActivity",
+  "com.bytedance.sdk.openadsdk.activity.TTRewardWebActivity",
+  "com.intsig.camscanner.pdf.external.print.PdfToPrintActivity",
+  "com.bytedance.sdk.openadsdk.activity.TTFullWebActivity",
+  "com.intsig.camscanner.pdf.external.print.ExportPdfToPrintActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTRewardExpressVideoActivity",
+  "com.intsig.camscanner.pdf.external.PdfToWordActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTFullScreenVideoActivity",
+  "com.intsig.camscanner.pdf.external.ExportPdfToWordActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTFullScreenExpressVideoActivity",
+  "com.intsig.camscanner.pdf.external.PdfToSignatureActivity",
+  "com.bytedance.sdk.openadsdk.activity.single.TTAdActivity",
+  "com.intsig.camscanner.pdf.external.ExportPdfToSignatureActivity",
+  "com.google.android.play.core.common.PlayCoreDialogWrapperActivity",
+  "com.intsig.camscanner.pdf.kit.PdfKitMainActivity",
+  "com.dropbox.core.android.AuthActivity",
+  "com.intsig.camscanner.pdf.kit.ExportPdfKitMainActivity",
+  "com.evernote.client.android.EvernoteOAuthActivity",
+  "com.intsig.camscanner.markdown.external.ShareToMarkdownActivity",
+  "com.evernote.client.android.login.EvernoteLoginActivity",
+  "com.intsig.camscanner.markdown.external.MarkdownToPdfActivity",
+  "com.microsoft.aad.adal.AuthenticationActivity",
+  "com.intsig.camscanner.pdf.external.HtmlToPdfActivity",
+  "com.microsoft.identity.common.internal.providers.oauth2.AuthorizationActivity",
+  "com.intsig.camscanner.pdf.external.HtmlToImgActivity",
+  "com.microsoft.identity.common.internal.providers.oauth2.CurrentTaskAuthorizationActivity",
+  "com.intsig.camscanner.pdf.external.HtmlCollectActivity",
+  "com.microsoft.identity.common.internal.broker.BrokerActivity",
+  "com.intsig.camscanner.DocumentShortCutActivity",
+  "com.microsoft.identity.common.internal.broker.InstallCertActivityLauncher",
+  "com.intsig.camscanner.attention.WeiXinGuidActivity",
+  "com.yubico.yubikit.android.ui.OtpActivity",
+  "com.intsig.camscanner.pdf.external.ExcelOpenActivity",
+  "com.intsig.camscanner.gallery.CustomGalleryActivity",
+  "com.yubico.yubikit.android.ui.YubiKeyPromptActivity",
+  "com.intsig.camscanner.pdf.external.WordToPdfActivity",
+  "com.intsig.camscanner.image_hd.HdGalleryActivity",
+  "com.intsig.camscanner.pdf.external.WordOpenActivity",
+  "com.intsig.camscanner.imageaiprocess.AiRemoveWatermarkActivity",
+  "com.intsig.camscanner.externalopen.ExternalOpenActivity",
+  "com.intsig.camscanner.imageaiprocess.choosepage.AiRemoveWatermarkChooseImagesActivity",
+  "com.intsig.camscanner.externalopen.ExternalOpenReceiverActivity",
+  "com.intsig.camscanner.gallery.GalleryPreviewActivity",
+  "com.intsig.camscanner.ImportSinglePageActivity",
+  "com.intsig.camscanner.OcrRegionActivity",
+  "com.intsig.camscanner.ImportSingleOcrActivity",
+  "com.intsig.camscanner.attention.FBGuidActivity",
+  "com.intsig.camscanner.openapi.OCROpenApiActivity",
+  "com.intsig.camscanner.morc.MoveOrCopyDocActivity",
+  "com.intsig.camscanner.settings.DeveloperActivity",
+  "com.intsig.camscanner.openapi.ImageOpenApiActivity",
+  "com.intsig.camscanner.ReLoginDialogActivity"
+ ],
+ "services": [
+  "com.mbridge.msdk.config.activity.MBAdTaskWatchService",
+  "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+  "androidx.room.MultiInstanceInvalidationService",
+  "com.intsig.camscanner.shortcut.RecentDocUpdateService",
+  "com.intsig.libprint.business.service.PrintForegroundService",
+  "com.bytedance.apm6.traffic.TrafficTransportService",
+  "com.google.mlkit.common.internal.MlKitComponentDiscoveryService",
+  "com.intsig.push.fcm.MyFirebaseMessagingService",
+  "androidx.camera.core.impl.MetadataHolderService",
+  "com.google.firebase.components.ComponentDiscoveryService",
+  "com.google.android.gms.auth.api.signin.RevocationBoundService",
+  "com.intsig.camscanner.service.UploadService",
+  "com.google.firebase.messaging.FirebaseMessagingService",
+  "com.google.android.gms.measurement.AppMeasurementService",
+  "com.intsig.camscanner.onelinkresource.OnelinkResourceForegroundService",
+  "com.intsig.camscanner.externalopen.service.ExternalOpenForegroundService",
+  "com.google.android.gms.measurement.AppMeasurementJobService",
+  "com.intsig.camscanner.service.FaxService",
+  "com.google.firebase.sessions.SessionLifecycleService",
+  "com.intsig.camscanner.service.FaxQueryService",
+  "androidx.work.impl.background.systemalarm.SystemAlarmService",
+  "com.intsig.camscanner.imagescanner.EngineService",
+  "androidx.work.impl.background.systemjob.SystemJobService",
+  "com.intsig.camscanner.imagescanner.ImageProcessService",
+  "androidx.work.impl.foreground.SystemForegroundService",
+  "com.intsig.camscanner.ocrapi.multipocess.LocalOcrService",
+  "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery"
+ ],
+ "receivers": [
+  "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy",
+  "androidx.work.impl.background.systemalarm.RescheduleReceiver",
+  "androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver",
+  "androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy",
+  "androidx.work.impl.diagnostics.DiagnosticsReceiver",
+  "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+  "com.mbridge.msdk.foundation.same.broadcast.NetWorkChangeReceiver",
+  "com.facebook.CurrentAccessTokenExpirationBroadcastReceiver",
+  "com.facebook.AuthenticationTokenManager$CurrentAuthenticationTokenChangedBroadcastReceiver",
+  "androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver",
+  "com.intsig.camscanner.notification.CloseNaviNotificationReceiver",
+  "com.intsig.camscanner.onecloud.BoxActionReceiver",
+  "androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy",
+  "com.intsig.camscanner.shortcut.CaptureWidgetProvider",
+  "com.intsig.camscanner.shortcut.SingleModeNormalWidgetProvider",
+  "com.intsig.camscanner.shortcut.SingleModeLargeWidgetProvider",
+  "com.intsig.camscanner.shortcut.MultiModeNormalWidgetProvider",
+  "com.intsig.camscanner.shortcut.MultiModeLargeWidgetProvider",
+  "com.intsig.camscanner.shortcut.QrCodeModeNormalWidgetProvider",
+  "com.intsig.camscanner.shortcut.QrCodeModeLargeWidgetProvider",
+  "com.intsig.camscanner.shortcut.MainSearchWidgetProvider",
+  "com.intsig.camscanner.shortcut.RecentDocWidgetProvider",
+  "com.intsig.camscanner.business.push.PushMsgReceiver",
+  "com.intsig.camscanner.attention.share.ShareBroadcastReceiver",
+  "com.appsflyer.SingleInstallBroadcastReceiver",
+  "androidx.profileinstaller.ProfileInstallReceiver",
+  "com.google.firebase.iid.FirebaseInstanceIdReceiver",
+  "com.google.android.gms.measurement.AppMeasurementReceiver",
+  "androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+ ],
+ "providers": [
+  "com.facebook.internal.FacebookInitProvider",
+  "com.vungle.ads.VungleProvider",
+  "io.sentry.android.core.SentryPerformanceProvider",
+  "com.bytedance.frameworks.core.apm.contentprovider.MonitorContentProvider",
+  "com.mbridge.msdk.config.component.status.MBComponentLifecycleProvider",
+  "androidx.startup.InitializationProvider",
+  "com.google.mlkit.common.internal.MlKitInitProvider",
+  "com.vk.api.sdk.internal.VKInitProvider",
+  "com.facebook.ads.AudienceNetworkContentProvider",
+  "com.facebook.FacebookContentProvider",
+  "com.intsig.camscanner.provider.DocumentProvider",
+  "com.intsig.camscanner.openapi.OpenApiProvider",
+  "com.intsig.utils.provider.CsFileProvier",
+  "com.intsig.camscanner.util.environment.RumProvider",
+  "androidx.core.content.FileProvider",
+  "com.intsig.camscanner.coverage.OptimizeProvider",
+  "com.intsig.camscanner.signature.sync.ESignContentProvider",
+  "com.intsig.tsapp.account.switchaccount.CSAccountInitProvider",
+  "com.intsig.commonsdk.log.ext.ActivityLifecycleInitProvider",
+  "com.intsig.utils.MultiProcessProvider",
+  "com.intsig.router.CSRouterProvider",
+  "com.google.firebase.provider.FirebaseInitProvider"
+ ],
+ "permissions": [
+  "com.sony.mobile.permission.SYSTEM_UI_VISIBILITY_EXTENSION",
+  "com.android.launcher.permission.INSTALL_SHORTCUT",
+  "android.permission.BLUETOOTH",
+  "android.permission.READ_MEDIA_IMAGES",
+  "com.huawei.appmarket.service.commondata.permission.GET_COMMON_DATA",
+  "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+  "com.samsung.android.mapsagent.permission.READ_APP_INFO",
+  "android.permission.POST_NOTIFICATIONS",
+  "android.permission.CAMERA",
+  "android.permission.ACCESS_ADSERVICES_TOPICS",
+  "android.permission.ACCESS_NETWORK_STATE",
+  "android.permission.ACCESS_FINE_LOCATION",
+  "android.permission.INTERNET",
+  "com.google.android.c2dm.permission.RECEIVE",
+  "android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE",
+  "android.permission.USE_BIOMETRIC",
+  "android.permission.ACCESS_COARSE_LOCATION",
+  "android.permission.ACCESS_ADSERVICES_AD_ID",
+  "com.intsig.camscanner.Account",
+  "android.permission.ACCESS_LOCATION_EXTRA_COMMANDS",
+  "android.permission.WAKE_LOCK",
+  "com.google.android.gms.permission.AD_ID",
+  "android.permission.WRITE_EXTERNAL_STORAGE",
+  "com.intsig.camscanner.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION",
+  "android.permission.ACCESS_WIFI_STATE",
+  "android.permission.VIBRATE",
+  "com.android.vending.BILLING",
+  "android.permission.FOREGROUND_SERVICE_DATA_SYNC",
+  "android.permission.READ_BASIC_PHONE_STATE",
+  "android.permission.READ_MEDIA_VISUAL_USER_SELECTED",
+  "android.permission.USE_FINGERPRINT",
+  "android.permission.BLUETOOTH_CONNECT",
+  "android.permission.CHANGE_WIFI_MULTICAST_STATE",
+  "android.permission.READ_EXTERNAL_STORAGE",
+  "android.permission.BLUETOOTH_SCAN",
+  "android.permission.RECORD_AUDIO",
+  "android.permission.GET_TASKS",
+  "android.permission.FOREGROUND_SERVICE",
+  "com.amazon.privacypass.ATTEST",
+  "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+  "android.permission.BLUETOOTH_ADMIN"
+ ],
+ "main": "com.intsig.camscanner.mainmenu.mainactivity.MainActivity",
+ "intent_filters": {
+  "com.intsig.camscanner.FeedbackActivity": {
+   "action": [
+    "com.intsig.camscanner.ACTION_FEEDBACK"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  "com.intsig.camscanner.purchase.activity.PurchasePointActivity": {
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ]
+  },
+  "com.intsig.camscanner.capture.certificates.CertificateModelMoreActivity": {
+   "action": [
+    "android.intent.action.SEARCH"
+   ]
+  },
+  "com.intsig.webview.WebUrlRedirectActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "http"
+    },
+    {
+     "scheme": "https"
+    },
+    {
+     "host": "*.camscanner.com"
+    },
+    {
+     "host": "*.camscanner.me"
+    },
+    {
+     "host": "*.camcard.com"
+    },
+    {
+     "host": "*.camcard.me"
+    },
+    {
+     "pathPrefix": "/internal/"
+    }
+   ]
+  },
+  "com.intsig.camscanner.capture.CaptureActivity": {
+   "action": [
+    "com.intsig.camscanner.NEW_DOC"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  "com.intsig.notes.activity.NoteActivity": {
+   "action": [
+    "com.intsig.camscanner.note.FROM_SCANNER_INNER"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.PptToPdfActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.PPTOpenActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.print.ExcelToPrintActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/vnd.ms-excel"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/vnd.ms-excel"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+   ]
+  },
+  "com.intsig.webstorage.googleaccount.RedirectUriReceiverActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "com.googleusercontent.apps.179807108306",
+     "path": "/oauth2redirect"
+    }
+   ]
+  },
+  "com.intsig.camscanner.onecloud.BoxActionCreateActivity": {
+   "action": [
+    "com.intsig.camscanner.BOX_CREATE"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  "com.intsig.camscanner.ImageScannerActivity": {
+   "action": [
+    "com.intsig.camscanner.NEW_PAGE",
+    "com.intsig.camscanner.SCAN_IMAGE_ONECLOUD"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "scheme": "file"
+    }
+   ]
+  },
+  "com.intsig.camscanner.DocumentActivity": {
+   "action": [
+    "android.intent.action.VIEW",
+    "android.intent.action.INSERT"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "vnd.android.cursor.dir/vnd.intsig.document"
+    }
+   ]
+  },
+  "com.intsig.camscanner.mainmenu.mainactivity.MainContainerActivity": {
+   "action": [
+    "android.intent.action.VIEW",
+    "MainMenuActivity.intent.folder.shortcut"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "http",
+     "host": "resource.intsig.net",
+     "pathPrefix": "/software/download/camscanner"
+    },
+    {
+     "scheme": "http",
+     "host": "short.intsig.net",
+     "pathPattern": "/.*"
+    },
+    {
+     "scheme": "http",
+     "host": "cn2.me",
+     "pathPattern": "/.*"
+    },
+    {
+     "scheme": "https",
+     "host": "www.camscanner.net",
+     "pathPrefix": "/cooper/regsucc"
+    },
+    {
+     "scheme": "https",
+     "host": "www.camscanner.net",
+     "pathPrefix": "/cooper/docshow"
+    },
+    {
+     "scheme": "https",
+     "host": "www.camscanner.com",
+     "pathPrefix": "/cooper/regsucc"
+    },
+    {
+     "scheme": "https",
+     "host": "www.camscanner.com",
+     "pathPrefix": "/cooper/docshow"
+    },
+    {
+     "scheme": "https",
+     "host": "w12013.camscanner.com",
+     "pathPrefix": "/cooper/regsucc"
+    },
+    {
+     "scheme": "https",
+     "host": "w12013.camscanner.com",
+     "pathPrefix": "/cooper/docshow"
+    },
+    {
+     "scheme": "camscanner"
+    },
+    {
+     "scheme": "camscannerco"
+    },
+    {
+     "scheme": "camscannerdoc"
+    },
+    {
+     "scheme": "camscannerteam"
+    },
+    {
+     "scheme": "https",
+     "host": "www.camscaner.com",
+     "pathPrefix": "/message"
+    },
+    {
+     "scheme": "camsannerbranch"
+    },
+    {
+     "scheme": "https",
+     "host": "oia.cscan.co",
+     "pathPattern": "/sharelink.*"
+    },
+    {
+     "scheme": "https",
+     "host": "oia.cscan.co",
+     "pathPattern": "/camscannerfree/cs/openweb.*"
+    },
+    {
+     "scheme": "https",
+     "host": "oia.cscan.co",
+     "pathPrefix": "/camscannerfree/corp/enter"
+    },
+    {
+     "scheme": "https",
+     "host": "cscan.co",
+     "pathPattern": "/sl/.*"
+    },
+    {
+     "scheme": "https",
+     "host": "cs-short.intsig.net"
+    },
+    {
+     "scheme": "https",
+     "host": "link.camscanner.com"
+    },
+    {
+     "scheme": "https",
+     "host": "jainz.app.link"
+    },
+    {
+     "scheme": "https",
+     "host": "jainz-alternate.app.link"
+    },
+    {
+     "scheme": "https",
+     "host": "global-camscanner.onelink.me"
+    }
+   ]
+  },
+  "com.intsig.camscanner.mainmenu.mainactivity.MainActivity": {
+   "action": [
+    "android.intent.action.MAIN",
+    "com.intsig.camscanner.Launcher"
+   ],
+   "category": [
+    "android.intent.category.LAUNCHER",
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  "com.intsig.tsapp.account.LoginMainActivity": {
+   "action": [
+    "com.intsig.camscanner.RELOGIN",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "https"
+    },
+    {
+     "scheme": "http"
+    },
+    {
+     "host": "www.camscanner.me",
+     "pathPrefix": "/site/mobile"
+    },
+    {
+     "scheme": "https"
+    },
+    {
+     "host": "www.camscanner.com"
+    },
+    {
+     "host": "www.camscanner.net"
+    },
+    {
+     "pathPrefix": "/site/mobile"
+    },
+    {
+     "scheme": "https",
+     "host": "w12013.camscanner.com",
+     "pathPrefix": "/site/mobile"
+    },
+    {
+     "scheme": "camscannerco",
+     "host": "site",
+     "pathPrefix": "/mobile"
+    }
+   ]
+  },
+  "com.intsig.router.CSRouterActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "camscannerfree"
+    }
+   ]
+  },
+  "com.facebook.CustomTabActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "fbconnect",
+     "host": "cct.com.intsig.camscanner"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.print.PPTToPrintActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.print.WordToPrintActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.ShareToPdfAppActivity": {
+   "action": [
+    "android.intent.action.VIEW",
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.PdfToCsBaseActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/pdf"
+    },
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+     "mimeType": "application/vnd.ms-excel"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+     "mimeType": "application/vnd.ms-excel"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+     "mimeType": "application/vnd.ms-powerpoint"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.ExportPdfToCsBaseActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.PdfToPageActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.ExportPdfToPageActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.print.PdfToPrintActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.print.ExportPdfToPrintActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.PdfToWordActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.ExportPdfToWordActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.PdfToSignatureActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.ExportPdfToSignatureActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.kit.PdfKitMainActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.dropbox.core.android.AuthActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.BROWSABLE",
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "scheme": "db-6pfdijigsauhc9u"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.kit.ExportPdfKitMainActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "file",
+     "mimeType": "*/*"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.pdf"
+    },
+    {
+     "scheme": "content",
+     "host": "*",
+     "pathPattern": ".*\\.PDF"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "mimeType": "application/pdf"
+    }
+   ]
+  },
+  "com.intsig.camscanner.markdown.external.ShareToMarkdownActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "text/markdown"
+    },
+    {
+     "mimeType": "text/x-markdown"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "text/markdown"
+    },
+    {
+     "mimeType": "text/x-markdown"
+    }
+   ]
+  },
+  "com.intsig.camscanner.markdown.external.MarkdownToPdfActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "text/markdown"
+    },
+    {
+     "mimeType": "text/x-markdown"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "text/markdown"
+    },
+    {
+     "mimeType": "text/x-markdown"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.HtmlToPdfActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "text/plain"
+    },
+    {
+     "mimeType": "text/html"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.HtmlToImgActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "text/plain"
+    },
+    {
+     "mimeType": "text/html"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.HtmlCollectActivity": {
+   "action": [
+    "android.intent.action.SEND"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "text/plain"
+    },
+    {
+     "mimeType": "text/html"
+    }
+   ]
+  },
+  "com.intsig.camscanner.DocumentShortCutActivity": {
+   "action": [
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ],
+   "data": [
+    {
+     "mimeType": "vnd.android.cursor.dir/vnd.intsig.document"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.ExcelOpenActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/vnd.ms-excel"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/vnd.ms-excel"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.WordToPdfActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    }
+   ]
+  },
+  "com.intsig.camscanner.pdf.external.WordOpenActivity": {
+   "action": [
+    "android.intent.action.SEND",
+    "android.intent.action.VIEW"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT",
+    "android.intent.category.BROWSABLE"
+   ],
+   "data": [
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    },
+    {
+     "scheme": "file"
+    },
+    {
+     "scheme": "content"
+    },
+    {
+     "mimeType": "application/msword"
+    },
+    {
+     "mimeType": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+    }
+   ]
+  },
+  "com.intsig.camscanner.openapi.OCROpenApiActivity": {
+   "action": [
+    "com.intsig.camscanner.ACTION_OCR"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ]
+  },
+  "com.intsig.camscanner.openapi.ImageOpenApiActivity": {
+   "action": [
+    "com.intsig.camscanner.ACTION_SCAN_BACKGROUD"
+   ],
+   "category": [
+    "android.intent.category.DEFAULT"
+   ]
+  }
+ },
+ "metadata": [
+  [
+   "com.google.android.gms.version",
+   "@7F0A000A"
+  ],
+  [
+   "com.google.android.gms.ads.flag.OPTIMIZE_INITIALIZATION",
+   "true"
+  ],
+  [
+   "com.google.android.gms.ads.flag.OPTIMIZE_AD_LOADING",
+   "true"
+  ],
+  [
+   "google_analytics_deferred_deep_link_enabled",
+   "true"
+  ],
+  [
+   "android.notch_support",
+   "true"
+  ],
+  [
+   "android.max_aspect",
+   "2.100000"
+  ],
+  [
+   "EasyGoClient",
+   "true"
+  ],
+  [
+   "android.allow_multiple_resumed_activities",
+   "true"
+  ],
+  [
+   "firebase_performance_logcat_enabled",
+   "false"
+  ],
+  [
+   "io.flutter.embedding.android.EnableImpeller",
+   "false"
+  ],
+  [
+   "android.app.shortcuts",
+   null
+  ],
+  [
+   "com.facebook.sdk.ApplicationName",
+   "CamScanner"
+  ],
+  [
+   "android.support.FILE_PROVIDER_PATHS",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.appwidget.provider",
+   null
+  ],
+  [
+   "android.support.FILE_PROVIDER_PATHS",
+   null
+  ],
+  [
+   "android.app.searchable",
+   null
+  ],
+  [
+   "flutterEmbedding",
+   "2"
+  ],
+  [
+   "com.google.firebase.messaging.default_notification_icon",
+   null
+  ],
+  [
+   "com.google.android.gms.analytics.globalConfigResource",
+   null
+  ],
+  [
+   "com.google.android.gms.version",
+   "@7F0A000A"
+  ],
+  [
+   "com.google.android.gms.ads.AD_MANAGER_APP",
+   "true"
+  ],
+  [
+   "com.intsig.pay.base.PayLoadProvider",
+   "androidx.startup"
+  ],
+  [
+   "androidx.profileinstaller.ProfileInstallerInitializer",
+   "androidx.startup"
+  ],
+  [
+   "androidx.work.WorkManagerInitializer",
+   "androidx.startup"
+  ],
+  [
+   "androidx.emoji2.text.EmojiCompatInitializer",
+   "androidx.startup"
+  ],
+  [
+   "androidx.lifecycle.ProcessLifecycleInitializer",
+   "androidx.startup"
+  ],
+  [
+   "firebase_analytics_collection_enabled",
+   "true"
+  ],
+  [
+   "flutterProjectType",
+   "module"
+  ],
+  [
+   "androidx.camera.core.impl.MetadataHolderService.DEFAULT_CONFIG_PROVIDER",
+   "androidx.camera.camera2.Camera2Config$DefaultProvider"
+  ],
+  [
+   "com.google.firebase.components:com.google.mlkit.vision.barcode.internal.BarcodeRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.mlkit.vision.common.internal.VisionCommonRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.messaging.default_notification_channel_id",
+   "@7F12224B"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.perf.FirebasePerfKtxRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.perf.FirebasePerfRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingKtxRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.messaging.FirebaseMessagingRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.crashlytics.ndk.CrashlyticsNdkRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.crashlytics.FirebaseCrashlyticsKtxRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.crashlytics.CrashlyticsRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.sessions.FirebaseSessionsRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.remoteconfig.FirebaseRemoteConfigKtxRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.remoteconfig.RemoteConfigRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.abt.component.AbtRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.firebase.components:com.google.firebase.datatransport.TransportRegistrar",
+   "com.google.firebase.components.ComponentRegistrar"
+  ],
+  [
+   "com.google.android.play.billingclient.version",
+   "8.0.0"
+  ],
+  [
+   "com.google.android.gms.cloudmessaging.FINISHED_AFTER_HANDLED",
+   "true"
+  ],
+  [
+   "backend:com.google.android.datatransport.cct.CctBackendFactory",
+   "cct"
+  ],
+  [
+   "com.bytedance.sdk.pangle.version",
+   "8.1.6.9"
+  ],
+  [
+   "com.android.vending.splits.required",
+   "true"
+  ],
+  [
+   "com.android.stamp.source",
+   "https://play.google.com/store"
+  ],
+  [
+   "com.android.stamp.type",
+   "STAMP_TYPE_DISTRIBUTION_APK"
+  ],
+  [
+   "com.android.vending.splits",
+   null
+  ],
+  [
+   "com.android.vending.derived.apk.id",
+   "3"
+  ]
+ ]
+}

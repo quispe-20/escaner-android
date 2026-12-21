@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Hoja -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M42,34 L60,34 L68,42 L68,74 L42,74 Z" />
+    <!-- Esquina doblada -->
+    <path
+        android:fillColor="#CDEBF2"
+        android:pathData="M60,34 L68,42 L60,42 Z" />
+    <!-- Líneas de texto -->
+    <path
+        android:fillColor="#0F5C6E"
+        android:pathData="M47,50 L63,50 L63,52.5 L47,52.5 Z M47,56 L63,56 L63,58.5 L47,58.5 Z M47,62 L57,62 L57,64.5 L47,64.5 Z" />
+    <!-- Esquinas del marco de escaneo (ámbar) -->
+    <path
+        android:strokeColor="#E39B26"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M34,36 L34,28 L42,28 M66,28 L76,28 L76,36 M76,72 L76,80 L68,80 M42,80 L34,80 L34,72" />
+</vector>
