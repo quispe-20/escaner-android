@@ -33,24 +33,37 @@ jobs:
       - name: Pruebas unitarias
         run: ./gradlew --no-daemon --stacktrace test
 
-      - name: Compilar APK de desarrollo
-        run: ./gradlew --no-daemon --stacktrace :app:assembleDebug
+      - name: Compilar APK (release y desarrollo)
+        run: ./gradlew --no-daemon --stacktrace :app:assembleRelease :app:assembleDebug
 
       - name: Nombrar el APK con versión y fecha
         id: apk
         run: |
-          SRC=$(ls app/build/outputs/apk/debug/*.apk | head -n1)
-          NAME="Escaner-dev-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}.apk"
+          SRC=$(ls app/build/outputs/apk/release/*.apk | head -n1)
+          VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          NAME="Escaner-${VER}-$(date -u +%Y%m%d-%H%M)-${GITHUB_SHA::7}.apk"
           mkdir -p salida
           cp "$SRC" "salida/$NAME"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
           ls -la salida
+
+      - name: Verificar APK (permisos, firma, tamaño)
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | sort -V | tail -n1)
+          APKSIGNER=$(ls $ANDROID_HOME/build-tools/*/apksigner | sort -V | tail -n1)
+          APK=$(ls salida/*.apk)
+          $AAPT dump badging "$APK" | grep -E "^package:|uses-permission|sdkVersion|targetSdkVersion|native-code"
+          $APKSIGNER verify --print-certs "$APK" | head -n 4
+          du -h "$APK"
+          if $AAPT dump permissions "$APK" | grep -q "android.permission.INTERNET"; then echo "ERROR: el APK pide Internet"; exit 1; fi
+          echo "OK: el APK no tiene permiso de Internet"
 
       - name: Publicar APK como artefacto
         uses: actions/upload-artifact@v4
         with:
           name: ${{ steps.apk.outputs.name }}
           path: salida/*.apk
+          compression-level: 0
           retention-days: 30
 
       - name: Publicar informes de pruebas
