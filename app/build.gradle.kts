@@ -15,8 +15,8 @@ android {
         applicationId = "pe.ecop.escaner"
         minSdk = 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "1.0.0"
+        versionCode = 3
+        versionName = "1.1.0"
         // Solo ARM64: reduce el tamaño del APK cuando entren OpenCV y los motores OCR.
         ndk { abiFilters += listOf("arm64-v8a") }
     }

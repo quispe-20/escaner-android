@@ -109,6 +109,35 @@ class AnnotateViewModel @Inject constructor(
         signatures.save(b, "firma"); _message.value = "Firma guardada"
     }
 
+    /**
+     * Marca para ocultar las palabras con datos personales (DNI, RUC, teléfonos, correos, números
+     * de cuenta) según el texto OCR de la página. Quedan como propuesta: se pueden deshacer.
+     */
+    fun autoRedact() = viewModelScope.launch {
+        val ocr = store.getOcrResult(pageId) ?: runCatching { store.runOcr(pageId) }.getOrNull()
+        if (ocr == null) { _message.value = "No se pudo leer el texto de la página"; return@launch }
+        val patterns = listOf(
+            Regex("^\\d{8}$"),                       // DNI
+            Regex("^(10|15|16|17|20)\\d{9}$"),       // RUC
+            Regex("^9\\d{8}$"),                      // celular
+            Regex("^[\\w.+-]+@[\\w.-]+\\.[a-zA-Z]{2,}$"), // correo
+            Regex("^\\d{10,20}$"),                   // cuentas y tarjetas
+        )
+        var n = 0
+        val pad = 0.004f
+        ocr.lines.flatMap { it.words }.forEach { w ->
+            val t = w.text.trim().trim(',', '.', ';', ':', '(', ')').replace("-", "")
+            if (patterns.any { it.matches(t) }) {
+                add(Annotation.Redact(NRect(
+                    w.box.left.toFloat() / ocr.imageWidth - pad, w.box.top.toFloat() / ocr.imageHeight - pad,
+                    w.box.right.toFloat() / ocr.imageWidth + pad, w.box.bottom.toFloat() / ocr.imageHeight + pad,
+                )))
+                n++
+            }
+        }
+        _message.value = if (n == 0) "No se encontraron DNI, RUC, teléfonos ni correos" else "$n dato(s) marcados para ocultar. Revisa y guarda."
+    }
+
     /** Graba las anotaciones sobre la imagen procesada a resolución completa. */
     fun save(onDone: () -> Unit) {
         if (_ops.value.isEmpty()) { onDone(); return }

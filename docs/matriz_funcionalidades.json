@@ -190,9 +190,9 @@
 "dep": "L",
 "tec": "OpenCV (alineación ORB + mezcla)",
 "viab": "Media",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Imágenes o páginas de PDF",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Escaneo",
@@ -242,8 +242,8 @@
 "dep": "L",
 "tec": "Plantilla + OCR + extracción de contacto",
 "viab": "Alta",
-"obs": "Modo documento + OCR; sin ficha de contacto",
-"estado": "Parcial",
+"obs": "Crear contacto (vCard) desde el OCR",
+"estado": "Implementada",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
@@ -294,9 +294,9 @@
 "dep": "S (inferido)",
 "tec": "OCR + reglas regex (RUC/fechas/importes) + modelo NER opcional",
 "viab": "Media",
-"obs": "Reglas iniciales para formato peruano; Escaneo + OCR; sin extraer campos",
-"estado": "Parcial",
-"prueba": "Compila en CI; sin prueba en dispositivo"
+"obs": "Reglas iniciales para formato peruano; Extrae RUC validado, serie, fechas, total",
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -346,9 +346,9 @@
 "dep": "S (inferido)",
 "tec": "Detección de blobs OpenCV; modelo opcional",
 "viab": "Baja",
-"obs": "Precisión limitada sin modelo entrenado",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Precisión limitada sin modelo entrenado; Aproximado, por contornos",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Modos especializados",
@@ -398,8 +398,8 @@
 "dep": "L",
 "tec": "OpenCV LUT / convertTo / unsharp mask",
 "viab": "Alta",
-"obs": "Brillo y contraste; resto pendiente",
-"estado": "Parcial",
+"obs": "Brillo, contraste, saturación y temperatura; nitidez vía filtro Texto nítido",
+"estado": "Implementada",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
@@ -411,9 +411,9 @@
 "dep": "L",
 "tec": "fastNlMeansDenoising (a resolución reducida para vista previa)",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Filtro bilateral",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -424,8 +424,8 @@
 "dep": "L",
 "tec": "OpenCV rotate / warpAffine",
 "viab": "Alta",
-"obs": "90°; giro libre pendiente",
-"estado": "Parcial",
+"obs": "90° y giro fino ±20°",
+"estado": "Implementada",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
@@ -437,9 +437,9 @@
 "dep": "L",
 "tec": "Transformada de Hough / minAreaRect",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Por página o todo el documento",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -489,9 +489,9 @@
 "dep": "S",
 "tec": "Inpainting OpenCV (Telea) + máscara manual; LaMa ONNX opcional",
 "viab": "Media",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Pintando la zona (inpainting OpenCV); sin detección automática de manuscrito",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Procesamiento de imagen",
@@ -555,8 +555,8 @@
 "tec": "Recorte + OCR",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "OCR",
@@ -606,7 +606,7 @@
 "dep": "L",
 "tec": "traineddata de Tesseract descargables (tessdata_fast)",
 "viab": "Alta",
-"obs": "es/en incluidos en el APK; es/en incluidos; otros importando .traineddata",
+"obs": "es/en incluidos en el APK; es/en incluidos; otros importando .traineddata (la app no usa Internet)",
 "estado": "Parcial",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
@@ -723,9 +723,9 @@
 "dep": "L",
 "tec": "Solo fecha (sin permiso de ubicación)",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Sello de fecha; ubicación excluida (sin permiso de ubicación)",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Edición de documentos",
@@ -749,8 +749,8 @@
 "dep": "S",
 "tec": "Rectángulos quemados en la imagen + eliminar capa de texto en esa zona; detección automática por regex (DNI, teléfonos)",
 "viab": "Alta",
-"obs": "Manual e irreversible; detección automática pendiente",
-"estado": "Parcial",
+"obs": "Manual o detección automática de DNI, RUC, teléfonos, correos y cuentas",
+"estado": "Implementada",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
@@ -853,8 +853,8 @@
 "dep": "L",
 "tec": "Pdfium render",
 "viab": "Alta",
-"obs": "Imágenes sí; imagen larga no",
-"estado": "Parcial",
+"obs": "",
+"estado": "Implementada",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
@@ -892,9 +892,9 @@
 "dep": "L",
 "tec": "WebView + PrintDocumentAdapter",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Requiere Internet; la app no tiene ese permiso",
+"estado": "Excluida",
+"prueba": "No aplica"
 },
 {
 "mod": "Herramientas PDF",
@@ -906,8 +906,8 @@
 "tec": "Maquetado propio",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Herramientas PDF",
@@ -996,9 +996,9 @@
 "dep": "S",
 "tec": "Una imagen por diapositiva (PPTX mínimo)",
 "viab": "Media",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Una imagen por diapositiva",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Conversión",
@@ -1048,9 +1048,9 @@
 "dep": "L",
 "tec": "Room (N:M)",
 "viab": "Alta",
-"obs": "Tabla creada; falta interfaz",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Crear, asignar, filtrar",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1100,8 +1100,8 @@
 "dep": "L",
 "tec": "Room + FTS5",
 "viab": "Alta",
-"obs": "Nombre y contenido; fecha y etiqueta pendientes",
-"estado": "Parcial",
+"obs": "",
+"estado": "Implementada",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
@@ -1166,8 +1166,8 @@
 "tec": "Room",
 "viab": "Alta",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1178,9 +1178,9 @@
 "dep": "L",
 "tec": "App Shortcuts + Glance widget",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Accesos directos del icono; sin widget",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1204,9 +1204,9 @@
 "dep": "L",
 "tec": "java.util.zip",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Herramienta Importar ZIP",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Gestión documental",
@@ -1230,9 +1230,9 @@
 "dep": "L",
 "tec": "Modelo MobileNetV3 propio (ONNX/TFLite) + reglas sobre OCR",
 "viab": "Media",
-"obs": "Requiere entrenar con dataset público (RVL-CDIP)",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Requiere entrenar con dataset público (RVL-CDIP); Por reglas sobre el texto OCR; sin modelo de imagen",
+"estado": "Parcial",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "IA",
@@ -1244,8 +1244,8 @@
 "tec": "Regex + heurística; NER opcional",
 "viab": "Media",
 "obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"estado": "Implementada",
+"prueba": "Prueba unitaria OK + compila; sin prueba en dispositivo"
 },
 {
 "mod": "IA",
@@ -1373,9 +1373,9 @@
 "dep": "S",
 "tec": "WorkManager periódico a carpeta SAF",
 "viab": "Alta",
-"obs": "",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "Diario, semanal o mensual; guarda las 3 últimas",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Respaldo y sincronización",
@@ -1386,7 +1386,7 @@
 "dep": "S",
 "tec": "WebDAV (Nextcloud, etc.) primero; Drive vía SAF del proveedor",
 "viab": "Media",
-"obs": "Drive/OneDrive vía su app instalada y SAF, sin SDK ni credenciales propias; Guardando la copia en la carpeta del proveedor (SAF)",
+"obs": "Drive/OneDrive vía su app instalada y SAF, sin SDK ni credenciales propias; Copia manual o automática en la carpeta del proveedor (SAF); sin sincronización",
 "estado": "Parcial",
 "prueba": "Compila en CI; sin prueba en dispositivo"
 },
@@ -1438,9 +1438,9 @@
 "dep": "L",
 "tec": "Cifrado de archivos con clave en Android Keystore",
 "viab": "Alta",
-"obs": "Solo bloqueo general de la app",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "PIN o huella al abrir",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Seguridad",
@@ -1451,9 +1451,9 @@
 "dep": "L",
 "tec": "SQLCipher",
 "viab": "Alta",
-"obs": "SQLCipher pendiente",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "SQLCipher AES-256, clave en Keystore; migración automática",
+"estado": "Implementada",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Seguridad",
@@ -1464,9 +1464,9 @@
 "dep": "L",
 "tec": "Sobrescritura antes de borrar (best effort en flash)",
 "viab": "Media",
-"obs": "En memoria flash no se garantiza",
-"estado": "Pendiente",
-"prueba": "Sin pruebas"
+"obs": "En memoria flash no se garantiza; Sobrescritura antes de borrar; en flash no es garantía total",
+"estado": "Parcial",
+"prueba": "Compila en CI; sin prueba en dispositivo"
 },
 {
 "mod": "Seguridad",

@@ -12,6 +12,8 @@
 | Hilt / Dagger | 2.53.1 | Inyección de dependencias | Apache 2.0 |
 | Kotlin + Coroutines | 2.1.0 / 1.9.0 | Lenguaje | Apache 2.0 |
 | Coil | 2.7.0 | Miniaturas | Apache 2.0 |
+| SQLCipher for Android (`net.zetetic:sqlcipher-android`) | 4.6.1 | Cifrado de la base de datos | BSD (Community Edition) |
+| WorkManager | 2.10.0 | Copia automática | Apache 2.0 |
 
 Ninguna dependencia incluye publicidad, analítica ni pagos. El manifiesto elimina el permiso de Internet, y el flujo de CI falla si algún componente lo vuelve a añadir.
 

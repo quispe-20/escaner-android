@@ -1,6 +1,6 @@
 # PROJECT_STATUS.md — Escáner documental Android (sustituto personal de CamScanner)
 
-Última actualización: 2026-12-21 · Sesión 1 · Versión 1.0.0 (versionCode 2)
+Última actualización: 2026-12-21 · Sesión 1 · Versión 1.1.0 (versionCode 3)
 
 ## Resumen
 
@@ -10,11 +10,11 @@
 | 2. Diseño del sistema | Completado (informe con arquitectura y BD). La propuesta visual previa de pantallas se omitió a pedido del usuario («termina») |
 | 3. Núcleo (cámara, bordes, filtros, biblioteca, PDF) | Implementado y compilado |
 | 4. Herramientas avanzadas (OCR, edición, conversión, PDF) | Implementado y compilado (con funciones parciales, ver matriz) |
-| 5. Complementos (seguridad, respaldo) | PIN, huella y respaldo cifrado implementados; IA y cifrado de BD pendientes |
+| 5. Complementos (seguridad, respaldo, IA local) | PIN, huella, documentos/carpetas protegidos, BD cifrada (SQLCipher), respaldo manual y automático, análisis de documentos por reglas |
 | 6. Pruebas | Pruebas unitarias de lógica + compilación en CI. **Falta probar en un teléfono real** |
-| 7. Entrega | APK release firmado generado en GitHub Actions (47 MB, solo ARM64) |
+| 7. Entrega | APK release firmado generado en GitHub Actions (≈53 MB, solo ARM64) |
 
-Matriz detallada (117 funciones): `docs/matriz_funcionalidades.csv` → 58 implementadas, 17 parciales, 33 pendientes, 9 excluidas.
+Matriz detallada (117 funciones): `docs/matriz_funcionalidades.csv` → 78 implementadas, 16 parciales, 13 pendientes, 10 excluidas.
 
 ## Funcionalidades completadas (compiladas, sin prueba en dispositivo)
 
@@ -31,18 +31,29 @@ Matriz detallada (117 funciones): `docs/matriz_funcionalidades.csv` → 58 imple
 - **Privacidad:** el APK no tiene permiso de Internet (comprobado en cada compilación); sin anuncios, cuentas ni telemetría.
 - **Recepción:** «Compartir» y «Abrir con» desde otras apps (imágenes y PDF).
 
+### Agregado en 1.1.0
+- **Base de datos cifrada** con SQLCipher (AES-256); la frase de paso es aleatoria y está sellada con el Android Keystore. Las bases sin cifrar (1.0.0 o copias restauradas) se cifran solas al abrir; si fallara, la app sigue sin cifrar y lo indica en Configuración.
+- **Documentos y carpetas protegidos** con PIN o huella; **borrado seguro** (sobrescritura) al eliminar definitivamente.
+- **Etiquetas** (crear, asignar, filtrar en Documentos e Inicio), **notas** por documento, **búsqueda por fecha**.
+- **Ajustes de página:** saturación, temperatura, reducción de ruido, giro fino ±20° y **enderezado automático** (página o documento).
+- **OCR por zona**, **borrador inteligente** (inpainting), **sello de fecha**, **ocultar datos personales automáticamente** (DNI, RUC, teléfonos, correos, cuentas).
+- **Análisis de documentos local:** tipo (factura, boleta, contrato…), RUC con dígito verificador, serie, fechas, total, correos y teléfonos; renombrado sugerido. **Crear contacto** desde tarjeta de visita.
+- **Exportar** también como imagen larga y PowerPoint; **herramientas** nuevas: unir imágenes, PDF a imagen larga, texto/Markdown a PDF, importar ZIP, contar objetos.
+- **Copia de seguridad automática** (diaria, semanal o mensual) en la carpeta elegida, conservando las 3 últimas.
+- **Accesos directos** al mantener pulsado el icono: Escanear, Leer QR, Importar imágenes.
+
 ## Pendientes y limitaciones reales
 
-Ver columna *Estado* de la matriz. Principales:
-- Probar todo en un teléfono real (no hubo emulador ni dispositivo).
-- Base de datos cifrada (SQLCipher) y protección individual de carpetas/documentos.
-- Etiquetas (tabla creada, sin interfaz), búsqueda por fecha/etiqueta, notas, widget.
-- PaddleOCR (más preciso en fotos), detección de idioma, OCR por región, manuscrito.
-- Reducción de ruido, enderezado automático, giro libre, saturación/temperatura.
-- Gran formato por costura, imagen larga, aplanado de curvatura de libros.
-- IA local (clasificación, extracción de RUC/importes, resumen), traducción.
-- Word/Excel/PPT a PDF (no viable sin motor de oficina: se indica alternativa).
-- Respaldo automático programado.
+Quedan 13 funciones pendientes. Ninguna es viable con calidad aceptable cumpliendo a la vez «sin Internet» y «tamaño razonable»:
+
+| Función | Motivo |
+|---|---|
+| Restauración HD, manuscrito, fórmulas, resumen/chat, traducción, detección de idioma | Requieren modelos de IA de 30 MB a 1,5 GB por función. Sin permiso de Internet habría que incluirlos en el APK. Se podrían agregar como archivos importables, igual que los idiomas OCR |
+| Word/Excel/PPT a PDF, editar texto dentro de la imagen | Requieren un motor de oficina o de edición tipográfica |
+| Gran formato por costura, corrección de arrugas, curvatura de libros, dedos y muaré, foto de carné | Visión por computadora avanzada; resultados poco confiables sin modelos entrenados |
+| Cartera de tarjetas | Baja prioridad; las etiquetas y notas cubren el uso |
+
+Además: **falta probar todo en un teléfono real** (prioridad máxima).
 
 ## Archivos principales
 
@@ -64,6 +75,8 @@ Ver columna *Estado* de la matriz. Principales:
 8. Release con R8 conservador: OpenCV, Tesseract, PdfBox y ZXing se conservan completos.
 9. Clave de firma única en el repositorio (`keystore/compartida-debug.jks`) para que cada APK se instale encima del anterior. Uso personal: no publicar en tiendas con esta clave.
 10. Identificador `pe.ecop.escaner` (release) y `pe.ecop.escaner.dev` (debug). Cambiarlo obliga a reinstalar.
+11. Base de datos v3 (migraciones 1→2→3). Respaldo con la base sin cifrar dentro de un archivo cifrado con la contraseña del usuario (la clave del Keystore no existe en otro teléfono).
+12. Análisis de documentos por reglas (sin modelos): rápido, explicable y sin datos que salgan del teléfono.
 
 ## Errores detectados y corregidos
 
@@ -72,6 +85,7 @@ Ver columna *Estado* de la matriz. Principales:
 | 2026-12-21 | Room: «Empty schema file» por escritura paralela de esquemas debug/release | Plugin `androidx.room` con directorio de esquemas por variante |
 | 2026-12-21 | App sin acceso a la clase `Preferences` de DataStore | `api(datastore)` en `:core:data` |
 | 2026-12-21 | APK de 99 MB | R8 conservador + quitar modelo OSD: 47 MB |
+| 2026-12-21 | `detectDragGestures` sin importar | Importación explícita |
 
 ## Pruebas realizadas
 
@@ -80,7 +94,6 @@ Ver `docs/INFORME_PRUEBAS.md`.
 ## Próximas actividades
 
 1. Instalar el APK en el teléfono del usuario y recoger fallos (prioridad máxima).
-2. Corregir lo que aparezca en uso real (cámara, memoria con documentos grandes, OCR).
-3. SQLCipher + migración; etiquetas; reducción de ruido y deskew.
-4. PaddleOCR (ONNX) como motor alternativo.
-5. Pruebas instrumentadas en emulador de CI (documentos de 1/10/50/100/200 páginas).
+2. Corregir lo que aparezca en uso real (cámara, memoria con documentos grandes, OCR, cifrado de la base al actualizar desde 1.0.0).
+3. Pruebas instrumentadas en emulador de CI (documentos de 1/10/50/100/200 páginas).
+4. Opcional: modelos de IA importables (PaddleOCR, traducción) con el mismo mecanismo que los idiomas OCR.

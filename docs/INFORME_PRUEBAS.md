@@ -1,4 +1,4 @@
-# Informe de pruebas — versión 1.0.0
+# Informe de pruebas — versión 1.1.0
 
 Fecha: 2026-12-21
 
@@ -8,10 +8,10 @@ Fecha: 2026-12-21
 |---|---|---|
 | Compilación completa (5 módulos, debug y release) | GitHub Actions, Ubuntu, JDK 17, Gradle 8.14.3 | OK |
 | Pruebas unitarias `:core:domain` (6) | Reglas de nombres, carpetas duplicadas, borrar carpeta no vacía, vaciado de papelera a 30 días | OK |
-| Pruebas unitarias `:core:engine` (7) | Orden de esquinas, tamaño de salida de perspectiva, serialización del recorte, convexidad, números peruanos para Excel, separación de celdas, párrafos para Word | OK |
+| Pruebas unitarias `:core:engine` (11) | Orden de esquinas, tamaño de salida de perspectiva, serialización del recorte, convexidad, números peruanos para Excel, separación de celdas, párrafos para Word, dígito verificador de RUC, extracción de factura (RUC, DNI, serie, fecha, total, correo, teléfono), clasificación, vCard | OK |
 | Permisos del APK final | `aapt2 dump badging` en CI | Solo CAMERA, USE_BIOMETRIC, USE_FINGERPRINT (sin Internet) |
 | Firma | `apksigner verify` | Firma v2 válida, certificado fijo |
-| Tamaño | APK release ARM64 | 47 MB |
+| Tamaño | APK release ARM64 | ≈53 MB (incluye SQLCipher) |
 
 ## Lo que NO se probó
 
@@ -30,5 +30,9 @@ Fecha: 2026-12-21
 7. Activar PIN y huella; salir y volver a la app.
 8. Crear copia de seguridad; restaurarla.
 9. Compartir una foto desde la Galería hacia la app.
+10. Si tenías instalada la 1.0.0: actualizar y comprobar que los documentos siguen ahí y que Configuración › Almacenamiento dice «Cifrado de la base de datos: Activo».
+11. Proteger un documento con PIN, salir y volver a abrirlo.
+12. Escanear una factura → menú ⋮ › Analizar datos → revisar RUC, serie, fecha y total.
+13. Activar la copia automática en una carpeta y pulsar «Hacer ahora».
 
 Cualquier cierre inesperado: anotar qué se hizo justo antes y enviármelo.

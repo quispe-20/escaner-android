@@ -41,11 +41,14 @@ Word y Excel conservan el texto y el orden de líneas, no el diseño exacto ni l
 ### Herramientas
 Combinar, dividir, extraer, eliminar, reordenar y rotar páginas de PDF; comprimir; poner y quitar contraseña; numerar y marca de agua; PDF a imágenes; importar PDF a la biblioteca; imágenes a PDF; texto de una imagen; lector de QR y códigos de barras.
 
+### Organizar
+Menú ⋮ del documento: **Etiquetas**, **Nota**, **Proteger con PIN**, **Analizar datos** (RUC, serie, fechas, total; sugiere un nombre), **Crear contacto** (tarjetas de visita), **Enderezar todas las páginas**. En Documentos e Inicio puedes filtrar por etiqueta y por fecha. Las carpetas también se pueden proteger (menú ⋮ de la carpeta).
+
 ### Seguridad
-Configuración › Seguridad: PIN de 4 a 12 dígitos, huella o rostro, y tiempo de bloqueo al salir. Con el bloqueo activo la app no se ve en capturas ni en la vista de recientes. **Si olvidas el PIN** no hay forma de recuperarlo: tendrías que borrar los datos de la app. Mantén una copia de seguridad.
+La base de datos está cifrada (AES-256) con una clave guardada en el hardware seguro del teléfono. Configuración › Seguridad: PIN de 4 a 12 dígitos, huella o rostro, y tiempo de bloqueo al salir. Con el bloqueo activo la app no se ve en capturas ni en la vista de recientes. **Si olvidas el PIN** no hay forma de recuperarlo: tendrías que borrar los datos de la app. Mantén una copia de seguridad.
 
 ### Copia de seguridad
-Configuración › Copia de seguridad › Crear copia cifrada: genera un archivo `.escb` protegido con tu contraseña con todos los documentos, firmas y ajustes. Guárdalo en la memoria, una tarjeta o la carpeta de Drive. **Restaurar** reemplaza la biblioteca actual.
+Configuración › Copia de seguridad › Crear copia cifrada: genera un archivo `.escb` protegido con tu contraseña con todos los documentos, firmas y ajustes. Guárdalo en la memoria, una tarjeta o la carpeta de Drive. **Restaurar** reemplaza la biblioteca actual. **Copia automática:** elige una carpeta y una contraseña; la app guarda copias diarias, semanales o mensuales y conserva las 3 últimas.
 
 ### Idiomas del OCR
 Se incluyen español e inglés. Para otro idioma descarga su archivo `.traineddata` de *tessdata_fast* (por ejemplo `por.traineddata`) desde el navegador y agrégalo en Configuración › Agregar idioma OCR desde archivo.

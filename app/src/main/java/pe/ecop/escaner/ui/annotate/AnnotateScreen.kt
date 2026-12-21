@@ -129,6 +129,7 @@ fun AnnotateScreen(onDone: () -> Unit, viewModel: AnnotateViewModel = hiltViewMo
                 Text("Toca donde quieras poner la fecha de hoy.", style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp))
             }
             if (tool == Tool.REDACT) {
+                TextButton(onClick = viewModel::autoRedact, modifier = Modifier.padding(horizontal = 4.dp)) { Text("Detectar datos personales (DNI, RUC, teléfonos, correos)") }
                 Text(
                     "Las zonas ocultas se graban en la imagen y también reemplazan la foto original: no se podrán recuperar.",
                     style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error,
