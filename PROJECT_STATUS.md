@@ -8,7 +8,7 @@
 |---|---|
 | 1. Auditoría funcional del XAPK | Completada (análisis estático; sin pruebas dinámicas) |
 | 2. Diseño del sistema (arquitectura, BD, módulos, tecnologías) | Completada en documento; propuesta visual de pantallas pendiente |
-| 3. Núcleo (cámara, escaneo, bordes, filtros, biblioteca, PDF) | 3a escrita, **sin compilar todavía** (esperando repositorio de GitHub); 3b y 3c no iniciadas |
+| 3. Núcleo (cámara, escaneo, bordes, filtros, biblioteca, PDF) | 3a compilada en GitHub Actions (verde); pendiente prueba en teléfono. 3b y 3c no iniciadas |
 | 4. Herramientas avanzadas (OCR, edición, conversión, PDF completo) | No iniciada |
 | 5. Complementos (IA, seguridad, respaldo, sincronización) | No iniciada |
 | 6. Pruebas y optimización | No iniciada |
@@ -16,9 +16,9 @@
 
 ## Funcionalidades completadas
 
-Ninguna está verificada: el código de la Fase 3a existe pero aún no se ha compilado ni probado. No existe APK.
+La Fase 3a compila y sus pruebas unitarias pasan en GitHub Actions (ejecución 50866941884). APK de desarrollo: 59,9 MB. Falta probarla en un teléfono real.
 
-Escrito en la Fase 3a (pendiente de compilar y probar):
+Fase 3a:
 - Proyecto Gradle multimódulo (`:app`, `:core:domain`, `:core:data`, `:core:ui`), catálogo de versiones, wrapper Gradle 8.14.3.
 - Base de datos Room v1: carpetas, documentos, páginas, OCR + índice FTS4, etiquetas; esquema exportado a `core/data/schemas`.
 - Biblioteca: crear, renombrar y eliminar carpetas (solo vacías), navegación por subcarpetas con migas de pan, lista/cuadrícula, 6 órdenes, favoritos, renombrar documento, papelera con restaurar, borrar definitivo y vaciado automático a 30 días.
@@ -60,17 +60,18 @@ Las 117 de `docs/matriz_funcionalidades.csv` (108 a implementar, 9 excluidas).
 ## Errores y limitaciones detectadas
 
 - El entorno de trabajo no tiene SDK de Android y bloquea `dl.google.com`, `maven.google.com`, `repo1.maven.org`, `services.gradle.org`: **no se puede compilar ni probar aquí**. Opciones: GitHub Actions (recomendada), habilitar esos dominios, o compilar en Android Studio local.
-- Esta sesión no tiene una cuenta de GitHub conectada: falta crear el repositorio y conectarlo para la primera compilación.
+- Repositorio: `quispe-20/escaner-android` (privado). Este entorno no puede descargar los artefactos de Actions (almacenamiento de Azure bloqueado); los resultados se verifican leyendo los registros.
+- El APK debug pesa 59,9 MB porque no se reduce el código y incluye todos los iconos de Material; la versión release (con R8) será mucho menor. Revisar en la Fase 3c.
 - No hubo emulador: disponibilidad gratis/premium de CamScanner deducida de sus textos, no verificada ejecutándola.
 
 ## Pruebas realizadas
 
-- Ninguna sobre la app propia (no existe código aún).
+- 2026-12-21: compilación CI en verde; `:core:domain:test` (6 pruebas de casos de uso) aprobado.
 - Auditoría: parseo de manifiesto (358 actividades, 27 servicios, 29 receptores, 22 proveedores, 41 permisos), 70 librerías nativas, detección de SDK en 16 .dex, 7.387 cadenas en español.
 
 ## Próximas actividades
 
-1. ~~Elegir vía de compilación~~ → GitHub Actions (elegida por el usuario). Pendiente: repositorio conectado.
+1. ~~Elegir vía de compilación~~ → GitHub Actions, repositorio conectado y primera compilación en verde.
 2. Presentar propuesta visual de pantallas principales y flujo de navegación (Fase 2, pendiente).
-3. Subir la Fase 3a, corregir errores de compilación hasta tener el primer APK en verde y probarlo en el teléfono.
+3. Que el usuario instale el APK de la Fase 3a y reporte fallos.
 4. Fase 3b–3c: cámara + bordes + filtros; biblioteca + PDF → primera versión instalable.
