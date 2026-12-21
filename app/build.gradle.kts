@@ -40,10 +40,10 @@ android {
             versionNameSuffix = "-dev"
         }
         release {
-            // Sin reducción de código (R8) mientras no haya pruebas en dispositivo: OpenCV, Tesseract
-            // y PdfBox usan JNI y reflexión, y una regla faltante cerraría la app al usarlos.
-            isMinifyEnabled = false
-            isShrinkResources = false
+            // R8 reduce Compose e iconos; OpenCV, Tesseract, PdfBox y ZXing se conservan completos
+            // (usan JNI y reflexión) mediante proguard-rules.pro.
+            isMinifyEnabled = true
+            isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Temporal hasta crear la clave release privada (Fase 7).
             signingConfig = signingConfigs.getByName("compartida")
