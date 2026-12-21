@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -23,10 +24,9 @@ android {
     }
 }
 
-ksp {
+room {
     // El esquema de cada versión de la BD se guarda en el repositorio para probar migraciones.
-    arg("room.schemaLocation", "$projectDir/schemas")
-    arg("room.incremental", "true")
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
