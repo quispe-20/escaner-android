@@ -6,6 +6,7 @@ import android.content.Context
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -303,7 +304,7 @@ private fun RegionSelector(file: File?, onSelected: (Float, Float, Float, Float)
             val ox = (vw - dw) / 2; val oy = (vh - dh) / 2
             val image = remember(bmp) { bmp.asImageBitmap() }
             androidx.compose.foundation.Canvas(Modifier.fillMaxSize().pointerInput(Unit) {
-                androidx.compose.foundation.gestures.detectDragGestures(
+                detectDragGestures(
                     onDragStart = { start = it; end = it },
                     onDrag = { ch, _ -> ch.consume(); end = ch.position },
                     onDragEnd = {
