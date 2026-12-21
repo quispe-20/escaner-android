@@ -4,6 +4,7 @@
 -keep class com.googlecode.leptonica.android.** { *; }
 -keep class com.tom_roush.** { *; }
 -keep class com.google.zxing.** { *; }
+-keep class net.zetetic.** { *; }
 -dontwarn com.tom_roush.**
 -dontwarn com.gemalto.jp2.**
 -dontwarn org.bouncycastle.**

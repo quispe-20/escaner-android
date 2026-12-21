@@ -35,6 +35,9 @@ interface LibraryDao {
     @Query("SELECT COUNT(*) FROM document WHERE folder_id = :id")
     suspend fun countDocumentsIn(id: Long): Int
 
+    @Query("UPDATE folder SET locked = :locked WHERE id = :id")
+    suspend fun setFolderLocked(id: Long, locked: Boolean)
+
     @Query("DELETE FROM folder WHERE id = :id")
     suspend fun deleteFolder(id: Long)
 

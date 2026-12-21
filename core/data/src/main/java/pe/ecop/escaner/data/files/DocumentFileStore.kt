@@ -21,9 +21,28 @@ class DocumentFileStore @Inject constructor(
     fun pageDir(documentId: Long, pageId: Long): File =
         File(documentDir(documentId), pageId.toString()).apply { mkdirs() }
 
-    /** Borra la carpeta del documento. Devuelve true si no queda nada. */
+    /** Borra la carpeta del documento sobrescribiendo antes cada archivo. */
     fun deleteDocumentFiles(documentId: Long): Boolean {
         val dir = documentDir(documentId)
-        return !dir.exists() || dir.deleteRecursively()
+        if (!dir.exists()) return true
+        dir.walkBottomUp().filter { it.isFile }.forEach { secureDelete(it) }
+        return dir.deleteRecursively()
+    }
+
+    companion object {
+        /**
+         * Sobrescribe el archivo con datos aleatorios antes de borrarlo. En memoria flash el
+         * controlador puede conservar bloques antiguos: reduce el riesgo, no lo elimina.
+         */
+        fun secureDelete(f: File) {
+            runCatching {
+                java.io.RandomAccessFile(f, "rws").use { raf ->
+                    val buf = ByteArray(64 * 1024); val rnd = java.security.SecureRandom()
+                    var left = raf.length()
+                    while (left > 0) { rnd.nextBytes(buf); val n = minOf(left, buf.size.toLong()).toInt(); raf.write(buf, 0, n); left -= n }
+                }
+            }
+            f.delete()
+        }
     }
 }

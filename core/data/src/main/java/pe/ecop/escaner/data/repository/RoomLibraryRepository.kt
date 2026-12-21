@@ -73,7 +73,7 @@ class RoomLibraryRepository @Inject constructor(
     override suspend fun trashedBefore(cutoff: Long): List<Long> = dao.trashedBefore(cutoff)
 }
 
-internal fun FolderEntity.toModel() = Folder(id = id, parentId = parentId, name = name, createdAt = createdAt)
+internal fun FolderEntity.toModel() = Folder(id = id, parentId = parentId, name = name, createdAt = createdAt, locked = locked)
 
 internal fun DocumentEntity.toModel() = DocumentSummary(
     id = id,
@@ -86,4 +86,6 @@ internal fun DocumentEntity.toModel() = DocumentSummary(
     favorite = favorite,
     deletedAt = deletedAt,
     thumbnailPath = thumbPath,
+    locked = locked,
+    docType = docType,
 )

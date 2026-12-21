@@ -53,6 +53,10 @@ data class DocumentEntity(
     @ColumnInfo(name = "ocr_state") val ocrState: Int = 0,
     @ColumnInfo(name = "last_opened_at") val lastOpenedAt: Long? = null,
     @ColumnInfo(name = "thumb_path") val thumbPath: String? = null,
+    /** v3: nota del usuario, tipo detectado y datos extraídos (JSON). */
+    val note: String? = null,
+    @ColumnInfo(name = "doc_type") val docType: String? = null,
+    @ColumnInfo(name = "fields_json") val fieldsJson: String? = null,
 )
 
 @Entity(
@@ -82,6 +86,11 @@ data class PageEntity(
     @ColumnInfo(defaultValue = "0") val brightness: Int = 0,
     @ColumnInfo(defaultValue = "1.0") val contrast: Float = 1f,
     @ColumnInfo(defaultValue = "0") val annotated: Boolean = false,
+    /** v3: más ajustes y giro fino (enderezado). */
+    @ColumnInfo(defaultValue = "1.0") val saturation: Float = 1f,
+    @ColumnInfo(defaultValue = "0") val temperature: Int = 0,
+    @ColumnInfo(defaultValue = "0") val denoise: Boolean = false,
+    @ColumnInfo(name = "fine_rotation", defaultValue = "0.0") val fineRotation: Float = 0f,
 )
 
 @Entity(

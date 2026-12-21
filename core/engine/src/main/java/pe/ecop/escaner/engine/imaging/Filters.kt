@@ -30,8 +30,16 @@ enum class ScanFilter(val id: String, val label: String) {
 }
 
 /** Ajustes manuales aplicados después del filtro. */
-data class Adjustments(val brightness: Int = 0, val contrast: Float = 1f) {
-    val isIdentity: Boolean get() = brightness == 0 && contrast == 1f
+data class Adjustments(
+    val brightness: Int = 0,
+    val contrast: Float = 1f,
+    /** 0 = gris, 1 = sin cambio, 2 = doble. */
+    val saturation: Float = 1f,
+    /** −50 (más frío/azul) a +50 (más cálido/amarillo). */
+    val temperature: Int = 0,
+    val denoise: Boolean = false,
+) {
+    val isIdentity: Boolean get() = brightness == 0 && contrast == 1f && saturation == 1f && temperature == 0 && !denoise
 }
 
 object Filters {
@@ -59,8 +67,24 @@ object Filters {
         }
         rgb.release()
 
-        if (!adj.isIdentity) {
+        if (adj.denoise) {
+            // Reducción de ruido conservando bordes del texto (en color o gris según el filtro).
+            val tmp = out.clone()
+            Imgproc.bilateralFilter(tmp, out, 7, 40.0, 40.0)
+            tmp.release()
+        }
+        if (adj.brightness != 0 || adj.contrast != 1f) {
             out.convertTo(out, -1, adj.contrast.toDouble(), adj.brightness.toDouble())
+        }
+        if (adj.saturation != 1f) saturate(out, adj.saturation.toDouble())
+        if (adj.temperature != 0) {
+            val ch = ArrayList<Mat>()
+            Core.split(out, ch)
+            val t = adj.temperature.toDouble()
+            Core.add(ch[0], Scalar(t * 0.8), ch[0])      // rojo
+            Core.subtract(ch[2], Scalar(t * 0.8), ch[2]) // azul
+            Core.merge(ch, out)
+            ch.forEach { it.release() }
         }
         val result = toBitmap(out)
         out.release()

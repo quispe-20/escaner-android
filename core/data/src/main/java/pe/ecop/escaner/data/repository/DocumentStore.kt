@@ -23,7 +23,10 @@ import pe.ecop.escaner.data.db.PageOcrEntity
 import pe.ecop.escaner.data.files.DocumentFileStore
 import pe.ecop.escaner.data.prefs.DataStoreSettingsRepository
 import pe.ecop.escaner.domain.model.DocumentSummary
+import pe.ecop.escaner.engine.export.DocAnalyzer
+import pe.ecop.escaner.engine.export.ExtractedFields
 import pe.ecop.escaner.engine.imaging.Adjustments
+import pe.ecop.escaner.engine.imaging.Deskew
 import pe.ecop.escaner.engine.imaging.Filters
 import pe.ecop.escaner.engine.imaging.Perspective
 import pe.ecop.escaner.engine.imaging.Quad
@@ -151,7 +154,10 @@ class DocumentStore @Inject constructor(
                 bmp.recycle(); bmp = warped
             }
             bmp = BitmapIo.rotate(bmp, page.rotation)
-            val filtered = Filters.apply(bmp, ScanFilter.fromId(page.filter), Adjustments(page.brightness, page.contrast))
+            if (page.fineRotation != 0f) {
+                val r = Deskew.rotateFree(bmp, page.fineRotation); bmp.recycle(); bmp = r
+            }
+            val filtered = Filters.apply(bmp, ScanFilter.fromId(page.filter), adjustmentsOf(page))
             bmp.recycle()
             val updated = writeProcessed(page, filtered, annotated = false)
             filtered.recycle()
@@ -200,9 +206,12 @@ class DocumentStore @Inject constructor(
         return updated
     }
 
+    fun adjustmentsOf(p: PageEntity) = Adjustments(p.brightness, p.contrast, p.saturation, p.temperature, p.denoise)
+
     suspend fun updatePageSettings(
         pageId: Long, filter: ScanFilter? = null, rotation: Int? = null,
         quad: Quad? = null, clearQuad: Boolean = false, adjustments: Adjustments? = null,
+        fineRotation: Float? = null,
     ): PageEntity {
         val p = dao.getPage(pageId) ?: error("La página ya no existe")
         val n = p.copy(
@@ -211,12 +220,85 @@ class DocumentStore @Inject constructor(
             cropQuad = if (clearQuad) null else quad?.serialize() ?: p.cropQuad,
             brightness = adjustments?.brightness ?: p.brightness,
             contrast = adjustments?.contrast ?: p.contrast,
+            saturation = adjustments?.saturation ?: p.saturation,
+            temperature = adjustments?.temperature ?: p.temperature,
+            denoise = adjustments?.denoise ?: p.denoise,
+            fineRotation = fineRotation ?: p.fineRotation,
         )
         dao.updatePage(n)
         val r = reprocess(n)
         refreshStats(p.documentId)
         return r
     }
+
+    /** Endereza la página: calcula la inclinación del texto y la suma al giro fino actual. */
+    suspend fun autoDeskew(pageId: Long): Float {
+        val p = dao.getPage(pageId) ?: error("La página ya no existe")
+        val angle = withContext(Dispatchers.Default) {
+            val bmp = BitmapIo.decode(File(p.processedPath ?: p.originalPath), 1600)
+            try { Deskew.estimate(bmp) } finally { bmp.recycle() }
+        }
+        if (kotlin.math.abs(angle) < 0.2f) return 0f
+        updatePageSettings(pageId, fineRotation = (p.fineRotation + angle).coerceIn(-20f, 20f))
+        return angle
+    }
+
+    /** Endereza todas las páginas del documento. */
+    suspend fun autoDeskewAll(docId: Long, onProgress: (Int, Int) -> Unit) {
+        val pages = dao.getPages(docId)
+        pages.forEachIndexed { i, p -> runCatching { autoDeskew(p.id) }; onProgress(i + 1, pages.size) }
+    }
+
+    // ---------------- Notas, protección, análisis ----------------
+
+    suspend fun setNote(docId: Long, note: String?) {
+        val d = dao.getDocument(docId) ?: return
+        dao.updateDocument(d.copy(note = note?.takeIf { it.isNotBlank() }))
+    }
+
+    suspend fun setDocumentLocked(docId: Long, locked: Boolean) {
+        val d = dao.getDocument(docId) ?: return
+        dao.updateDocument(d.copy(locked = locked))
+    }
+
+    suspend fun setFolderLocked(folderId: Long, locked: Boolean) = db.libraryDao().setFolderLocked(folderId, locked)
+
+    /** Clasifica el documento y extrae RUC, DNI, fechas, importes, etc. del texto OCR. */
+    suspend fun analyze(docId: Long): ExtractedFields {
+        val text = documentText(docId).joinToString("\n") { it.second?.text.orEmpty() }
+        require(text.isNotBlank()) { "El documento no tiene texto reconocido. Aplica OCR primero." }
+        val f = DocAnalyzer.extract(text)
+        val json = org.json.JSONObject().apply {
+            put("tipo", f.type); f.series?.let { put("serie", it) }; f.total?.let { put("total", it) }
+            put("ruc", org.json.JSONArray(f.ruc)); put("dni", org.json.JSONArray(f.dni))
+            put("fechas", org.json.JSONArray(f.dates)); put("importes", org.json.JSONArray(f.amounts))
+            put("correos", org.json.JSONArray(f.emails)); put("telefonos", org.json.JSONArray(f.phones))
+        }
+        dao.getDocument(docId)?.let { dao.updateDocument(it.copy(docType = f.type, fieldsJson = json.toString())) }
+        return f
+    }
+
+    suspend fun documentPlainText(docId: Long): String = documentText(docId).joinToString("\n") { it.second?.text.orEmpty() }
+
+    // ---------------- Etiquetas ----------------
+
+    private val tags = db.tagDao()
+    fun observeTags() = tags.observeTags()
+    fun observeTagsOf(docId: Long) = tags.observeTagsOf(docId)
+    fun observeTagIdsOf(docId: Long) = tags.observeTagIdsOf(docId)
+    fun observeDocIdsWithTag(tagId: Long) = tags.observeDocIdsWithTag(tagId)
+    fun documentsCreatedBetween(from: Long, to: Long): Flow<List<DocumentSummary>> =
+        tags.documentsCreatedBetween(from, to).map { l -> l.map { it.toModel() } }
+
+    suspend fun createTag(name: String): Long {
+        val n = name.trim().take(40)
+        require(n.isNotEmpty()) { "Escribe un nombre" }
+        tags.findByName(n)?.let { return it.id }
+        return tags.insert(pe.ecop.escaner.data.db.TagEntity(name = n))
+    }
+    suspend fun renameTag(id: Long, name: String) = tags.rename(id, name.trim().take(40))
+    suspend fun deleteTag(id: Long) = tags.delete(id)
+    suspend fun setTags(docId: Long, ids: List<Long>) = tags.setTags(docId, ids)
 
     /** Aplica el mismo filtro a todas las páginas del documento. */
     suspend fun applyFilterToAll(docId: Long, filter: ScanFilter, onProgress: (Int, Int) -> Unit) {
@@ -236,7 +318,11 @@ class DocumentStore @Inject constructor(
             dao.deletePage(pageId)
             dao.getPages(p.documentId).forEachIndexed { i, q -> if (q.position != i) dao.setPosition(q.id, i) }
         }
-        withContext(Dispatchers.IO) { files.pageDir(p.documentId, p.id).deleteRecursively() }
+        withContext(Dispatchers.IO) {
+            val dir = files.pageDir(p.documentId, p.id)
+            dir.listFiles()?.forEach { DocumentFileStore.secureDelete(it) }
+            dir.deleteRecursively()
+        }
         refreshStats(p.documentId)
     }
 

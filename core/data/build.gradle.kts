@@ -35,6 +35,9 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
+    // Cifrado de la base de datos (SQLCipher Community, licencia BSD).
+    implementation("net.zetetic:sqlcipher-android:4.6.1@aar")
+    implementation("androidx.sqlite:sqlite-ktx:2.4.0")
     ksp(libs.androidx.room.compiler)
     api(libs.androidx.datastore.preferences)
     implementation(libs.hilt.android)

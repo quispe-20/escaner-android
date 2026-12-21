@@ -32,8 +32,19 @@ class BackupManager @Inject constructor(
 
     suspend fun export(dest: Uri, password: String): BackupResult = withContext(Dispatchers.IO) {
         require(password.length >= 6) { "La contraseña debe tener al menos 6 caracteres" }
-        // Vuelca el registro WAL para que el archivo de la base esté completo.
-        db.openHelper.writableDatabase.query("PRAGMA wal_checkpoint(FULL)").use { it.moveToFirst() }
+        // La copia lleva la base SIN cifrar con la clave del teléfono (que no existe en otro equipo);
+        // todo el archivo de respaldo va cifrado con la contraseña del usuario.
+        val plainDb = File(context.cacheDir, "respaldo_bd.db").apply { delete() }
+        val sdb = db.openHelper.writableDatabase
+        if (pe.ecop.escaner.data.security.DbEncryption.isPlaintext(dbFile)) {
+            sdb.query("PRAGMA wal_checkpoint(FULL)").use { it.moveToFirst() }
+            dbFile.copyTo(plainDb, overwrite = true)
+        } else {
+            sdb.execSQL("ATTACH DATABASE '${plainDb.absolutePath}' AS plano KEY ''")
+            sdb.query("SELECT sqlcipher_export('plano')").use { it.moveToFirst() }
+            sdb.execSQL("PRAGMA plano.user_version = ${sdb.version}")
+            sdb.execSQL("DETACH DATABASE plano")
+        }
         val docs = db.pageDao().allActiveDocuments().size
         val zip = File(context.cacheDir, "respaldo.zip")
         try {
@@ -43,7 +54,7 @@ class BackupManager @Inject constructor(
                     .put("esquema", db.openHelper.readableDatabase.version)
                     .put("fecha", System.currentTimeMillis()).put("documentos", docs)
                 z.putNextEntry(ZipEntry("manifest.json")); z.write(manifest.toString().toByteArray()); z.closeEntry()
-                z.putNextEntry(ZipEntry("db/${AppDatabase.NAME}")); dbFile.inputStream().use { it.copyTo(z) }; z.closeEntry()
+                z.putNextEntry(ZipEntry("db/${AppDatabase.NAME}")); plainDb.inputStream().use { it.copyTo(z) }; z.closeEntry()
                 roots.filter { it.exists() }.forEach { root ->
                     root.walkTopDown().filter { it.isFile }.forEach { f ->
                         z.putNextEntry(ZipEntry("files/" + f.relativeTo(context.filesDir).invariantSeparatorsPath))
@@ -56,7 +67,7 @@ class BackupManager @Inject constructor(
             out.use { o -> zip.inputStream().use { Crypto.encrypt(it, o, password.toCharArray()) } }
             BackupResult(zip.length(), docs)
         } finally {
-            zip.delete()
+            zip.delete(); plainDb.delete()
         }
     }
 
@@ -95,6 +106,7 @@ class BackupManager @Inject constructor(
             // A partir de aquí se reemplaza la biblioteca actual.
             db.close()
             listOf("", "-wal", "-shm", "-journal").forEach { File(dbFile.path + it).delete() }
+            // Queda sin cifrar; se cifra con la clave de este teléfono al reiniciar la app.
             newDb.copyTo(dbFile, overwrite = true)
             roots.forEach { it.deleteRecursively() }
             File(staging, "files").takeIf { it.exists() }?.copyRecursively(context.filesDir, overwrite = true)

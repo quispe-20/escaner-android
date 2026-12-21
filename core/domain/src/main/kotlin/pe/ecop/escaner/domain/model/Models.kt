@@ -6,6 +6,7 @@ data class Folder(
     val parentId: Long?,
     val name: String,
     val createdAt: Long,
+    val locked: Boolean = false,
 )
 
 /** Datos de un documento para listas (sin cargar páginas). */
@@ -20,6 +21,8 @@ data class DocumentSummary(
     val favorite: Boolean,
     val deletedAt: Long?,
     val thumbnailPath: String?,
+    val locked: Boolean = false,
+    val docType: String? = null,
 )
 
 /** Contenido de una carpeta: subcarpetas y documentos. */

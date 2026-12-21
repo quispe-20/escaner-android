@@ -9,7 +9,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import javax.inject.Singleton
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 import pe.ecop.escaner.data.db.AppDatabase
+import pe.ecop.escaner.data.security.DbEncryption
 import pe.ecop.escaner.data.prefs.DataStoreSettingsRepository
 import pe.ecop.escaner.data.repository.RoomLibraryRepository
 import pe.ecop.escaner.domain.repository.LibraryRepository
@@ -20,10 +22,16 @@ import pe.ecop.escaner.domain.repository.SettingsRepository
 object DatabaseModule {
     @Provides
     @Singleton
-    fun provideDatabase(@ApplicationContext context: Context): AppDatabase =
-        Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
+    fun provideDatabase(@ApplicationContext context: Context): AppDatabase {
+        val file = context.getDatabasePath(AppDatabase.NAME)
+        DbEncryption.loadLibrary()
+        // Cifra la base si viene sin cifrar (versión 1.0.0 o copia restaurada). Si falla, sigue sin cifrar.
+        val encrypted = DbEncryption.encryptIfPlaintext(context, file)
+        val builder = Room.databaseBuilder(context, AppDatabase::class.java, AppDatabase.NAME)
             .addMigrations(*AppDatabase.ALL_MIGRATIONS)
-            .build()
+        if (encrypted) builder.openHelperFactory(SupportOpenHelperFactory(DbEncryption.passphrase(context)))
+        return builder.build()
+    }
 }
 
 @Module
